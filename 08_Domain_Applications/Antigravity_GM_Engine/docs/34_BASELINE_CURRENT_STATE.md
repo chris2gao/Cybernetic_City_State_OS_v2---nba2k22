@@ -1,5 +1,38 @@
 # Codex 数据采集/开发/执行基线共用的当前状态与交接索引
 
+## 2026-11-28 全联盟 30 队 Season 3 (2023-2024) 全维度战术、模拟侧重、无形资产与倾向训练热注入结案
+
+全联盟 30 支球队 Season 3 (2023-2024) 核心战术与攻防微调已实现 100% 实机热注入与双写持久化：
+1. **Phase 2 战术体系热装填 (100% PASS)**：
+   - 30 队战术手册 68 槽 CRC (共 2040 槽) 零缺失注入，完全匹配 SOP 战术名映射（如 `CUT 5 OUT` -> `CUT 2 DIVE 4 OUT` 等实机 CRC）。
+   - 30 队主教练独占 PlaybookID (0..29) 与 System / Freelance / POE 全量绑定。
+   - 300 名轮换球员 PlayTypes 1-4 与 Initiator 战术发起权热更新，CAS 回读率 100%。
+2. **模拟侧重注入 (Simulated Gameplan Focus 100% PASS)**：
+   - 30 队 Franchise GAMEPLAN 12 字节连续内存块 (+0x7854, 偏移 376..387) 热注入，无重复 Option 1~3。
+   - 30 队 COACHDATA 攻防 POE (+0xCE8, 偏移 316) 联动写入，CAS 回读率 100%。
+3. **无形资产与轮换时间调优 (Intangibles & MPG Balance 100% PASS)**：
+   - 严格遵循 Section 3.3 与 Section 6 阶梯赋值：C1 (96), C2 (92), C3 (88), 首发 (82), 第六人 (70), 替补 (50), 深层替补 (28)。
+   - 477 名球员写入球员结构体 offset 1088，CAS 校验 100% 通过，并双写同步 476 条记录至 `league_state.sqlite` 的 `player_source_details`。
+4. **99 项倾向调校与球员训练计划 (Tendencies & Training Plans 100% PASS - Doc 85 & Doc 86)**：
+   - 倾向端（Doc 85）：486 名球员注入战术重力与触球权 (Shot 0x458, Touches 0x499, Dish 0x498, Stepback 0x47C, ISO 0x49D..0x4A0)，蓝领中锋运球动作安全锁定 (0x495 No Move=92, 0x48D..0x494 <= 5)，犯规天花板安全锁 (Foul 0x4B8 <= 50, Hard Foul <= 35)，双写同步 485 条记录至 SQLite。
+   - 训练端（Doc 86）：313 名原生球员绑定 `player_training_base` (stride 796, 偏移 0x318 位域打包)，按年龄阶梯负荷管理（<=25岁 Medium 3，>=26岁 Low 2），锁定 `is_intensity_overriden = 1`，九大原生模板智能匹配；全联盟 30 队团队训练背靠背赛前/赛后双重休息锁全量激活。
+5. **回执与规格目录**：
+   - `C:\nba2k22\exports\20261128_season3_30_teams_tactical_phase2\`
+   - `C:\nba2k22\exports\20261128_season3_sim_focus_execution\`
+   - `C:\nba2k22\exports\20261128_season3_intangibles_execution\`
+   - `C:\nba2k22\exports\20261128_season3_tendencies_training_execution\`
+
+
+## 2026-11-25 玩家数据工作区决议：数据生成与采集数据库统一外置至 C:\nba2k22
+
+玩家正式决策：**后续执行任务产生的所有生成数据、采集数据库（如 `player_pool.sqlite`、`league_state.sqlite`）、内存 dump 快照及导出产物，全部外置存放于 `C:\nba2k22\`**。
+本地 Git 仓库彻底禁止存放或覆盖大体积二进制数据库与未跟踪临时文件，保持代码库纯净与轻量；本地仓库仅保留工程源码、配置 Profile、确定性测试与治理规范。
+外置目录结构：
+- `C:\nba2k22\tasks\`：活动任务包及运行清单
+- `C:\nba2k22\exports\`：导出的规范、脚本与执行回执
+- `C:\nba2k22\saves\`：独立存档实例数据库与备份
+- `C:\nba2k22\player_pool.sqlite`：双端持久化实体库
+
 ## 2026-10-22 最新架构纠错：允许从根本上重构数据平台
 
 玩家明确：旧双库、月度统计表、采集容器及相关API可以且应该根据长期平行篮球世界目标**整体重构**，不是不可更改的默认架构。旧工程是迁移的真实事实和安全机制来源，不能变成新模型的物理约束。新权威文档：[平行篮球世界数据架构V2](development/PARALLEL_BASKETBALL_WORLD_DATA_ARCHITECTURE_V2.md)。该设计区分world/save/generation/season/game/player incarnation/draft template身份，原生字节/解码事实/事件/状态快照/赛季累计/派生统计/AI决策与受控执行；允许改变SQLite库数量与Schema。候选逻辑与物理设计可以马上进行，正式DDL与数据迁移需Codex验收并单独批准；不直接变更当前生产库和游戏。下一段旧“复用双库”字样应理解为保留**已认证能力与事实**，并非禁止架构重构。
