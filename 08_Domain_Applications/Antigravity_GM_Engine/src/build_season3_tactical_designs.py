@@ -207,6 +207,16 @@ def build_team_season3_report(abbr: str, tid: int, s3_players: list, s2_playbook
     # Combine and sort bench plays
     all_bench = sorted(filtered_bench + fallback_kit, key=lambda x: x[0])
 
+    # Ensure Favorite plays (Slots 60-67) has 8 plays
+    if len(fav_plays) < 8:
+        seen = set(s[1] for s in fav_plays)
+        for p in reg_plays:
+            if p[1] not in seen:
+                fav_plays.append((len(fav_plays) + 60, p[1], p[2], p[3] if len(p) > 3 else "核心快捷战术"))
+                seen.add(p[1])
+                if len(fav_plays) >= 8:
+                    break
+
     # Count 3PT + Pop plays across all plays
     total_active_plays = len(reg_plays) + len(all_bench)
     three_pop_count = 0

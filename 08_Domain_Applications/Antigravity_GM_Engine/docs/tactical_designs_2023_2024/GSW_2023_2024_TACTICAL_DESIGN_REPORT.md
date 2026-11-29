@@ -159,7 +159,14 @@
 
 ### 4.4 收藏快捷槽推荐（Favorite Slots 60–67，共 8 槽）
 > 建议在游戏中设为本队最高频的 8 条核心战术：
-
+1. `QUICK WARRIOR FIST`（三分）
+2. `QUICK 12 ELEVATOR`（三分）
+3. `QUICK 21 ELEVATOR`（三分）
+4. `QUICK 12 HAMMER`（三分）
+5. `QUICK 12 FLARE`（三分）
+6. `QUICK 12 STS`（三分）
+7. `FLOPPY`（三分）
+8. `QUICK 51 SPLIT`（三分）
 
 ---
 

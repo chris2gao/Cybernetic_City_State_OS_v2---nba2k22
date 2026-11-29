@@ -98,8 +98,23 @@
      - 执行回执: `database/tactics/calibrated_rotations_2022_2023/INTANGIBLES_INJECTION_RECEIPT.json`
      - 验收报告: `docs/tactical_audits_2022_2023/INTANGIBLES_INJECTION_VERIFICATION_RECEIPT.md`
 
-10. **Task 90: Season 3 (2023-2024) 全联盟 30 队战术手册与体系设计报告全量交付（Doc 97 升级版标准产物）**
-   - **完成状态**: **【全联盟 30 队 100% 齐套并经 Manifest 自动化门禁检验通过 - 30/30 PASS】**
+10. **Task 90: Season 3 (2023-2024) 全联盟 30 队战术手册与体系设计报告与 Phase 2 实机热注入全量交付（Doc 97 升级版标准产物）**
+   - **完成状态**: **【全联盟 30 队 100% 齐套并经 Manifest 自动化门禁检验通过 - 30/30 PASS，实机热写入 CAS 校验 100% PASS】**
+   - **数据基准**: `2023-2024_M01_NOV`（新赛季揭幕日全量采集快照）。
+   - **落地目录**: `08_Domain_Applications/Antigravity_GM_Engine/docs/tactical_designs_2023_2024/` (30 份单队独立报告)。
+   - **Phase 2 确定性编译与实机执行**:
+     - 编译器: `src/compile_season3_tactics_phase2.py`
+     - 注入器: `src/inject_season3_tactics_phase2.py`
+     - 规格包目录: `C:\nba2k22\exports\20261128_season3_30_teams_tactical_phase2\`
+     - 注入回执: `30_TEAMS_SEASON3_TACTICAL_INJECTION_RECEIPT.json`
+     - 注入统计: 30 队战术手册 68 槽 CRC (2040 槽) 全部同步，主教练独占 PlaybookID (0..29) 与 POE 100% 写入，300 名核心轮换球员 PlayTypes 1-4 与 Initiator 状态 100% CAS 校验通过。
+   - **4 大刚性验收门禁全面达标**:
+     1. 独占 `PlaybookID` (0..29) 1 对 1 绑定预检 100% 通过（实机修复了原版重叠问题）；
+     2. 有效三分空间指数门禁 (Effective Spacing Score Gate) 全联盟 30 队 100% PASS (三分+外弹 >= 35%, 首发 >= 3 射手)；
+     3. 核心出场时间与阵容防守保护约束表 (PG+SG <= 96m, 防守漏洞 <= 18m, 射手保护 >= 30m) 100% 写入各队；
+     4. Slots 36–39 核心单点伤停通用容灾套件 (`CUT 5 OUT`/`CUT 2 DIVE 4 OUT`, `21 DELAY GIVE`/`FIST 15 DELAY GIVE`, `FLOPPY`, `FIST 15`) 100% 刚性装填；
+     5. 球员 PlayType 真值校准 (严格使用 14=3PT，彻底杜绝无效 15)。
+   - **权威地位**: 作为 2023-2024 新赛季后续所有球队研究任务（模拟侧重、训练模板、99 倾向、全局世界线设置、无形资产调优）的唯一第一原始信息源。
    - **数据基线**: `2023-2024_M01_NOV`（新赛季揭幕日全量采集快照）。
    - **落地目录**: `08_Domain_Applications/Antigravity_GM_Engine/docs/tactical_designs_2023_2024/` (30 份单队独立报告)。
    - **4 大刚性验收门禁全面达标**:

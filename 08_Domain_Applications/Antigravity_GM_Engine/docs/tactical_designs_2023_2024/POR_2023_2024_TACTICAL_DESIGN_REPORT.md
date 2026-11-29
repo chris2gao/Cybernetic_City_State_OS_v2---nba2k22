@@ -159,7 +159,14 @@
 
 ### 4.4 收藏快捷槽推荐（Favorite Slots 60–67，共 8 槽）
 > 建议在游戏中设为本队最高频的 8 条核心战术：
-
+1. `FIST 15`（挡拆战术选项）
+2. `FIST 5 SHORT 4 CNR`（挡拆战术选项）
+3. `FIST 14 STS DOWN`（挡拆战术选项）
+4. `FIST 5OUT 4`（挡拆战术选项）
+5. `FIST 51 5OUT STS`（挡拆战术选项）
+6. `FIST 15 SLIP`（挡拆战术）
+7. `CUT 15 SLIP`（挡拆战术）
+8. `FIST 15 GIVE`（挡拆战术）
 
 ---
 

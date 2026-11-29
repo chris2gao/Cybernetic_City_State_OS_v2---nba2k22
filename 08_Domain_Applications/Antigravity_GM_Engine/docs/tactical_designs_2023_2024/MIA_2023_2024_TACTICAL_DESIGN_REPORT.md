@@ -159,7 +159,14 @@
 
 ### 4.4 收藏快捷槽推荐（Favorite Slots 60–67，共 8 槽）
 > 建议在游戏中设为本队最高频的 8 条核心战术：
-
+1. `GIVE 52`（手递手）
+2. `GIVE 52 5OUT`（手递手）
+3. `GIVE 53`（手递手）
+4. `GIVE 42 HORNS FIST`（手递手）
+5. `FIST 5 SHORT 4 CNR`（挡拆战术选项）
+6. `FIST 5 SHORT`（挡拆战术选项）
+7. `FIST "1-4" SHORT`（挡拆战术选项）
+8. `PUNCH 13 BOX RIP`（后卫背身单打）
 
 ---
 
