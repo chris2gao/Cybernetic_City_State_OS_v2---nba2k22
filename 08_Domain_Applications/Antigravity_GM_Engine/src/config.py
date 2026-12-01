@@ -185,8 +185,8 @@ PLAY_TYPES = {
 
 # 能力值与游戏内 Rating 换算公式
 def raw_to_rating(raw_val: int) -> int:
-    """将内存原生 0~255 值换算为 2K 游戏内 25~99 评分"""
-    return min(99, max(25, 25 + int(raw_val // 3)))
+    """将内存原生 0~255 值换算为 2K 游戏内 25~99 评分（游戏界面按四舍五入显示）"""
+    return min(99, max(25, 25 + int(round(raw_val / 3))))
 
 def rating_to_raw(rating: int) -> int:
     """将游戏内 25~99 评分换算为内存原生 0~255 值"""
