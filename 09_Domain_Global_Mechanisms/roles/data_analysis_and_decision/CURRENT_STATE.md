@@ -2,7 +2,7 @@
 
 > **文档标识**: `STATE-ROLE-DATA-ANALYSIS-DECISION-CURRENT`  
 > **所属角色**: `data_analysis_and_decision` (数据分析与决策角色)  
-> **更新时间**: 2026-11-26  
+> **更新时间**: 2026-12-01  
 > **当前状态**: `WORKBENCH_ACTIVE_SYNCHRONIZED`  
 > **核心作用**: 实时记录当前工作台活动基线、已发布交付物账本、未决事项与新窗口交接步骤。
 
@@ -30,7 +30,7 @@
 | **世界线注册表** | `08_Domain_Applications/Antigravity_GM_Engine/config/state_io_native/world.json` | V1 | 核心字段偏移字典 (`SLOT_TRADE` 基址 `0x0632B498`) |
 | **球员全量倾向规范** | `08_Domain_Applications/Antigravity_GM_Engine/docs/85_PLAYER_TENDENCIES_FULL_DIMENSIONAL_CALIBRATION_STANDARD.md` | V1 | 99项全量倾向、解耦热区、运球门槛与成长豁免、战术重力放大法则 |
 | **球员训练防伤规范** | `08_Domain_Applications/Antigravity_GM_Engine/docs/86_PLAYER_TRAINING_TEMPLATES_AND_LOAD_MANAGEMENT_STANDARD.md` | V1 | 9大技术模板、纯模板化决策、年轻正常老年轻微保守负荷管理 |
-| **年度战术手册标准化规范** | `08_Domain_Applications/Antigravity_GM_Engine/docs/97_TEAM_PLAYBOOK_AND_TACTICAL_DESIGN_TASK_SOP.md` | V1 (含Preflight) | 赛季揭幕日优先执行，产出30队战力分析与战术基准报告，下游任务直承免重复分析 |
+| **年度战术手册标准化规范** | `08_Domain_Applications/Antigravity_GM_Engine/docs/97_TEAM_PLAYBOOK_AND_TACTICAL_DESIGN_TASK_SOP.md` | V1.1 (含5大审计门禁) | 赛季揭幕日优先执行，产出30队战力分析与战术基准报告（30/30齐套门禁、有效三分空间门禁、PG+SG<=96m防守保护表、Slots 36-39容灾、实机读回比对） |
 
 ---
 
@@ -107,47 +107,45 @@
      - 注入器: `src/inject_season3_tactics_phase2.py`
      - 规格包目录: `C:\nba2k22\exports\20261128_season3_30_teams_tactical_phase2\`
      - 注入回执: `30_TEAMS_SEASON3_TACTICAL_INJECTION_RECEIPT.json`
-     - 注入统计: 30 队战术手册 68 槽 CRC (2040 槽) 全部同步，主教练独占 PlaybookID (0..29) 与 POE 100% 写入，300 名核心轮换球员 PlayTypes 1-4 与 Initiator 状态 100% CAS 校验通过。
-   - **4 大刚性验收门禁全面达标**:
-     1. 独占 `PlaybookID` (0..29) 1 对 1 绑定预检 100% 通过（实机修复了原版重叠问题）；
+     - 注入统计: 30 队战术手册 68 槽 CRC (2040 槽，含 `PLAY_NAME_ALIASES` 容灾真实映射) 全部同步，主教练独占 PlaybookID (0..29) 与 POE 100% 写入，300 名核心轮换球员 PlayTypes 1-4 与 Initiator 状态 100% CAS 校验通过。
+   - **5 大刚性验收门禁全面达标**:
+     1. 独占 `PlaybookID` (0..29) 1 对 1 绑定预检与 `verify_30_teams_tactical_manifest.py` 30/30 齐套校验 100% 通过；
      2. 有效三分空间指数门禁 (Effective Spacing Score Gate) 全联盟 30 队 100% PASS (三分+外弹 >= 35%, 首发 >= 3 射手)；
      3. 核心出场时间与阵容防守保护约束表 (PG+SG <= 96m, 防守漏洞 <= 18m, 射手保护 >= 30m) 100% 写入各队；
      4. Slots 36–39 核心单点伤停通用容灾套件 (`CUT 5 OUT`/`CUT 2 DIVE 4 OUT`, `21 DELAY GIVE`/`FIST 15 DELAY GIVE`, `FLOPPY`, `FIST 15`) 100% 刚性装填；
      5. 球员 PlayType 真值校准 (严格使用 14=3PT，彻底杜绝无效 15)。
-   - **权威地位**: 作为 2023-2024 新赛季后续所有球队研究任务（模拟侧重、训练模板、99 倾向、全局世界线设置、无形资产调优）的唯一第一原始信息源。
-   - **数据基线**: `2023-2024_M01_NOV`（新赛季揭幕日全量采集快照）。
-   - **落地目录**: `08_Domain_Applications/Antigravity_GM_Engine/docs/tactical_designs_2023_2024/` (30 份单队独立报告)。
-   - **4 大刚性验收门禁全面达标**:
-     1. 独占 `PlaybookID` (0..29) 1 对 1 绑定预检 100% 通过（实机修复了原版重叠问题）；
-     2. 有效三分空间指数门禁 (Effective Spacing Score Gate) 全联盟 30 队 100% PASS (三分+外弹 >= 35%, 首发 >= 3 射手)；
-     3. 核心出场时间与阵容防守保护约束表 (PG+SG <= 96m, 防守漏洞 <= 18m, 射手保护 >= 30m) 100% 写入各队；
-     4. Slots 36–39 核心单点伤停通用容灾套件 (`CUT 5 OUT`, `21 DELAY GIVE`, `FLOPPY`, `FIST 15`) 100% 刚性装填；
-     5. 球员 PlayType 真值校准 (严格使用 14=3PT，彻底杜绝无效 15)。
-   - **权威地位**: 作为 2023-2024 新赛季后续所有球队研究任务（模拟侧重、训练模板、99 倾向、全局世界线设置、无形资产调优）的唯一第一原始信息源。
+   - **权威地位**: 作为 **2023-2024 当前活动赛季** 后续所有球队研究与实机微调任务（模拟侧重、训练模板、99 倾向、无形资产调优）的唯一第一原始信息源。
+
+11. **Season 2 (2022-2023 M06_APR) 全联盟 30 队战术实测全景审计（Task 88 质量复盘）**
+   - **完成状态**: **【6 赛区 30/30 全量审计结案，驱动 Doc 97 升级与 Task 89 落地】**
+   - **审计报告目录**: `08_Domain_Applications/Antigravity_GM_Engine/docs/tactical_audits_2022_2023/`（含 `BATCH_01` ~ `BATCH_06` 分区报告、补全归位的 `IND` 报告及 `30_TEAMS_GLOBAL_TACTICAL_AUDIT_AND_IMPROVEMENT_REPORT.md`）。
+   - **关键结论**: 30 队综合战力兑现均分 **86.2 分**；定位出后场出场时间踩踏、核心伤停雪崩、中投空间死锁、实机内存漏写/覆盖 4 类结构性断层，并固化为 Doc 97 升级门禁。
+
+12. **2022-2023 休赛期双轨历史线交易签约与帕特里克·尤因重构**
+   - **完成状态**: **【49 笔交易 + 63 笔自由球员签约 + 尤因 Slot 1168 重构 100% 实机完成并存盘】**
+   - **关键产出**:
+     - 执行报告: `08_Domain_Applications/Antigravity_GM_Engine/docs/HISTORICAL_OFFSEASON_DUAL_TIMELINE_EXECUTION_REPORT_2022_2023.md`
+     - 规格与回执目录: `08_Domain_Applications/Antigravity_GM_Engine/database/offseason/20261128_dual_timeline_execution/`（含 2023 顶级自由球员同步 `Kyrie Irving -> DAL`, `Vucevic -> CHI`, `Bruce Brown -> IND`, `Josh Hart -> NYK`, `Sabonis -> POR` 等）。
+
+13. **Season 3 (2023-2024) 模拟侧重、无形资产、99 项倾向与训练计划全维度热注入结案（Commit `4fb9e634`）**
+   - **完成状态**: **【零消耗确定性本地引擎全量热注入 100% PASS 并双写 `league_state.sqlite`】**
+   - **执行脚本与实机成效**:
+     1. **模拟侧重 (`src/apply_season3_sim_focus.py`)**: 30 队 `GAMEPLAN` 连续 12 字节 (`+0x7854`, 376..387) 写入无重复大核 Option 1~3 与 6 POE，并联动写入 `COACHDATA` (`+0xCE8`, offset 316)，CAS 100% PASS。导出目录：`C:\nba2k22\exports\20261128_season3_sim_focus_execution\`。
+     2. **无形资产 (`src/apply_season3_intangibles.py`)**: 477 名球员 `PLAYER+1088` 阶梯赋值（C1 96 / C2 92 / C3 88 / Starter 82 / 6th-7th 70 / Bench 50 / Deep Bench 28），CAS 100% PASS 并双写同步 476 条记录至 SQLite。导出目录：`C:\nba2k22\exports\20261128_season3_intangibles_execution\`。
+     3. **99 项倾向与训练 (`src/apply_season3_tendencies_and_training.py`)**: 为 486 名球员热写战术重力/触球/运球门槛/挡拆平滑动量与犯规安全锁（并同步 485 条至 SQLite），为 313 名匹配原生训练槽位的球员配置 `0x318` 位域模板及老幼防伤负荷强度（`<=25` Medium 3, `>=26` Low 2, override=1），全联盟 30 队激活团队背靠背双重休息锁（`0x54` bit 4/5），CAS 100% PASS。导出目录：`C:\nba2k22\exports\20261128_season3_tendencies_training_execution\`。
 
 ---
 
 ## 四、 待办事项与后续工作流 (Open Items)
 
-1. **球队研究任务轻量化流转落地（全任务规范以任务开始赛季为准）**：
-   - 落实人类 2026-11-26 最新战略决策：后续球队研究任务严禁开展重复从零分析；
-   - **全任务规范动态赛季绑定铁则**：所有相关任务规范（Doc 49 战术标准、Doc 85 倾向标准、Doc 86 训练标准、Doc 26 世界规则等）中，凡以单队战术任务产出报告作为分析依据的其他任务，**均严格以任务开始的所属赛季（Current Active Season）为准，动态匹配该赛季的专属报告目录与单队报告**，绝不固定读取某一个历史赛季的报告；
-   - **单赛季时效**：战术报告仅在当季有效，每个新赛季揭幕日均会由战术手册专项任务重新生成该赛季专属目录（`docs/tactical_designs_<SEASON>/`）与全新 30 队报告；
-   - 直接基于当季报告针对性派生：
-     1. 模拟侧重（Scoring Options 1~3 与 6 项 POE，Task 83 模式）；
-     2. 球员训练模板与防伤负荷（Doc 86 模式）；
-     3. 球员全量 99 项倾向与战术重力放大（Doc 85 模式）；
-     4. 全局世界线参数（Task 84 模式）。
-2. **执行模型调度与闭环回执审计**：
-   - 战术手册与体系（Task 88）已确认注入完毕并存盘；
-   - 协助人类根据世界线推进节奏，按依赖顺序调度执行剩余已就绪或待派生执行包：
-     1. 全局世界线参数（Task 84）：`C:\nba2k22\exports\20261123_worldline_settings_execution\`
-     2. 30 队教练模拟侧重（Task 83）：`C:\nba2k22\exports\20261123_simulated_gameplan_focus_execution\`
-     3. 30 队球员训练与倾向（Task 87）：`C:\nba2k22\exports\20261124_training_tendency_execution\`
-   - 执行完成后，收集并核对 `RECEIPT.json` 执行回执，断言 0 读写异常。
-3. **新赛季前瞻与选秀名单任务准备**：
-   - 监控赛季日历推进至新赛季首日（Day 1）与第 2 赛季休赛期；
-   - 准备启动 1985 届历史选秀名单真实化完善任务。
+1. **Season 3 (2023-2024) 存档固化与常规赛演进监控**：
+   - 确认人类在游戏内完成一次保存当前存档 **`MyLEAGUE0005`**，将 Season 3 六大子系统（战术手册 68 槽+独占 PlaybookID、模拟侧重、无形资产、99 项倾向、个人训练模板、团队防伤锁）全部热注入状态持久化落盘；
+   - 推进 2023-2024 赛季常规赛日历模拟，在后续月度/季末采集快照后，动态基于 `docs/tactical_designs_2023_2024/` 进行赛后战力兑现与轮换时间复盘审计。
+2. **球队研究与全维微调标准流转持续守则**：
+   - **全任务规范动态赛季绑定铁则**：所有下游任务规范（Doc 49、Doc 85、Doc 86、Doc 26 等）继续严格遵循“以当前任务开始的实际所属赛季为准”读取 `docs/tactical_designs_<SEASON>/`，严禁写死往季路径；
+   - **低额度确定性工程优先**：在模型额度受限时，优先依托现已验证的确定性 Python 编译/注入/CAS 验证管线完成 30 队同步，保持代码与回执纯洁。
+3. **1985 届之后历史选秀与下一赛季演进准备**：
+   - 监控 Season 3 推进至休赛期阶段时，准备执行对应 1986 届（第 3 纪元）与 2024 年休赛期双轨历史线交易签约及下一赛季 Day 1 战术手册刷新任务。
 
 ---
 
@@ -159,7 +157,7 @@
    - 人类告知：“你的角色是数据分析和决策角色”；
    - 模型立即定位并加载本领域的 [`09_Domain_Global_Mechanisms/roles/data_analysis_and_decision/BOOTSTRAP_GUIDE.md`](BOOTSTRAP_GUIDE.md)。
 2. **Step 2（恢复记忆与账本）**：
-   - 阅读同目录下的 [`OFFLINE_CONTEXT_MEMORY.md`](OFFLINE_CONTEXT_MEMORY.md)（恢复 12 大核心记忆单元）；
-   - 阅读本文件 [`CURRENT_STATE.md`](CURRENT_STATE.md)（对齐当前基线、已交付资产账本与待办事项）。
+   - 阅读同目录下的 [`OFFLINE_CONTEXT_MEMORY.md`](OFFLINE_CONTEXT_MEMORY.md)（恢复 14 大核心记忆单元）；
+   - 阅读本文件 [`CURRENT_STATE.md`](CURRENT_STATE.md)（对齐当前 Season 3 活动基线、已交付资产账本与待办事项）。
 3. **Step 3（输出回执，立即可用）**：
    - 输出标准的 `ROLE_INIT_RECEIPT` 回执，汇报当前基线与待办，无需人类重贴任何历史长文，即可立即进入分析、派单或审计状态！
