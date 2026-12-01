@@ -230,6 +230,23 @@ def run_cycle_injection(spec_path: str, commit: bool = False) -> Dict[str, Any]:
                     off = m.get("offset")
                     target_val = m.get("val_raw")
 
+                    if m.get("type") == "float32":
+                        # float32：按 IEEE754 小端 4 字节写入，回读逐字节比对（与 uint8 路径同样的 CAS 核验）
+                        expect = struct.pack("<f", float(m["val_float"]))
+                        if commit:
+                            write_addr = player_addr + off
+                            mem.write_bytes(write_addr, expect)
+                            rb_bytes = mem.read_bytes(write_addr, 4)
+                            if rb_bytes == expect:
+                                p_mods_ok += 1
+                                total_player_mods_verified += 1
+                            else:
+                                mismatches.append(f"Team {tabbr} {pname} 字段 {field} float32 回读不符: 写入 {expect.hex()}, 回读 {bytes(rb_bytes).hex()}")
+                        else:
+                            p_mods_ok += 1
+                            total_player_mods_verified += 1
+                        continue
+
                     if commit:
                         write_addr = player_addr + off
                         mem.write_bytes(write_addr, bytes([target_val]))
