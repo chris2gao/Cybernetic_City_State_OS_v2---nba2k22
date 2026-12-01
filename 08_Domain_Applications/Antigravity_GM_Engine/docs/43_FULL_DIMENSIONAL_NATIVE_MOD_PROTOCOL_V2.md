@@ -372,7 +372,7 @@ flowchart TD
 ### 规则一：REA Native 原生工具更新与零占位纯差分原则 (REA Native Only & Strict Sparse Delta)
 1. **严格使用 REA 原生方法更新**：
    - 更新操作必须严格通过 REA 工具调用游戏底层已认证的 Native 功能或安全包装接口；
-   - **严禁使用任意内存直接暴力写入 (Memory Poking / Raw VirtualWrite)**。
+   - **严禁使用任意内存直接暴力写入 (Memory Poking / Raw VirtualWrite)**。本条不适用于选秀名单（历史新秀）注入：选秀名单按 41 号 SOP 采用直接内存注入。
 2. **零占位假数据铁律 (No Placeholders / Dummies)**：
    - 接口文件中**严禁出现任何占位数据**（如 `65535`、`0`、`null`、未定角色或随机伪造数值）；
    - 文件内**仅包含本次明确需要更新的数值与设置项**；无需修改的设置绝对不写进文件，杜绝污染已有干净存档环境。

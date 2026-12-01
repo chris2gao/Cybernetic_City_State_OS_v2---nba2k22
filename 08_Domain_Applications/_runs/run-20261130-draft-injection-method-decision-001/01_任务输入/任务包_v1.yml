@@ -1,0 +1,57 @@
+task_packet:
+  task_id: nba2k22-draft-injection-method-decision-20261130
+  repository: chris2gao/Cybernetic_City_State_OS_v2---nba2k22
+  risk_tier: T1_standard
+  exact_base_sha: 4fb9e6340d211613122385a341519f2c46221aa1
+  branch: task/nba2k22-draft-injection-method-decision-20261130
+  objective: >-
+    按 Human 2026-11-30 裁定：选秀名单即直接内存注入，删除文档中对选秀名单内存写入的禁止与审批门，并把分歧裁决落盘为 run 记录。
+  source_evidence:
+    - 08_Domain_Applications/Antigravity_GM_Engine/docs/41_HISTORICAL_DRAFT_CLASS_NATIVE_EXECUTION_SOP.md
+    - 08_Domain_Applications/Antigravity_GM_Engine/docs/43_FULL_DIMENSIONAL_NATIVE_MOD_PROTOCOL_V2.md
+    - 08_Domain_Applications/Antigravity_GM_Engine/docs/20_HISTORICAL_DRAFT_POOL_AND_INJECTION_SPEC.md
+  allowed_changed_paths:
+    - 08_Domain_Applications/Antigravity_GM_Engine/docs/41_HISTORICAL_DRAFT_CLASS_NATIVE_EXECUTION_SOP.md
+    - 08_Domain_Applications/Antigravity_GM_Engine/docs/43_FULL_DIMENSIONAL_NATIVE_MOD_PROTOCOL_V2.md
+    - 08_Domain_Applications/Antigravity_GM_Engine/docs/20_HISTORICAL_DRAFT_POOL_AND_INJECTION_SPEC.md
+    - 08_Domain_Applications/_runs/run-20261130-draft-injection-method-decision-001/**
+  required_tests:
+    - changed_path_ledger_within_allowlist
+  prohibitions:
+    - modify_master_without_required_Human_confirmation
+    - force_push
+    - rebase
+    - squash
+    - game_memory_write
+    - modify_historical_task_packets_in_C_nba2k22
+  big_task: false
+  development_loop:
+    mode: one_step_sufficient
+    progress_evidence: 08_结论/裁决清单_v1.md
+    convergence_condition: 三处文档改动与裁决记录落盘，任务分支推送并读回
+    series_id: null
+    review_mode: deferred_to_series
+  publisher:
+    principal_binding: local_authenticated
+    publication_transport: local_git
+    source_branch_publication: task_scope_default
+    master_integration_confirmation: not_requested
+    expected_remote_master_head: 8c0f9fcd28817bcb92ffc45c78eef8601ccdc07b
+  big_task_confirmation_closure:
+    enabled: false
+    known_confirmation_required_actions: []
+    preconfirmed_actions: []
+    uncovered_actions: []
+  executor_profile:
+    provider: Anthropic
+    model: claude-haiku-5-5
+    reasoning_effort: runtime_default
+    mode: standard
+    rollout_token_budget: null
+    routing_basis: 数据分析与决策角色在本窗口的文档修订与裁决记录，不派发后端执行。
+    authority: routing_only
+  verification_profile:
+    reproduce_before_change: not_required
+    independent_reviewer: <未指定>
+    different_model_family: true
+    different_measurement_tool: false

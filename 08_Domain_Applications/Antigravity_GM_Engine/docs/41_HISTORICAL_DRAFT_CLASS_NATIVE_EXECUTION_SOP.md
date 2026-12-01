@@ -33,6 +33,8 @@
 
 ## 二、 施工纪律与五大防错铁律 (Constitutional Boundaries)
 
+> **写入方式（已裁定）**：选秀名单注入采用直接内存注入（`inject_draft_class_live.py`），不走 REA 原生动作；本 SOP 的内存写入步骤是授权流程，不构成违规。
+
 在注入任何数据前，必须严格遵守以下五大宪法防错铁律：
 
 ### 1. 选秀池活动槽位寻址绝对准则 (Active Draft Pool vs. Vault)

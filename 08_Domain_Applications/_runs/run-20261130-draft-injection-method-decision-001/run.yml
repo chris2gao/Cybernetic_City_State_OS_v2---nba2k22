@@ -1,0 +1,16 @@
+run_id: run-20261130-draft-injection-method-decision-001
+task: nba2k22-draft-injection-method-decision-20261130
+repository: chris2gao/Cybernetic_City_State_OS_v2---nba2k22
+base_branch: task/nba2k22-v2-full-dimensional-realism-rebalance
+base_sha: 4fb9e6340d211613122385a341519f2c46221aa1
+branch: task/nba2k22-draft-injection-method-decision-20261130
+ownership: domain-owned (08_Domain_Applications/)
+purpose: 按 Human 裁定删除选秀名单内存写入禁令，并记录分歧裁决。
+outputs:
+  - 08_结论/裁决清单_v1.md
+  - 01_任务输入/任务包_v1.yml
+verification:
+  changed_path_ledger_within_allowlist: 见完成指针
+  independent_review: not_run
+game_writes: false
+lifecycle: candidate_pending_validation

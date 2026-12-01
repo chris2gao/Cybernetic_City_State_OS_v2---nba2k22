@@ -1,6 +1,6 @@
 # NBA 2K22 历史球员池全景数据库与新秀槽位注入规范 (Historical Draft Pool & Rookie Injection Spec)
 
-> **实现边界：** 全局球员池抓取与按 `raw_struct[0x70] & 0xE0 == 0xE0` 查找历史新秀已可用；选秀目标槽位写入目前未完成实机校准/实现。本文中的注入伪代码不是可执行能力。未来任何槽位写入都要先提交变更方案并取得玩家批准，再做只读目标校验、写入和回读验证。总审批和证据规则见 [22_DATA_SOURCE_AND_DECISION_GOVERNANCE.md](22_DATA_SOURCE_AND_DECISION_GOVERNANCE.md)。
+> **实现边界：** 全局球员池抓取与按 `raw_struct[0x70] & 0xE0 == 0xE0` 查找历史新秀已可用；选秀目标槽位写入目前未完成实机校准/实现。本文中的注入伪代码不是可执行能力。选秀名单槽位写入采用直接内存注入，执行与 CAS 回读校验流程见 [41 号 SOP](41_HISTORICAL_DRAFT_CLASS_NATIVE_EXECUTION_SOP.md)。总审批和证据规则见 [22_DATA_SOURCE_AND_DECISION_GOVERNANCE.md](22_DATA_SOURCE_AND_DECISION_GOVERNANCE.md)。
 
 本文记录 NBA 2K22 **全量球员池总账本**、历史新秀候选查询规则，以及未来 60 个新秀槽位覆盖的安全边界；槽位写入目前尚未实现。
 
