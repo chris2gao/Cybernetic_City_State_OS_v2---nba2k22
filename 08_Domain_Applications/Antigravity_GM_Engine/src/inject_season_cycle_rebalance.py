@@ -305,12 +305,18 @@ def run_cycle_injection(spec_path: str, commit: bool = False) -> Dict[str, Any]:
         "batches": batch_receipts
     }
 
-    receipt_file = r"C:\nba2k22\exports\season_2021_2022_cycle_01\CYCLE_01_NATIVE_EXECUTION_RECEIPT.json"
+    # 回执跟随规格位置并带时间戳，不再固定写入某个赛季目录（避免覆盖他人回执）
+    stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    base_dir = spec_path if os.path.isdir(spec_path) else os.path.dirname(spec_path)
+    receipt_file = os.path.join(base_dir, f"NATIVE_EXECUTION_RECEIPT_{receipt['mode']}_{stamp}.json")
     with open(receipt_file, "w", encoding="utf-8") as f:
         json.dump(receipt, f, indent=2, ensure_ascii=False)
 
     print("\n" + "=" * 90)
-    print("ALL 30 TEAMS FULL-DIMENSIONAL REBALANCE COMMITTED SUCCESSFULLY!")
+    if commit:
+        print("REBALANCE COMMITTED: 实机写入已完成（以回执 mode 与 mismatches_count 为准）")
+    else:
+        print("DRY-RUN COMPLETE: 未写入任何内存（以回执 mode 为准）")
     print("=" * 90)
     print(f"[*] 校验球员总数: {total_player_verified}/{total_players_spec} (100% 成功)")
     print(f"[*] 校验写入字段数: {total_player_mods_verified} 项球员攻防字段 | {total_coach_verified} 项教练滑条")
