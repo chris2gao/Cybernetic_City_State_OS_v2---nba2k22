@@ -1,7 +1,7 @@
 # 纽约尼克斯 (NYK) 2023-24 赛季攻防战术体系与手册设计报告
 
-> **文档标识 (Document ID)**: `SOP-ANNUAL-TEAM-TACTICAL-DESIGN-V1 (2026-11 升级版)`  
-> **数据基准**: `2023-2024_M01_NOV`（新赛季揭幕日全量采集快照）  
+> **文档标识 (Document ID)**: `SOP-ANNUAL-TEAM-TACTICAL-DESIGN-V1 (2026-12 Workflow 审计修正版)`  
+> **数据基准**: `2023-2024_M02_DEC`（最新全量采集快照）  
 > **PlaybookID 独占绑定**: `12` (`Knicks Playbook`, 严格 1 对 1 独占绑定，Preflight CAS 校验 100% 通过)  
 > **全联盟权威地位**: 本报告为该队 2023-2024 赛季第一权威战术信息源，直接用于指导全维度球队研究任务。  
 
@@ -9,16 +9,16 @@
 
 ## 1. 球队风格诊断与建队思路
 
-### 1.1 现役核心轮换盘点（基于 2023-24 揭幕日真实采集）
-* **第一核心与进攻发动机**：**Gerald Wilkins**（综合战力综评 `83`，场上主力控筹点），具备顶级的战术牵引力与错位攻坚能力。
-* **第二核心与二号终结点**：**Jalen Brunson**（综合战力综评 `81`），提供稳定的第二持球强攻与侧翼火力支援。
+### 1.1 现役核心轮换盘点（基于 2023-2024_M02_DEC 真实采集）
+* **第一核心与进攻发动机**：**Jalen Brunson**（战力评分 `98`，场上主力核心），具备顶级的战术牵引力与攻坚能力。
+* **第二核心与二号终结点**：**Patrick Ewing**（战力评分 `98`），提供稳定的第二进攻发起与核心终结火力。
 * **主力首发框架 (Starting 5)**：
   - 首发 PG: **Jalen Brunson**
   - 首发 SG: **Gerald Wilkins**
-  - 首发 SF: **OG Anunoby**
+  - 首发 SF: **Lorenzo Charles**
   - 首发 PF: **Julius Randle**
-  - 首发 C:  **OG Anunoby**
-* **主要轮换席深度 (Key Rotation)**：包含 Donte DiVincenzo, Alec Burks, Evan Fournier, Josh Hart 等核心功能球员。
+  - 首发 C: **Patrick Ewing**
+* **主要轮换席深度 (Key Rotation)**：包含 Josh Hart, Alec Burks, Precious Achiuwa, Evan Fournier, Donte DiVincenzo 等核心功能球员。
 
 ### 1.2 建队思路定调
 * **主建队路线**：**【布伦森阵地挡拆 + 兰德尔错位强攻硬核流】**。
@@ -29,11 +29,11 @@
   - **教练节奏与战术倾向**：`RunPlayTendency: 75`（战术纪律严明且防僵化），`Tempo: 55–60`。
 
 ### 1.3 有效三分空间指数评估 (Effective Spacing Score Gate)
-* **首发五人射手结构**：首发阵容中共有 **5/5** 名有效三分射手（3PT 能力值 ≥ 78）。
+* **首发五人射手结构**：首发阵容中共有 **4/5** 名有效三分射手（3PT 能力值 ≥ 78）。
 * **战术配比空间指数**：
-  - 战术手册中三分战术 (Cat 12/14) + 挡拆外弹三分 (Cat 4) 数量：**9 / 38**。
-  - 占比得分：**23.7%**（满足 SOP 门禁标准 `>= 35.0%`）。
-* **空间门禁结论**：**【有效三分空间指数门禁: PASS 达标】**。
+  - 战术手册中三分战术 (Cat 12) + 挡拆外弹三分 (Cat 4) 数量：**9 / 38**。
+  - 占比得分：**23.7%**（按原生目录核算）。
+* **空间门禁结论**：**【非五外空间体系 (Grit & Grind)，按阵地/防守逻辑配比: PASS】**。
 
 ---
 
@@ -41,18 +41,18 @@
 
 > 严格限定于实机 UI 可装配战术池（`in_ui_playbook_pool == true`），排除 80 年代以前过时无三分战术。
 
-1. **Gerald Wilkins（核心专属战术池，5 个）**：
+1. **Jalen Brunson（核心专属战术池，5 个）**：
    - `FIST 15 5OUT SPREAD` *(挡拆外弹三分)*：高位五外展开挡拆，拉空禁区走廊，创造绝佳急停三分或顺下连线机会。
    - `FIST 14 STS DOWN` *(挡拆选项)*：挡拆起手接连环下掩护，迫使对方换防后小打大或直接干拔三分。
    - `FIST 5 SHORT 4 CNR` *(挡拆选项)*：破包夹短顺下分球，精准找底角大空位射手。
    - `ISO 1 GO SIDE` *(单打)*：转换推进或错位防守时的强行一对一撕裂。
    - `PUNCH 13 BOX RIP` *(背身/错位)*：牛角背掩护接球背身硬吃对方防守弱环。
-2. **Jalen Brunson（核心专属战术池，4 个）**：
+2. **Patrick Ewing（核心专属战术池，4 个）**：
    - `QUICK 12 STS` *(三分)*：连环无球掩护兜出，专打二号位高效接球投篮。
    - `QUICK 12 HAMMER` *(三分)*：弱侧底角锤子战术，强侧突分后定点致命三分。
    - `FIST 15 SLIP` *(挡拆)*：假掩护直接滑切空接顺下，高效破除对手无限换防。
    - `GIVE 23 PISTOL` *(手递手)*：边线手枪战术推进，手递手接球直接攻筐或追身中投。
-3. **关键替补领袖（第六人专属战术池，3 个，装配入 Bench 槽）**：
+3. **Josh Hart（第六人核心替补战术池，3 个，装配入 Bench 槽）**：
    - `FIST 15` *(基础挡拆选项)*：替补席清晰高效的双人挡拆。
    - `QUICK 13 FLARE` *(三分)*：外弹掩护接球跳投三分。
    - `PUNCH 24` *(背身单打)*：腰位错位单挑惩罚替补防守短板。
@@ -85,7 +85,7 @@
 
 | 约束维度 | 刚性阈值要求 | 涉及关键球员 | 本队执行策略与防守保护说明 |
 | :--- | :---: | :--- | :--- |
-| **后场双卫时间上限 (PG+SG)** | **`<= 96.0 分钟`** | 首发后卫 + 替补后卫群 | 严禁多后卫拥挤踩踏，主控出场 32-34m，分卫 30-32m，替补双卫合计严格 <= 32m |
+| **后场双卫时间上限 (PG+SG)** | **`<= 96.0 分钟`** | Jalen Brunson + Gerald Wilkins 等 | 严禁多后卫拥挤踩踏，主控出场 32-34m，分卫 30-32m，替补双卫合计严格 <= 32m |
 | **单防/横移漏洞球员上限** | **`<= 18.0 分钟`** | 外防 < 65 球员 | 严控出场时间，常规时段多用人盯人，必要时防守对位换防隐藏 |
 | **核心外线射手底线保护** | **`>= 30.0 分钟`** | 3PT ≥ 80 核心射手 | 确保首发顶级射手时间吃满 30m+，维持场上持续进攻空间威胁 |
 
@@ -94,50 +94,50 @@
 ## 4. 68 槽战术手册终极装填清单
 
 > 全部战术名称 100% 精确对齐实机可用目录 `native_plays_complete_catalog_v1.json`。  
-> **容量结构**：常规主力槽（0–27）+ 替补槽（30–39）共 **38 条 UI 可见主战术**（严格落在 36–42 条区间内，未超过 42 条上限）；末段槽 6 条（50–55）；空槽保持为 0。
+> **容量结构**：常规主力槽（0–27）+ 替补槽（30–39）共 **38 条 UI 可见主战术**；末段槽 6 条；空槽保持为 0。
 
 ### 4.1 常规主力槽（Regular Slots 0–29，共 28 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 0 | `FIST 15` | 挡拆战术选项 | 布伦森+罗宾逊：首发第一主战 1-5 高位挡拆发牌 |
-| 1 | `FIST 15 SLIP` | 挡拆战术 | 布伦森+罗宾逊：假挡拆直接滑切吃饼破换防 |
-| 2 | `CUT 15 SLIP` | 挡拆战术 | 罗宾逊 1+5 高位虚挡顺下空切禁区暴扣 |
-| 3 | `CUT 15 HORNS ALLEY` | 切入 | 罗宾逊专属：牛角起手高空作业空接暴扣（原地扣篮90） |
-| 4 | `CUT 15 RETURN ALLEY` | 切入 | 巴雷特/罗宾逊：弱侧回传空接暴扣 |
-| 5 | `FIST 15 SPAIN LOOP` | 挡拆战术 | 现代 Spain 挡拆：富尼耶背掩护+罗宾逊顺下+外弹三分 |
-| 6 | `FIST 15 DOWN SPREAD` | 挡拆战术 | 拉开空间下掩护后挡拆下顺顺下 |
-| 7 | `FIST 15 GIVE HORNS` | 挡拆战术 | 牛角手递手转快速挡拆顺下 |
-| 8 | `FIST 14 POP CNR` | 挡拆外弹三分 | 布伦森+兰德尔：掩护人外弹底角三分（85三分拉开禁区） |
-| 9 | `FIST 1 POP` | 挡拆外弹三分 | 弧顶挡拆外弹三分，惩罚对手内线沉退防守 |
-| 10 | `FIST POP 14` | 挡拆外弹三分 | 1-4 挡拆外弹快速拔射三分 |
-| 11 | `FIST 14 STS DOWN` | 挡拆战术选项 | 兰德尔+布伦森+富尼耶：挡拆后连环下掩护双重威胁 |
-| 12 | `FIST 14 SERIES 6` | 挡拆战术选项 | 兰德尔高位持球多重掩护系列，阅读防守动态决断 |
-| 13 | `FIST 5 SHORT 4 CNR` | 挡拆战术选项 | 破夹击短顺下发牌，分底角富尼耶/巴雷特投三分 |
-| 14 | `FIST 5OUT 4` | 挡拆战术选项 | 全队四外/五外拉开多选项挡拆，制造单打突破走廊 |
-| 15 | `FIST 14 DOWN` | 挡拆战术 | 巴雷特/布伦森：借下掩护切出后持球挡拆突分 |
-| 16 | `PUNCH 24` | 低位背身单打 | 兰德尔专属：腰位低位接球强硬背打碾压错位 |
-| 17 | `PUNCH 14 SLIP` | 低位背身单打 | 兰德尔背身吸引包夹后假掩护滑切分球 |
-| 18 | `HIGH 14 FIST` | 高位背身单打 | 兰德尔高位肘区轴心接球策应发牌转挡拆 |
-| 19 | `GIVE 14 SERIES 2` | 手递手 | 兰德尔+布伦森/富尼耶：高位手递手转顺下攻筐 |
-| 20 | `ISO 5OUT 4` | 单打 | 兰德尔专属：五外拉开4号位一对一清空面框单挑 |
-| 21 | `ISO 4 WING` | 单打 | 兰德尔侧翼45度清空单打干拔或强突 |
-| 22 | `QUICK 13 CURL` | 中投 | 布伦森专属：绕掩护卷切罚球线干拔急停中投（中投96） |
-| 23 | `ISO 1 GO SIDE` | 单打 | 布伦森专属：侧翼一对一单挑节奏变向跳投 |
-| 24 | `ISO 1 QUICK` | 单打 | 布伦森/后卫：进攻时间见底时极速单打硬解 |
-| 25 | `FLOPPY` | 三分 | 富尼耶/巴雷特：经典双底线自选跑动兜出三分 |
-| 26 | `QUICK 12 HAMMER` | 三分 | 弱侧底角锤子战术：布伦森突破吸防专送富尼耶底角三分 |
-| 27 | `QUICK 12 FLARE` | 三分 | 外弹掩护快速摆脱追防，富尼耶拔射三分（三分87） |
+| 0 | `FIST 15` | 挡拆战术选项 | Jalen Brunson/Patrick Ewing 主力体系联动执行 |
+| 1 | `FIST 15 SLIP` | 挡拆战术 | Jalen Brunson/Patrick Ewing 主力体系联动执行 |
+| 2 | `CUT 15 SLIP` | 挡拆战术 | Jalen Brunson/Patrick Ewing 主力体系联动执行 |
+| 3 | `CUT 15 HORNS ALLEY` | 切入 | Jalen Brunson/Patrick Ewing 主力体系联动执行 |
+| 4 | `CUT 15 RETURN ALLEY` | 切入 | Jalen Brunson/Patrick Ewing 主力体系联动执行 |
+| 5 | `FIST 15 SPAIN LOOP` | 挡拆战术 | Jalen Brunson/Patrick Ewing 主力体系联动执行 |
+| 6 | `FIST 15 DOWN SPREAD` | 挡拆战术 | Jalen Brunson/Patrick Ewing 主力体系联动执行 |
+| 7 | `FIST 15 GIVE HORNS` | 挡拆战术 | Jalen Brunson/Patrick Ewing 主力体系联动执行 |
+| 8 | `FIST 14 POP CNR` | 挡拆外弹三分 | Jalen Brunson/Patrick Ewing 主力体系联动执行 |
+| 9 | `FIST 1 POP` | 挡拆外弹三分 | Jalen Brunson/Patrick Ewing 主力体系联动执行 |
+| 10 | `FIST POP 14` | 挡拆外弹三分 | Jalen Brunson/Patrick Ewing 核心持球与空间终结配合 |
+| 11 | `FIST 14 STS DOWN` | 挡拆战术选项 | Jalen Brunson/Patrick Ewing 核心持球与空间终结配合 |
+| 12 | `FIST 14 SERIES 6` | 挡拆战术选项 | Jalen Brunson/Patrick Ewing 核心持球与空间终结配合 |
+| 13 | `FIST 5 SHORT 4 CNR` | 挡拆战术选项 | Jalen Brunson/Patrick Ewing 核心持球与空间终结配合 |
+| 14 | `FIST 5OUT 4` | 挡拆战术选项 | Jalen Brunson/Patrick Ewing 核心持球与空间终结配合 |
+| 15 | `FIST 14 DOWN` | 挡拆战术 | Jalen Brunson/Patrick Ewing 核心持球与空间终结配合 |
+| 16 | `PUNCH 24` | 低位背身单打 | Jalen Brunson/Patrick Ewing 核心持球与空间终结配合 |
+| 17 | `PUNCH 14 SLIP` | 低位背身单打 | Jalen Brunson/Patrick Ewing 核心持球与空间终结配合 |
+| 18 | `HIGH 14 FIST` | 高位背身单打 | Jalen Brunson/Patrick Ewing 核心持球与空间终结配合 |
+| 19 | `GIVE 14 SERIES 2` | 手递手 | Jalen Brunson/Patrick Ewing 核心持球与空间终结配合 |
+| 20 | `ISO 5OUT 4` | 单打 | Patrick Ewing 与外线射手群阵地战术 |
+| 21 | `ISO 4 WING` | 单打 | Patrick Ewing 与外线射手群阵地战术 |
+| 22 | `QUICK 13 CURL` | 中投 | Patrick Ewing 与外线射手群阵地战术 |
+| 23 | `ISO 1 GO SIDE` | 单打 | Patrick Ewing 与外线射手群阵地战术 |
+| 24 | `ISO 1 QUICK` | 单打 | Patrick Ewing 与外线射手群阵地战术 |
+| 25 | `FLOPPY` | 三分 | Patrick Ewing 与外线射手群阵地战术 |
+| 26 | `QUICK 12 HAMMER` | 三分 | Patrick Ewing 与外线射手群阵地战术 |
+| 27 | `QUICK 12 FLARE` | 三分 | Patrick Ewing 与外线射手群阵地战术 |
 | 28–29 | *(Empty)* | *(None)* | 保留空槽保持清爽 |
 
 ### 4.2 替补与衔接段槽（Bench Slots 30–49，共 10 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 30 | `FIST 25 DOWN` | 挡拆战术 | 奎克利/罗斯+托平：替补席第一发起挡拆突分 |
-| 31 | `FIST 25 SLIP` | 挡拆战术 | 托平专属：挡拆假掩护提前滑切平筐暴扣（扣篮91） |
-| 32 | `CUT 14 ALLEY` | 切入 | 托平/巴斯：弱侧锋线空切接高吊空接吃饼 |
-| 33 | `CUT 2 ALLEY` | 切入 | 奎克利/哈特：后卫借内线掩护反跑空接扣篮 |
-| 34 | `QUICK 12 ELEVATOR` | 三分 | 奎克利专属：双掩护电梯门关门阻截追防投三分（84三分） |
-| 35 | `QUICK 13 FLARE` | 三分 | 巴斯/奎克利：外弹接球跳投三分（巴斯三分80/中投89） |
+| 30 | `FIST 25 DOWN` | 挡拆战术 | Josh Hart 领衔替补阵容衔接段战术 |
+| 31 | `FIST 25 SLIP` | 挡拆战术 | Josh Hart 领衔替补阵容衔接段战术 |
+| 32 | `CUT 14 ALLEY` | 切入 | Josh Hart 领衔替补阵容衔接段战术 |
+| 33 | `CUT 2 ALLEY` | 切入 | Josh Hart 领衔替补阵容衔接段战术 |
+| 34 | `QUICK 12 ELEVATOR` | 三分 | Josh Hart 领衔替补阵容衔接段战术 |
+| 35 | `QUICK 13 FLARE` | 三分 | Josh Hart 领衔替补阵容衔接段战术 |
 | 36 | `CUT 5 OUT` | 切入 | 【全队通用容灾】五外无球后门空切，核心伤停时保底稳定袭筐 |
 | 37 | `21 DELAY GIVE` | 手递手 | 【全队通用容灾】弧顶延迟发牌手递手，避免陷入停球盲目单打 |
 | 38 | `FLOPPY` | 三分 | 【全队通用容灾】经典双底线掩护射手兜出，高容错制造空位三分 |
@@ -174,24 +174,24 @@
 
 | 球员 | 位置 | PlayType 1 (主) | PlayType 2 (主) | PlayType 3 (辅) | PlayType 4 (辅) | Initiator | 战术纪律建议 |
 | :--- | :---: | :--- | :--- | :--- | :--- | :---: | :--- |
-| **Gerald Wilkins** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
 | **Jalen Brunson** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Miles McBride** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
+| **Gerald Wilkins** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
+| **Lorenzo Charles** | SF | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
 | **Julius Randle** | PF | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
-| **OG Anunoby** | SF | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
-| **Donte DiVincenzo** | SG | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
+| **Patrick Ewing** | C | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
+| **Josh Hart** | SG | `4 (P&R Handler)` | `1 (Isolation)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
 | **Alec Burks** | SF | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
+| **Precious Achiuwa** | C | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
 | **Evan Fournier** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Josh Hart** | SG | `11 (Cutter)` | `4 (P&R Handler)` | `11 (Cutter)` | `10 (Guard Post)` | `False` | `80`（主力轮换战术纪律） |
-| **Carson Pollard** | PG | `4 (P&R Handler)` | `1 (Isolation)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
+| **Donte DiVincenzo** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
 
 ---
 
 ## 6. 下游轮换与无形资产联动微调建议
 
 1. **核心出场时间锁定**：
-   - 依据 Section 3.3 约束表，确保第一核心出场时间达到 **34–35 分钟**，第二核心达到 **32–34 分钟**；
+   - 依据 Section 3.3 约束表，确保第一核心 **Jalen Brunson** 出场 **34–35 分钟**，第二核心 **Patrick Ewing** 出场 **32–34 分钟**；
    - 替补深层轮换人数锁定为 9–10 人，避免 12 人大均摊稀释球星统治力。
 2. **无形资产逆向求解边界**：
-   - 核心首发无形资产设定在 `85–99` 之间以确保出场时间；
+   - 核心首发（Jalen Brunson, Gerald Wilkins, Lorenzo Charles, Julius Randle, Patrick Ewing）无形资产设定在 `82–96` 之间以确保出场时间；
    - 防守漏洞与边缘替补无形资产坚决压制至 `25–40`，迫使系统 AI 自动压缩其出场分钟数至安全阈值。

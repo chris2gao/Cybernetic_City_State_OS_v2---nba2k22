@@ -43,22 +43,17 @@ def norm_name(s: str) -> str:
 def parse_roles_from_report(report_path: Path):
     doc = report_path.read_text(encoding="utf-8")
 
-    c1 = re.search(r"第一核心[^\n]*?\*\*([A-Za-z\s\.\-\'\’]+)\*\*", doc)
-    c2 = re.search(r"第二核心[^\n]*?\*\*([A-Za-z\s\.\-\'\’]+)\*\*", doc)
+    c1 = re.search(r"第一核心与进攻发动机\*\*：\*\*([^*]+)\*\*", doc)
+    c2 = re.search(r"第二核心与二号终结点\*\*：\*\*([^*]+)\*\*", doc)
     c1_name = c1.group(1).strip() if c1 else None
     c2_name = c2.group(1).strip() if c2 else None
 
-    starters = []
-    for line in doc.splitlines():
-        if "首发" in line and ":" in line:
-            sm = re.search(r"\*\*([A-Za-z\s\.\-\'\’]+)\*\*", line)
-            if sm:
-                starters.append(sm.group(1).strip())
+    starters = [m[1].strip() for m in re.findall(r"- 首发 (PG|SG|SF|PF|C):\s+\*\*([^*]+)\*\*", doc)]
 
     key_rotation = []
-    rot_m = re.search(r"主要轮换席深度[^\n]*\n([^\n]+)", doc)
+    rot_m = re.search(r"主要轮换席深度[^\n]*?包含\s*([^\n]+?)\s*等", doc)
     if rot_m:
-        key_rotation = [p.strip() for p in re.findall(r"([A-Z][a-zA-Z\.\s\-]+)", rot_m.group(1)) if len(p.strip()) > 3]
+        key_rotation = [p.strip() for p in rot_m.group(1).split(",") if len(p.strip()) > 2]
 
     return {
         "core1": c1_name,
@@ -100,16 +95,23 @@ def execute_intangibles_balance(commit: bool = False):
         tname = teams[tid]["name"]
         taddr = teams[tid]["address"]
 
-        # 优先读取刚刚注入完成的高内聚 Sim Focus 规格（保持大核绝对对齐）
+        rep_path = REPORTS_DIR / f"{tabbr}_2023_2024_TACTICAL_DESIGN_REPORT.md"
+        roles = parse_roles_from_report(rep_path) if rep_path.exists() else {"core1": None, "core2": None, "starters": [], "rotation": []}
+        c1_name = roles["core1"]
+        c2_name = roles["core2"]
+        starter_norms = {norm_name(s) for s in roles["starters"]}
+        rot_norms = {norm_name(r) for r in roles["rotation"]}
+
+        # 若 Sim Focus 存在第三核心且不与前二核心重复，作为 C3
         sim_spec_path = SIM_FOCUS_DIR / f"{tabbr}_sim_focus_spec.json"
-        opt_names = []
+        c3_name = None
         if sim_spec_path.exists():
             sim_spec = json.loads(sim_spec_path.read_text(encoding="utf-8"))
-            opt_names = [opt["name"] for opt in sim_spec.get("scoring_options", []) if opt.get("name")]
-
-        c1_name = opt_names[0] if len(opt_names) > 0 else None
-        c2_name = opt_names[1] if len(opt_names) > 1 else None
-        c3_name = opt_names[2] if len(opt_names) > 2 else None
+            for opt in sim_spec.get("scoring_options", []):
+                oname = opt.get("name")
+                if oname and norm_name(oname) not in {norm_name(c1_name or ""), norm_name(c2_name or "")}:
+                    c3_name = oname
+                    break
 
         live_roster = []
         for slot in range(25):
@@ -136,12 +138,12 @@ def execute_intangibles_balance(commit: bool = False):
             slot = p["slot"]
             norm_p = norm_name(pname)
 
-            # 阶梯式无形资产标定逻辑
-            is_c1 = c1_name and norm_name(c1_name) in norm_p
-            is_c2 = c2_name and norm_name(c2_name) in norm_p
-            is_c3 = c3_name and norm_name(c3_name) in norm_p
-            is_starter = slot < 5
-            is_rot = 5 <= slot <= 7
+            # 阶梯式无形资产标定逻辑 (严格对齐报告核心/首发/轮换，严禁按数组 slot<5 误判)
+            is_c1 = c1_name and norm_name(c1_name) == norm_p
+            is_c2 = c2_name and norm_name(c2_name) == norm_p
+            is_c3 = c3_name and norm_name(c3_name) == norm_p
+            is_starter = norm_p in starter_norms
+            is_rot = norm_p in rot_norms
 
             if is_c1:
                 target_inta = 96
@@ -200,29 +202,40 @@ def execute_intangibles_balance(commit: bool = False):
         out_team = OUT_DIR / f"{tabbr}_intangibles_spec.json"
         out_team.write_text(json.dumps(team_summary, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # 双写持久化至 SQLite
+    # 双写持久化至 SQLite (动态绑定最新 2023-2024 快照并使用 raw_struct 全名匹配)
     if commit and db_updates and DB_PATH.exists():
         conn = sqlite3.connect(DB_PATH)
         cursor = conn.cursor()
+        snap_row = cursor.execute("""
+            SELECT snapshot_id FROM monthly_snapshots
+            WHERE snapshot_id LIKE '2023-2024%'
+            ORDER BY rowid DESC LIMIT 1
+        """).fetchone()
+        latest_snap = snap_row[0] if snap_row else "2023-2024_M01_NOV"
         db_synced = 0
-        cursor.execute("SELECT roster_slot, player_name, raw_struct FROM player_source_details WHERE snapshot_id='2023-2024_M01_NOV'")
+        cursor.execute("SELECT team_id, roster_slot, player_name, raw_struct FROM player_source_details WHERE snapshot_id=?", (latest_snap,))
         rows = cursor.fetchall()
-        for raw_tuple in db_updates:
-            target_raw, target_name = raw_tuple
-            for slot, db_pname, r_struct in rows:
-                if r_struct and len(r_struct) > 1088 and (target_name.lower() in db_pname.lower() or db_pname.lower() in target_name.lower()):
+        for target_raw, target_name in db_updates:
+            t_norm = norm_name(target_name)
+            for db_tid, slot, db_pname, r_struct in rows:
+                if not r_struct or len(r_struct) <= 1088:
+                    continue
+                last = r_struct[0x00:0x28].decode("utf-16le", errors="ignore").split("\x00")[0].strip()
+                first = r_struct[0x28:0x50].decode("utf-16le", errors="ignore").split("\x00")[0].strip()
+                full_db = f"{first} {last}".strip() or db_pname
+                if norm_name(full_db) == t_norm or norm_name(db_pname) == t_norm:
                     ba = bytearray(r_struct)
                     ba[1088] = target_raw
                     cursor.execute("""
-                        UPDATE player_source_details 
-                        SET raw_struct=? 
-                        WHERE snapshot_id='2023-2024_M01_NOV' AND player_name=?
-                    """, (bytes(ba), db_pname))
+                        UPDATE player_source_details
+                        SET raw_struct=?
+                        WHERE snapshot_id=? AND team_id=? AND roster_slot=?
+                    """, (bytes(ba), latest_snap, db_tid, slot))
                     db_synced += 1
                     break
         conn.commit()
         conn.close()
-        print(f"[+] SQLite 数据库双写持久化同步成功: {db_synced} 名球员记录更新")
+        print(f"[+] SQLite 数据库 ({latest_snap}) 双写持久化同步成功: {db_synced} 名球员记录更新")
 
     out_receipt = OUT_DIR / "30_TEAMS_SEASON3_INTANGIBLES_RECEIPT.json"
     out_receipt.write_text(json.dumps(receipt, ensure_ascii=False, indent=2), encoding="utf-8")

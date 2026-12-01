@@ -84,7 +84,13 @@ def load_db_coaching_and_teams():
     cursor.execute("SELECT team_id, abbreviation, name FROM teams")
     teams = {r[1]: (r[0], r[2]) for r in cursor.fetchall()}
 
-    cursor.execute("SELECT team_id, observation_json FROM coaching_team_observations WHERE snapshot_id='2023-2024_M01_NOV'")
+    snap_row = cursor.execute("""
+        SELECT snapshot_id FROM monthly_snapshots
+        WHERE snapshot_id LIKE '2023-2024%'
+        ORDER BY rowid DESC LIMIT 1
+    """).fetchone()
+    latest_snap = snap_row[0] if snap_row else "2023-2024_M01_NOV"
+    cursor.execute("SELECT team_id, observation_json FROM coaching_team_observations WHERE snapshot_id=?", (latest_snap,))
     coach_obs = {}
     for tid, obs in cursor.fetchall():
         d = json.loads(obs) if obs else {}

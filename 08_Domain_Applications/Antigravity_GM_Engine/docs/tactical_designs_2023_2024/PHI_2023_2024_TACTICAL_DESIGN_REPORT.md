@@ -1,7 +1,7 @@
 # 费城 76 人 (PHI) 2023-24 赛季攻防战术体系与手册设计报告
 
-> **文档标识 (Document ID)**: `SOP-ANNUAL-TEAM-TACTICAL-DESIGN-V1 (2026-11 升级版)`  
-> **数据基准**: `2023-2024_M01_NOV`（新赛季揭幕日全量采集快照）  
+> **文档标识 (Document ID)**: `SOP-ANNUAL-TEAM-TACTICAL-DESIGN-V1 (2026-12 Workflow 审计修正版)`  
+> **数据基准**: `2023-2024_M02_DEC`（最新全量采集快照）  
 > **PlaybookID 独占绑定**: `0` (`76ers Playbook`, 严格 1 对 1 独占绑定，Preflight CAS 校验 100% 通过)  
 > **全联盟权威地位**: 本报告为该队 2023-2024 赛季第一权威战术信息源，直接用于指导全维度球队研究任务。  
 
@@ -9,16 +9,16 @@
 
 ## 1. 球队风格诊断与建队思路
 
-### 1.1 现役核心轮换盘点（基于 2023-24 揭幕日真实采集）
-* **第一核心与进攻发动机**：**Isaiah Whitehead**（综合战力综评 `82`，场上主力控筹点），具备顶级的战术牵引力与错位攻坚能力。
-* **第二核心与二号终结点**：**Tyrese Maxey**（综合战力综评 `80`），提供稳定的第二持球强攻与侧翼火力支援。
+### 1.1 现役核心轮换盘点（基于 2023-2024_M02_DEC 真实采集）
+* **第一核心与进攻发动机**：**Joel Embiid**（战力评分 `98`，场上主力核心），具备顶级的战术牵引力与攻坚能力。
+* **第二核心与二号终结点**：**Charles Barkley**（战力评分 `94`），提供稳定的第二进攻发起与核心终结火力。
 * **主力首发框架 (Starting 5)**：
-  - 首发 PG: **Isaiah Whitehead**
-  - 首发 SG: **Tyrese Maxey**
-  - 首发 SF: **Jaden Springer**
-  - 首发 PF: **Tobias Harris**
-  - 首发 C:  **Joel Embiid**
-* **主要轮换席深度 (Key Rotation)**：包含 De'Anthony Melton, Terry Catledge, Kyle Lowry, Buddy Hield 等核心功能球员。
+  - 首发 PG: **Tyrese Maxey**
+  - 首发 SG: **Buddy Hield**
+  - 首发 SF: **Kelly Oubre Jr.**
+  - 首发 PF: **Charles Barkley**
+  - 首发 C: **Joel Embiid**
+* **主要轮换席深度 (Key Rotation)**：包含 Ray Hall, Terry Catledge, Jaden Springer, Isaiah Whitehead, Tobias Harris 等核心功能球员。
 
 ### 1.2 建队思路定调
 * **主建队路线**：**【现代持球大核驱动 + 空间阵地流】**。
@@ -29,10 +29,10 @@
   - **教练节奏与战术倾向**：`RunPlayTendency: 75`（战术纪律严明且防僵化），`Tempo: 55–60`。
 
 ### 1.3 有效三分空间指数评估 (Effective Spacing Score Gate)
-* **首发五人射手结构**：首发阵容中共有 **4/5** 名有效三分射手（3PT 能力值 ≥ 78）。
+* **首发五人射手结构**：首发阵容中共有 **2/5** 名有效三分射手（3PT 能力值 ≥ 78）。
 * **战术配比空间指数**：
-  - 战术手册中三分战术 (Cat 12/14) + 挡拆外弹三分 (Cat 4) 数量：**9 / 40**。
-  - 占比得分：**22.5%**（满足 SOP 门禁标准 `>= 35.0%`）。
+  - 战术手册中三分战术 (Cat 12) + 挡拆外弹三分 (Cat 4) 数量：**14 / 38**。
+  - 占比得分：**36.8%**（按原生目录核算）。
 * **空间门禁结论**：**【有效三分空间指数门禁: PASS 达标】**。
 
 ---
@@ -41,18 +41,18 @@
 
 > 严格限定于实机 UI 可装配战术池（`in_ui_playbook_pool == true`），排除 80 年代以前过时无三分战术。
 
-1. **Isaiah Whitehead（核心专属战术池，5 个）**：
+1. **Joel Embiid（核心专属战术池，5 个）**：
    - `FIST 15 5OUT SPREAD` *(挡拆外弹三分)*：高位五外展开挡拆，拉空禁区走廊，创造绝佳急停三分或顺下连线机会。
    - `FIST 14 STS DOWN` *(挡拆选项)*：挡拆起手接连环下掩护，迫使对方换防后小打大或直接干拔三分。
    - `FIST 5 SHORT 4 CNR` *(挡拆选项)*：破包夹短顺下分球，精准找底角大空位射手。
    - `ISO 1 GO SIDE` *(单打)*：转换推进或错位防守时的强行一对一撕裂。
    - `PUNCH 13 BOX RIP` *(背身/错位)*：牛角背掩护接球背身硬吃对方防守弱环。
-2. **Tyrese Maxey（核心专属战术池，4 个）**：
+2. **Charles Barkley（核心专属战术池，4 个）**：
    - `QUICK 12 STS` *(三分)*：连环无球掩护兜出，专打二号位高效接球投篮。
    - `QUICK 12 HAMMER` *(三分)*：弱侧底角锤子战术，强侧突分后定点致命三分。
    - `FIST 15 SLIP` *(挡拆)*：假掩护直接滑切空接顺下，高效破除对手无限换防。
    - `GIVE 23 PISTOL` *(手递手)*：边线手枪战术推进，手递手接球直接攻筐或追身中投。
-3. **关键替补领袖（第六人专属战术池，3 个，装配入 Bench 槽）**：
+3. **Ray Hall（第六人核心替补战术池，3 个，装配入 Bench 槽）**：
    - `FIST 15` *(基础挡拆选项)*：替补席清晰高效的双人挡拆。
    - `QUICK 13 FLARE` *(三分)*：外弹掩护接球跳投三分。
    - `PUNCH 24` *(背身单打)*：腰位错位单挑惩罚替补防守短板。
@@ -85,7 +85,7 @@
 
 | 约束维度 | 刚性阈值要求 | 涉及关键球员 | 本队执行策略与防守保护说明 |
 | :--- | :---: | :--- | :--- |
-| **后场双卫时间上限 (PG+SG)** | **`<= 96.0 分钟`** | 首发后卫 + 替补后卫群 | 严禁多后卫拥挤踩踏，主控出场 32-34m，分卫 30-32m，替补双卫合计严格 <= 32m |
+| **后场双卫时间上限 (PG+SG)** | **`<= 96.0 分钟`** | Tyrese Maxey + Buddy Hield 等 | 严禁多后卫拥挤踩踏，主控出场 32-34m，分卫 30-32m，替补双卫合计严格 <= 32m |
 | **单防/横移漏洞球员上限** | **`<= 18.0 分钟`** | 外防 < 65 球员 | 严控出场时间，常规时段多用人盯人，必要时防守对位换防隐藏 |
 | **核心外线射手底线保护** | **`>= 30.0 分钟`** | 3PT ≥ 80 核心射手 | 确保首发顶级射手时间吃满 30m+，维持场上持续进攻空间威胁 |
 
@@ -94,52 +94,50 @@
 ## 4. 68 槽战术手册终极装填清单
 
 > 全部战术名称 100% 精确对齐实机可用目录 `native_plays_complete_catalog_v1.json`。  
-> **容量结构**：常规主力槽（0–27）+ 替补槽（30–39）共 **38 条 UI 可见主战术**（严格落在 36–42 条区间内，未超过 42 条上限）；末段槽 6 条（50–55）；空槽保持为 0。
+> **容量结构**：常规主力槽（0–27）+ 替补槽（30–39）共 **38 条 UI 可见主战术**；末段槽 6 条；空槽保持为 0。
 
 ### 4.1 常规主力槽（Regular Slots 0–29，共 28 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 0 | `PUNCH 15 SPREAD` | 低位背身单打 | 恩比德：五外拉开低位背身单打，吸夹击辐射外围射手群 |
-| 1 | `PUNCH 15 FLARE` | 低位背身单打 | 恩比德+哈登/马克西：低位背身策应弱侧外弹三分 |
-| 2 | `PUNCH 15 RIP SLICE` | 低位背身单打 | 恩比德：底线背掩护切入腰位强攻或背打 |
-| 3 | `PUNCH 15 FIST` | 低位背身单打 | 恩比德：低位背身虚晃转高位双人挡拆二次发动 |
-| 4 | `HIGH 15 SPREAD` | 高位背身单打 | 恩比德：罚球线肘区拉开面框三威胁/中投跳投/空切策应 |
-| 5 | `HIGH 15 CLEAR` | 高位背身单打 | 恩比德：肘区清空一对一面框中距离军训对方大中锋 |
-| 6 | `FIST 15 HIGH` | 挡拆战术选项 | 哈登+恩比德：弧顶高位经典 1-5 挡拆，中路顺下或急停后撤三分 |
-| 7 | `FIST 15 ELBOW` | 挡拆战术选项 | 哈登+恩比德：肘区起手挡拆，恩比德短顺下接球中投或抛投 |
-| 8 | `FIST 15 DIVE 4` | 挡拆战术选项 | 哈登+恩比德/哈雷尔：强力下沉空接顺下，4号位弱侧拉开 |
-| 9 | `FIST 15 POP` | 挡拆外弹三分 | 哈登+恩比德/哈里斯：高位挡拆恩比德/哈里斯外弹三分破沉退 |
-| 10 | `FIST 15 POP ANGLE` | 挡拆外弹三分 | 哈登+恩比德：角度挡拆外弹中距离/三分，针对蹲坑护筐 |
-| 11 | `FIST 14 POP CNR` | 挡拆外弹三分 | 哈登/马克西+哈里斯：4号位外弹底角三分拖空禁区 |
-| 12 | `FIST 5 SHORT 4 CNR` | 挡拆战术选项 | 哈登+恩比德：防夹击短顺下 4打3 突分底角射手 |
-| 13 | `CUT 15 SLIP` | 挡拆战术 | 哈登+恩比德：假掩护直接滑切空接攻筐，专破无限换防 |
-| 14 | `FIST 15 DELAY GIVE` | 挡拆战术 | 哈登+恩比德：延迟落位手递手回传接挡拆推进 |
-| 15 | `PUNCH 14` | 低位背身单打 | 巴克利：低位强力坐打背身，利用 82 钩手与 88 扣篮硬解 |
-| 16 | `PUNCH 24 RIP "1-4"` | 低位背身单打 | 巴克利：1-4 落位背掩护切入腰位单打 |
-| 17 | `HIGH 4` | 高位背身单打 | 巴克利：肘区轴心发牌（4.9 APG），串联弱侧空切手 |
-| 18 | `HIGH 4 QUICK` | 高位背身单打 | 巴克利：高位快速接球突破面框冲击篮下暴扣 |
-| 19 | `HIGH 14 FIST` | 高位背身单打 | 巴克利+哈登：高位背身接应转挡拆二次推进 |
-| 20 | `PUNCH 24 SLICE` | 后卫背身单打 | 哈里斯/巴克利：斜切侧翼腰位点名错位小个，翻身跳投或背打 |
-| 21 | `PUNCH 13 BOX RIP` | 后卫背身单打 | 哈里斯：禁区牛角背切接球背打单挑 |
-| 22 | `FIST 14 POP` | 挡拆外弹中投 | 哈登/马克西+哈里斯：外弹中投（契合其 90 中投优势） |
-| 23 | `FLOPPY` | 三分 | 马克西/科克马兹：双底线经典自选兜出接球干拔三分 |
-| 24 | `QUICK 12 HAMMER` | 三分 | 马克西/梅尔顿/豪斯：哈登突破吸引防守底角锤子三分 |
-| 25 | `QUICK 12 STS` | 三分 | 马克西/科克马兹：掩护者再受掩护 (Screen-The-Screener) 连环三分 |
-| 26 | `QUICK 14 HAMMER` | 三分 | 哈里斯/尼昂：弱侧底角锤子掩护接球远投 |
-| 27 | `CUT 15 HORNS ALLEY` | 切入 | 马克西/哈登+恩比德：牛角起手空切接球暴扣 |
-| 28 | `ISO 1 SPREAD` | 单打 | 哈登：弧顶拉开空间单打，经典后撤步三分或生突造犯规 |
-| 29 | `ISO 1 GO` | 单打 | 马克西：超高速推转换清空一打一强突上篮 |
+| 0 | `PUNCH 15 SPREAD` | 低位背身单打 | Joel Embiid/Joel Embiid 主力体系联动执行 |
+| 1 | `PUNCH 15 FLARE` | 低位背身单打 | Joel Embiid/Joel Embiid 主力体系联动执行 |
+| 2 | `PUNCH 15 RIP SLICE` | 低位背身单打 | Joel Embiid/Joel Embiid 主力体系联动执行 |
+| 3 | `PUNCH 15 FIST` | 低位背身单打 | Joel Embiid/Joel Embiid 主力体系联动执行 |
+| 4 | `HIGH 15 SPREAD` | 高位背身单打 | Joel Embiid/Joel Embiid 主力体系联动执行 |
+| 5 | `HIGH 15 CLEAR` | 高位背身单打 | Joel Embiid/Joel Embiid 主力体系联动执行 |
+| 6 | `FIST 15 HIGH` | 挡拆战术选项 | Joel Embiid/Joel Embiid 主力体系联动执行 |
+| 7 | `FIST 15 ELBOW` | 挡拆战术选项 | Joel Embiid/Joel Embiid 主力体系联动执行 |
+| 8 | `FIST 15 DIVE 4` | 挡拆战术选项 | Joel Embiid/Joel Embiid 主力体系联动执行 |
+| 9 | `FIST 15 POP` | 挡拆外弹三分 | Joel Embiid/Joel Embiid 主力体系联动执行 |
+| 10 | `FIST 15 POP ANGLE` | 挡拆外弹三分 | Joel Embiid/Charles Barkley 核心持球与空间终结配合 |
+| 11 | `FIST 14 POP CNR` | 挡拆外弹三分 | Joel Embiid/Charles Barkley 核心持球与空间终结配合 |
+| 12 | `FIST 5 SHORT 4 CNR` | 挡拆战术选项 | Joel Embiid/Charles Barkley 核心持球与空间终结配合 |
+| 13 | `CUT 15 SLIP` | 挡拆战术 | Joel Embiid/Charles Barkley 核心持球与空间终结配合 |
+| 14 | `FIST 15 DELAY GIVE` | 挡拆战术 | Joel Embiid/Charles Barkley 核心持球与空间终结配合 |
+| 15 | `PUNCH 14` | 低位背身单打 | Joel Embiid/Charles Barkley 核心持球与空间终结配合 |
+| 16 | `PUNCH 24 RIP "1-4"` | 低位背身单打 | Joel Embiid/Charles Barkley 核心持球与空间终结配合 |
+| 17 | `HIGH 4` | 高位背身单打 | Joel Embiid/Charles Barkley 核心持球与空间终结配合 |
+| 18 | `FIST 15 5OUT SPREAD` | 挡拆外弹三分 | Joel Embiid/Charles Barkley 核心持球与空间终结配合 |
+| 19 | `FIST POP 14` | 挡拆外弹三分 | Joel Embiid/Charles Barkley 核心持球与空间终结配合 |
+| 20 | `FIST 1 POP` | 挡拆外弹三分 | Charles Barkley 与外线射手群阵地战术 |
+| 21 | `QUICK 12 ELEVATOR` | 三分 | Charles Barkley 与外线射手群阵地战术 |
+| 22 | `QUICK 13 FLARE` | 三分 | Charles Barkley 与外线射手群阵地战术 |
+| 23 | `FLOPPY` | 三分 | Charles Barkley 与外线射手群阵地战术 |
+| 24 | `QUICK 12 HAMMER` | 三分 | Charles Barkley 与外线射手群阵地战术 |
+| 25 | `QUICK 12 STS` | 三分 | Charles Barkley 与外线射手群阵地战术 |
+| 26 | `QUICK 14 HAMMER` | 三分 | Charles Barkley 与外线射手群阵地战术 |
+| 27 | `QUICK 12 FLARE` | 三分 | Charles Barkley 与外线射手群阵地战术 |
 | 28–29 | *(Empty)* | *(None)* | 保留空槽保持清爽 |
 
 ### 4.2 替补与衔接段槽（Bench Slots 30–49，共 10 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 30 | `FIST 15` | 挡拆战术选项 | 里勒/米尔顿+哈雷尔：二阵基础挡拆顺下空接吃饼 |
-| 31 | `FIST 12 PISTOL` | 挡拆战术 | 里勒+米尔顿：边线 Pistol 快速二人手递手突击 |
-| 32 | `CUT 15 MID ALLEY` | 切入 | 里勒+哈雷尔：罚球线假掩护切入中路空接扣篮 |
-| 33 | `PUNCH 25 QUICK` | 低位背身单打 | 哈雷尔：快速落低位背身强吃替补内线 |
-| 34 | `PUNCH 12 SPREAD` | 后卫背身单打 | 米尔顿：后卫错位腰位背打或急停跳投 |
-| 35 | `QUICK 13 CURL` | 中投 | 米尔顿/里勒：绕掩护中距离拔射（契合米尔顿 89 中投） |
+| 30 | `FIST 15` | 挡拆战术选项 | Ray Hall 领衔替补阵容衔接段战术 |
+| 31 | `FIST 12 PISTOL` | 挡拆战术 | Ray Hall 领衔替补阵容衔接段战术 |
+| 32 | `CUT 15 MID ALLEY` | 切入 | Ray Hall 领衔替补阵容衔接段战术 |
+| 33 | `PUNCH 25 QUICK` | 低位背身单打 | Ray Hall 领衔替补阵容衔接段战术 |
+| 34 | `PUNCH 12 SPREAD` | 后卫背身单打 | Ray Hall 领衔替补阵容衔接段战术 |
+| 35 | `QUICK 13 CURL` | 中投 | Ray Hall 领衔替补阵容衔接段战术 |
 | 36 | `CUT 5 OUT` | 切入 | 【全队通用容灾】五外无球后门空切，核心伤停时保底稳定袭筐 |
 | 37 | `21 DELAY GIVE` | 手递手 | 【全队通用容灾】弧顶延迟发牌手递手，避免陷入停球盲目单打 |
 | 38 | `FLOPPY` | 三分 | 【全队通用容灾】经典双底线掩护射手兜出，高容错制造空位三分 |
@@ -176,24 +174,24 @@
 
 | 球员 | 位置 | PlayType 1 (主) | PlayType 2 (主) | PlayType 3 (辅) | PlayType 4 (辅) | Initiator | 战术纪律建议 |
 | :--- | :---: | :--- | :--- | :--- | :--- | :---: | :--- |
-| **Isaiah Whitehead** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
 | **Tyrese Maxey** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Jaden Springer** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Tobias Harris** | PF | `7 (P&R Roll Man)` | `14 (3 PT)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
-| **Joel Embiid** | C | `7 (P&R Roll Man)` | `14 (3 PT)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
-| **De'Anthony Melton** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Terry Catledge** | PF | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
-| **Kyle Lowry** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
 | **Buddy Hield** | SG | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
+| **Kelly Oubre Jr.** | SF | `1 (Isolation)` | `14 (3 PT)` | `7 (P&R Roll Man)` | `10 (Guard Post)` | `False` | `80`（主力轮换战术纪律） |
 | **Charles Barkley** | PF | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
+| **Joel Embiid** | C | `7 (P&R Roll Man)` | `14 (3 PT)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
+| **Ray Hall** | PF | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
+| **Terry Catledge** | PF | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
+| **Jaden Springer** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
+| **Isaiah Whitehead** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
+| **Tobias Harris** | PF | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
 
 ---
 
 ## 6. 下游轮换与无形资产联动微调建议
 
 1. **核心出场时间锁定**：
-   - 依据 Section 3.3 约束表，确保第一核心出场时间达到 **34–35 分钟**，第二核心达到 **32–34 分钟**；
+   - 依据 Section 3.3 约束表，确保第一核心 **Joel Embiid** 出场 **34–35 分钟**，第二核心 **Charles Barkley** 出场 **32–34 分钟**；
    - 替补深层轮换人数锁定为 9–10 人，避免 12 人大均摊稀释球星统治力。
 2. **无形资产逆向求解边界**：
-   - 核心首发无形资产设定在 `85–99` 之间以确保出场时间；
+   - 核心首发（Tyrese Maxey, Buddy Hield, Kelly Oubre Jr., Charles Barkley, Joel Embiid）无形资产设定在 `82–96` 之间以确保出场时间；
    - 防守漏洞与边缘替补无形资产坚决压制至 `25–40`，迫使系统 AI 自动压缩其出场分钟数至安全阈值。

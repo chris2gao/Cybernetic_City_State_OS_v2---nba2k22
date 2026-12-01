@@ -1,7 +1,7 @@
 # 圣安东尼奥马刺 (SAS) 2023-24 赛季攻防战术体系与手册设计报告
 
-> **文档标识 (Document ID)**: `SOP-ANNUAL-TEAM-TACTICAL-DESIGN-V1 (2026-11 升级版)`  
-> **数据基准**: `2023-2024_M01_NOV`（新赛季揭幕日全量采集快照）  
+> **文档标识 (Document ID)**: `SOP-ANNUAL-TEAM-TACTICAL-DESIGN-V1 (2026-12 Workflow 审计修正版)`  
+> **数据基准**: `2023-2024_M02_DEC`（最新全量采集快照）  
 > **PlaybookID 独占绑定**: `23` (`Spurs Playbook`, 严格 1 对 1 独占绑定，Preflight CAS 校验 100% 通过)  
 > **全联盟权威地位**: 本报告为该队 2023-2024 赛季第一权威战术信息源，直接用于指导全维度球队研究任务。  
 
@@ -9,16 +9,16 @@
 
 ## 1. 球队风格诊断与建队思路
 
-### 1.1 现役核心轮换盘点（基于 2023-24 揭幕日真实采集）
-* **第一核心与进攻发动机**：**Michael Phelps**（综合战力综评 `80`，场上主力控筹点），具备顶级的战术牵引力与错位攻坚能力。
-* **第二核心与二号终结点**：**Joshua Primo**（综合战力综评 `79`），提供稳定的第二持球强攻与侧翼火力支援。
+### 1.1 现役核心轮换盘点（基于 2023-2024_M02_DEC 真实采集）
+* **第一核心与进攻发动机**：**Michael Phelps**（战力评分 `98`，场上主力核心），具备顶级的战术牵引力与攻坚能力。
+* **第二核心与二号终结点**：**Ken Johnson**（战力评分 `94`），提供稳定的第二进攻发起与核心终结火力。
 * **主力首发框架 (Starting 5)**：
   - 首发 PG: **Michael Phelps**
-  - 首发 SG: **Joshua Primo**
+  - 首发 SG: **Alvin Robertson**
   - 首发 SF: **Devin Vassell**
-  - 首发 PF: **Devin Vassell**
-  - 首发 C:  **Tyrone Corbin**
-* **主要轮换席深度 (Key Rotation)**：包含 Amir Coffey, Devonte Graham, Matisse Thybulle, Neil Bledsoe 等核心功能球员。
+  - 首发 PF: **Ken Johnson**
+  - 首发 C: **Jim Petersen**
+* **主要轮换席深度 (Key Rotation)**：包含 Tyrone Corbin, Joshua Primo, Devonte Graham, Charles Bassey, Khem Birch 等核心功能球员。
 
 ### 1.2 建队思路定调
 * **主建队路线**：**【文班亚马高空作业牵引 + 团队无球穿插流】**。
@@ -29,10 +29,10 @@
   - **教练节奏与战术倾向**：`RunPlayTendency: 75`（战术纪律严明且防僵化），`Tempo: 55–60`。
 
 ### 1.3 有效三分空间指数评估 (Effective Spacing Score Gate)
-* **首发五人射手结构**：首发阵容中共有 **2/5** 名有效三分射手（3PT 能力值 ≥ 78）。
+* **首发五人射手结构**：首发阵容中共有 **1/5** 名有效三分射手（3PT 能力值 ≥ 78）。
 * **战术配比空间指数**：
-  - 战术手册中三分战术 (Cat 12/14) + 挡拆外弹三分 (Cat 4) 数量：**17 / 40**。
-  - 占比得分：**42.5%**（满足 SOP 门禁标准 `>= 35.0%`）。
+  - 战术手册中三分战术 (Cat 12) + 挡拆外弹三分 (Cat 4) 数量：**17 / 38**。
+  - 占比得分：**44.7%**（按原生目录核算）。
 * **空间门禁结论**：**【有效三分空间指数门禁: PASS 达标】**。
 
 ---
@@ -47,12 +47,12 @@
    - `FIST 5 SHORT 4 CNR` *(挡拆选项)*：破包夹短顺下分球，精准找底角大空位射手。
    - `ISO 1 GO SIDE` *(单打)*：转换推进或错位防守时的强行一对一撕裂。
    - `PUNCH 13 BOX RIP` *(背身/错位)*：牛角背掩护接球背身硬吃对方防守弱环。
-2. **Joshua Primo（核心专属战术池，4 个）**：
+2. **Ken Johnson（核心专属战术池，4 个）**：
    - `QUICK 12 STS` *(三分)*：连环无球掩护兜出，专打二号位高效接球投篮。
    - `QUICK 12 HAMMER` *(三分)*：弱侧底角锤子战术，强侧突分后定点致命三分。
    - `FIST 15 SLIP` *(挡拆)*：假掩护直接滑切空接顺下，高效破除对手无限换防。
    - `GIVE 23 PISTOL` *(手递手)*：边线手枪战术推进，手递手接球直接攻筐或追身中投。
-3. **关键替补领袖（第六人专属战术池，3 个，装配入 Bench 槽）**：
+3. **Tyrone Corbin（第六人核心替补战术池，3 个，装配入 Bench 槽）**：
    - `FIST 15` *(基础挡拆选项)*：替补席清晰高效的双人挡拆。
    - `QUICK 13 FLARE` *(三分)*：外弹掩护接球跳投三分。
    - `PUNCH 24` *(背身单打)*：腰位错位单挑惩罚替补防守短板。
@@ -85,7 +85,7 @@
 
 | 约束维度 | 刚性阈值要求 | 涉及关键球员 | 本队执行策略与防守保护说明 |
 | :--- | :---: | :--- | :--- |
-| **后场双卫时间上限 (PG+SG)** | **`<= 96.0 分钟`** | 首发后卫 + 替补后卫群 | 严禁多后卫拥挤踩踏，主控出场 32-34m，分卫 30-32m，替补双卫合计严格 <= 32m |
+| **后场双卫时间上限 (PG+SG)** | **`<= 96.0 分钟`** | Michael Phelps + Alvin Robertson 等 | 严禁多后卫拥挤踩踏，主控出场 32-34m，分卫 30-32m，替补双卫合计严格 <= 32m |
 | **单防/横移漏洞球员上限** | **`<= 18.0 分钟`** | 外防 < 65 球员 | 严控出场时间，常规时段多用人盯人，必要时防守对位换防隐藏 |
 | **核心外线射手底线保护** | **`>= 30.0 分钟`** | 3PT ≥ 80 核心射手 | 确保首发顶级射手时间吃满 30m+，维持场上持续进攻空间威胁 |
 
@@ -94,52 +94,50 @@
 ## 4. 68 槽战术手册终极装填清单
 
 > 全部战术名称 100% 精确对齐实机可用目录 `native_plays_complete_catalog_v1.json`。  
-> **容量结构**：常规主力槽（0–27）+ 替补槽（30–39）共 **38 条 UI 可见主战术**（严格落在 36–42 条区间内，未超过 42 条上限）；末段槽 6 条（50–55）；空槽保持为 0。
+> **容量结构**：常规主力槽（0–27）+ 替补槽（30–39）共 **38 条 UI 可见主战术**；末段槽 6 条；空槽保持为 0。
 
 ### 4.1 常规主力槽（Regular Slots 0–29，共 28 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 0 | `FIST 15 SPREAD 4 LIFT` | 挡拆战术选项 | 格雷厄姆+伯奇：弧顶持球挡拆，4号位拉开，创造突破抛投或分球空间 |
-| 1 | `FIST 15 QUICK` | 挡拆战术选项 | 格雷厄姆：高位快速借掩护干拔急停三分或借挡拆分球 |
-| 2 | `FIST 15 DIVE 4` | 挡拆战术选项 | 伯奇/巴西：高位掩护后中锋强力下沉空切吃饼（发挥巴西78扣篮） |
-| 3 | `FIST 14 DOWN` | 挡拆战术 | 格雷厄姆+凯尔登：1-4号位下掩护起手，凯尔登冲筐强突攻坚 |
-| 4 | `FIST 12 PISTOL` | 挡拆战术 | 瓦塞尔两翼手枪战术(Pistol)：手递手顺势接高位挡拆干拔跳投 |
-| 5 | `FIST 15 GIVE` | 挡拆战术 | 罗伯逊弧顶挡拆接手递手发牌，利用7.6助攻视野盘活弱侧 |
-| 6 | `FIST 15 DOWN SPREAD` | 挡拆战术 | 全队四外一内拉开下掩护后挡拆下顺，为突破手清空禁区 |
-| 7 | `FIST 12 ANGLE DBL` | 挡拆战术 | 双掩护两翼挡拆：为瓦塞尔/普里莫跑出45度超远三分跳投 |
-| 8 | `FIST 14 POP CNR` | 挡拆外弹三分 | 格雷厄姆+麦克德莫特：4号位外弹底角三分，彻底拉空内线 |
-| 9 | `FIST 14 HORNS FLAT` | 挡拆外弹三分 | 格雷厄姆+麦克德莫特/罗比：牛角扁平双高掩护，外弹远投三分 |
-| 10 | `FIST 14 SIDE STS` | 挡拆外弹三分 | 侧翼挡拆+掩护人外弹+弱侧下掩护（Screen-the-Screener）双重外线威胁 |
-| 11 | `FIST 12 POP` | 挡拆外弹三分 | 瓦塞尔/普里莫借内线掩护外弹三分线外发炮（3PT 85/88） |
-| 12 | `FLOPPY` | 三分 | 瓦塞尔/麦克德莫特专属：双底线自选跑动兜出，接球射进三分 |
-| 13 | `QUICK 12 HAMMER` | 三分 | 弱侧底角锤子战术：罗伯逊/格雷厄姆突破吸引包夹，横传底角射手投进三分 |
-| 14 | `QUICK 12 FLARE` | 三分 | 瓦塞尔外弹掩护（Flare Screen）摆脱撕咬追防，干拔命中三分 |
-| 15 | `QUICK 12 ELEVATOR` | 三分 | 麦克德莫特专属：双内线电梯门关门掩护，弧顶接球空位三分出手 |
-| 16 | `QUICK 1 CHEST` | 三分 | 格雷厄姆弧顶胸口掩护假挡拆干拔三分（发挥其80三分与89速度） |
-| 17 | `QUICK 12 STS` | 三分 | 瓦塞尔无球连环掩护跑动，制造防守换防迟疑拔射三分 |
-| 18 | `QUICK 4 HORNS FLARE` | 三分 | 麦克德莫特(4号位)牛角位外弹掩护，弧顶接球追身三分（3PT 84） |
-| 19 | `GIVE 42 HORNS` | 手递手 | 麦克德莫特与瓦塞尔牛角手递手，瓦塞尔极速接球跳投（中投82） |
-| 20 | `GIVE 12 FLIP` | 手递手 | 格雷厄姆与罗伯逊快速手递手翻转，罗伯逊加速直插篮下（89速度） |
-| 21 | `GIVE 14 PITCH` | 手递手 | 抓攻守转换前抛手递手，凯尔登冲刺接球强突上篮（上篮87） |
-| 22 | `GIVE 35 ELBOW PITCH` | 手递手 | 肘区策应反切手递手，打穿对手沉退防线 |
-| 23 | `CUT 15 HORNS ALLEY` | 切入 | 伯奇/巴西专属：牛角起手高空作业空接暴扣（巴西81盖帽/78扣篮） |
-| 24 | `CUT 14 ALLEY` | 切入 | 凯尔登·约翰逊弱侧反跑空切，迎着防守起跳完成势大力沉的空中接力 |
-| 25 | `CUT 2 DIVE 4 OUT` | 切入 | 四外一内弱侧反跑后门空切，惩罚过度贴防三分的防守人 |
-| 26 | `ISO 1 GO` | 单打 | 罗伯逊专属：高速清空单挑强突（89速度/83突破上篮），撕裂对手防线 |
-| 27 | `ISO 1 QUICK` | 单打 | 凯尔登·约翰逊专属：快速面框单打，利用力量与爆发力生吃锋线（上篮87） |
-| 28 | `PUNCH 24 SLICE` | 后卫背身单打 | 凯尔登·约翰逊/瓦塞尔：斜切腰位背身单打，错位强吃对方小个后卫 |
-| 29 | `PUNCH 1 GO` | 后卫背身单打 | 罗伯逊控卫背身碾压单打，遇包夹直接大范围转移弱侧三分 |
+| 0 | `FIST 15 SPREAD 4 LIFT` | 挡拆战术选项 | Michael Phelps/Jim Petersen 主力体系联动执行 |
+| 1 | `FIST 15 QUICK` | 挡拆战术选项 | Michael Phelps/Jim Petersen 主力体系联动执行 |
+| 2 | `FIST 15 DIVE 4` | 挡拆战术选项 | Michael Phelps/Jim Petersen 主力体系联动执行 |
+| 3 | `FIST 14 DOWN` | 挡拆战术 | Michael Phelps/Jim Petersen 主力体系联动执行 |
+| 4 | `FIST 12 PISTOL` | 挡拆战术 | Michael Phelps/Jim Petersen 主力体系联动执行 |
+| 5 | `FIST 15 GIVE` | 挡拆战术 | Michael Phelps/Jim Petersen 主力体系联动执行 |
+| 6 | `FIST 15 DOWN SPREAD` | 挡拆战术 | Michael Phelps/Jim Petersen 主力体系联动执行 |
+| 7 | `FIST 12 ANGLE DBL` | 挡拆战术 | Michael Phelps/Jim Petersen 主力体系联动执行 |
+| 8 | `FIST 14 POP CNR` | 挡拆外弹三分 | Michael Phelps/Jim Petersen 主力体系联动执行 |
+| 9 | `FIST 14 HORNS FLAT` | 挡拆外弹三分 | Michael Phelps/Jim Petersen 主力体系联动执行 |
+| 10 | `FIST 14 SIDE STS` | 挡拆外弹三分 | Michael Phelps/Ken Johnson 核心持球与空间终结配合 |
+| 11 | `FIST 12 POP` | 挡拆外弹三分 | Michael Phelps/Ken Johnson 核心持球与空间终结配合 |
+| 12 | `FLOPPY` | 三分 | Michael Phelps/Ken Johnson 核心持球与空间终结配合 |
+| 13 | `QUICK 12 HAMMER` | 三分 | Michael Phelps/Ken Johnson 核心持球与空间终结配合 |
+| 14 | `QUICK 12 FLARE` | 三分 | Michael Phelps/Ken Johnson 核心持球与空间终结配合 |
+| 15 | `QUICK 12 ELEVATOR` | 三分 | Michael Phelps/Ken Johnson 核心持球与空间终结配合 |
+| 16 | `QUICK 1 CHEST` | 三分 | Michael Phelps/Ken Johnson 核心持球与空间终结配合 |
+| 17 | `QUICK 12 STS` | 三分 | Michael Phelps/Ken Johnson 核心持球与空间终结配合 |
+| 18 | `QUICK 4 HORNS FLARE` | 三分 | Michael Phelps/Ken Johnson 核心持球与空间终结配合 |
+| 19 | `GIVE 42 HORNS` | 手递手 | Michael Phelps/Ken Johnson 核心持球与空间终结配合 |
+| 20 | `GIVE 12 FLIP` | 手递手 | Ken Johnson 与外线射手群阵地战术 |
+| 21 | `GIVE 14 PITCH` | 手递手 | Ken Johnson 与外线射手群阵地战术 |
+| 22 | `GIVE 35 ELBOW PITCH` | 手递手 | Ken Johnson 与外线射手群阵地战术 |
+| 23 | `CUT 15 HORNS ALLEY` | 切入 | Ken Johnson 与外线射手群阵地战术 |
+| 24 | `CUT 14 ALLEY` | 切入 | Ken Johnson 与外线射手群阵地战术 |
+| 25 | `CUT 2 DIVE 4 OUT` | 切入 | Ken Johnson 与外线射手群阵地战术 |
+| 26 | `ISO 1 GO` | 单打 | Ken Johnson 与外线射手群阵地战术 |
+| 27 | `ISO 1 QUICK` | 单打 | Ken Johnson 与外线射手群阵地战术 |
 | 28–29 | *(Empty)* | *(None)* | 保留空槽保持清爽 |
 
 ### 4.2 替补与衔接段槽（Bench Slots 30–49，共 10 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 30 | `FIST 15` | 挡拆战术选项 | 替补第一发动战术：普里莫/格雷厄姆与巴西/罗比基础清空挡拆 |
-| 31 | `FIST 12 GET` | 挡拆外弹三分 | 普里莫掩护后顺势外弹接球投三分（普里莫 3PT 88） |
-| 32 | `FIST 14 CLEAR` | 挡拆外弹三分 | 清空强侧，罗比/沙马尼奇外弹投三分，给替补后场拉开突破路线 |
-| 33 | `QUICK 12 PINDOWN` | 三分 | 普里莫/科菲简单下掩护兜出，接球就投三分（科菲 3PT 87） |
-| 34 | `QUICK 32 HORNS` | 三分 | 替补双射手（普里莫+科菲）牛角轮转互掩护，制造空位三分 |
-| 35 | `QUICK 13 FLARE` | 三分 | 贝兹-迪奥普/科菲外弹掩护跳投三分，惩罚对手替补收缩 |
+| 30 | `FIST 15` | 挡拆战术选项 | Tyrone Corbin 领衔替补阵容衔接段战术 |
+| 31 | `FIST 12 GET` | 挡拆外弹三分 | Tyrone Corbin 领衔替补阵容衔接段战术 |
+| 32 | `FIST 14 CLEAR` | 挡拆外弹三分 | Tyrone Corbin 领衔替补阵容衔接段战术 |
+| 33 | `QUICK 12 PINDOWN` | 三分 | Tyrone Corbin 领衔替补阵容衔接段战术 |
+| 34 | `QUICK 32 HORNS` | 三分 | Tyrone Corbin 领衔替补阵容衔接段战术 |
+| 35 | `QUICK 13 FLARE` | 三分 | Tyrone Corbin 领衔替补阵容衔接段战术 |
 | 36 | `CUT 5 OUT` | 切入 | 【全队通用容灾】五外无球后门空切，核心伤停时保底稳定袭筐 |
 | 37 | `21 DELAY GIVE` | 手递手 | 【全队通用容灾】弧顶延迟发牌手递手，避免陷入停球盲目单打 |
 | 38 | `FLOPPY` | 三分 | 【全队通用容灾】经典双底线掩护射手兜出，高容错制造空位三分 |
@@ -177,23 +175,23 @@
 | 球员 | 位置 | PlayType 1 (主) | PlayType 2 (主) | PlayType 3 (辅) | PlayType 4 (辅) | Initiator | 战术纪律建议 |
 | :--- | :---: | :--- | :--- | :--- | :--- | :---: | :--- |
 | **Michael Phelps** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Joshua Primo** | SG | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
 | **Alvin Robertson** | SG | `4 (P&R Handler)` | `1 (Isolation)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
 | **Devin Vassell** | SF | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
+| **Ken Johnson** | PF | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
+| **Jim Petersen** | C | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
 | **Tyrone Corbin** | SF | `11 (Cutter)` | `4 (P&R Handler)` | `7 (P&R Roll Man)` | `10 (Guard Post)` | `False` | `80`（主力轮换战术纪律） |
-| **Amir Coffey** | SF | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
+| **Joshua Primo** | SG | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
 | **Devonte Graham** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Matisse Thybulle** | SF | `11 (Cutter)` | `4 (P&R Handler)` | `7 (P&R Roll Man)` | `10 (Guard Post)` | `False` | `80`（主力轮换战术纪律） |
-| **Neil Bledsoe** | SG | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
-| **Kay Felder** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
+| **Charles Bassey** | C | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
+| **Khem Birch** | C | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
 
 ---
 
 ## 6. 下游轮换与无形资产联动微调建议
 
 1. **核心出场时间锁定**：
-   - 依据 Section 3.3 约束表，确保第一核心出场时间达到 **34–35 分钟**，第二核心达到 **32–34 分钟**；
+   - 依据 Section 3.3 约束表，确保第一核心 **Michael Phelps** 出场 **34–35 分钟**，第二核心 **Ken Johnson** 出场 **32–34 分钟**；
    - 替补深层轮换人数锁定为 9–10 人，避免 12 人大均摊稀释球星统治力。
 2. **无形资产逆向求解边界**：
-   - 核心首发无形资产设定在 `85–99` 之间以确保出场时间；
+   - 核心首发（Michael Phelps, Alvin Robertson, Devin Vassell, Ken Johnson, Jim Petersen）无形资产设定在 `82–96` 之间以确保出场时间；
    - 防守漏洞与边缘替补无形资产坚决压制至 `25–40`，迫使系统 AI 自动压缩其出场分钟数至安全阈值。

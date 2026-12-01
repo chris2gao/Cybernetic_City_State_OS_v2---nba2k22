@@ -1,7 +1,7 @@
 # 犹他爵士 (UTA) 2023-24 赛季攻防战术体系与手册设计报告
 
-> **文档标识 (Document ID)**: `SOP-ANNUAL-TEAM-TACTICAL-DESIGN-V1 (2026-11 升级版)`  
-> **数据基准**: `2023-2024_M01_NOV`（新赛季揭幕日全量采集快照）  
+> **文档标识 (Document ID)**: `SOP-ANNUAL-TEAM-TACTICAL-DESIGN-V1 (2026-12 Workflow 审计修正版)`  
+> **数据基准**: `2023-2024_M02_DEC`（最新全量采集快照）  
 > **PlaybookID 独占绑定**: `10` (`Jazz Playbook`, 严格 1 对 1 独占绑定，Preflight CAS 校验 100% 通过)  
 > **全联盟权威地位**: 本报告为该队 2023-2024 赛季第一权威战术信息源，直接用于指导全维度球队研究任务。  
 
@@ -9,16 +9,16 @@
 
 ## 1. 球队风格诊断与建队思路
 
-### 1.1 现役核心轮换盘点（基于 2023-24 揭幕日真实采集）
-* **第一核心与进攻发动机**：**John Stockton**（综合战力综评 `85`，场上主力控筹点），具备顶级的战术牵引力与错位攻坚能力。
-* **第二核心与二号终结点**：**Collin Sexton**（综合战力综评 `78`），提供稳定的第二持球强攻与侧翼火力支援。
+### 1.1 现役核心轮换盘点（基于 2023-2024_M02_DEC 真实采集）
+* **第一核心与进攻发动机**：**John Stockton**（战力评分 `98`，场上主力核心），具备顶级的战术牵引力与攻坚能力。
+* **第二核心与二号终结点**：**Collin Sexton**（战力评分 `95`），提供稳定的第二进攻发起与核心终结火力。
 * **主力首发框架 (Starting 5)**：
   - 首发 PG: **John Stockton**
   - 首发 SG: **Collin Sexton**
-  - 首发 SF: **Joe Ingles**
-  - 首发 PF: **Joe Ingles**
-  - 首发 C:  **Jaylen Adams**
-* **主要轮换席深度 (Key Rotation)**：包含 Jordan Clarkson, Lauri Markkanen, John Collins, Kemba Walker 等核心功能球员。
+  - 首发 SF: **Carey Scurry**
+  - 首发 PF: **John Collins**
+  - 首发 C: **Cozell McQueen**
+* **主要轮换席深度 (Key Rotation)**：包含 Karl Malone, Jordan Clarkson, Leandro Bolmaro, Joe Ingles, Kemba Walker 等核心功能球员。
 
 ### 1.2 建队思路定调
 * **主建队路线**：**【多点外弹五外空间与高位挡拆突分流】**。
@@ -29,10 +29,10 @@
   - **教练节奏与战术倾向**：`RunPlayTendency: 75`（战术纪律严明且防僵化），`Tempo: 55–60`。
 
 ### 1.3 有效三分空间指数评估 (Effective Spacing Score Gate)
-* **首发五人射手结构**：首发阵容中共有 **5/5** 名有效三分射手（3PT 能力值 ≥ 78）。
+* **首发五人射手结构**：首发阵容中共有 **4/5** 名有效三分射手（3PT 能力值 ≥ 78）。
 * **战术配比空间指数**：
-  - 战术手册中三分战术 (Cat 12/14) + 挡拆外弹三分 (Cat 4) 数量：**15 / 40**。
-  - 占比得分：**37.5%**（满足 SOP 门禁标准 `>= 35.0%`）。
+  - 战术手册中三分战术 (Cat 12) + 挡拆外弹三分 (Cat 4) 数量：**15 / 40**。
+  - 占比得分：**37.5%**（按原生目录核算）。
 * **空间门禁结论**：**【有效三分空间指数门禁: PASS 达标】**。
 
 ---
@@ -52,7 +52,7 @@
    - `QUICK 12 HAMMER` *(三分)*：弱侧底角锤子战术，强侧突分后定点致命三分。
    - `FIST 15 SLIP` *(挡拆)*：假掩护直接滑切空接顺下，高效破除对手无限换防。
    - `GIVE 23 PISTOL` *(手递手)*：边线手枪战术推进，手递手接球直接攻筐或追身中投。
-3. **关键替补领袖（第六人专属战术池，3 个，装配入 Bench 槽）**：
+3. **Karl Malone（第六人核心替补战术池，3 个，装配入 Bench 槽）**：
    - `FIST 15` *(基础挡拆选项)*：替补席清晰高效的双人挡拆。
    - `QUICK 13 FLARE` *(三分)*：外弹掩护接球跳投三分。
    - `PUNCH 24` *(背身单打)*：腰位错位单挑惩罚替补防守短板。
@@ -85,7 +85,7 @@
 
 | 约束维度 | 刚性阈值要求 | 涉及关键球员 | 本队执行策略与防守保护说明 |
 | :--- | :---: | :--- | :--- |
-| **后场双卫时间上限 (PG+SG)** | **`<= 96.0 分钟`** | 首发后卫 + 替补后卫群 | 严禁多后卫拥挤踩踏，主控出场 32-34m，分卫 30-32m，替补双卫合计严格 <= 32m |
+| **后场双卫时间上限 (PG+SG)** | **`<= 96.0 分钟`** | John Stockton + Collin Sexton 等 | 严禁多后卫拥挤踩踏，主控出场 32-34m，分卫 30-32m，替补双卫合计严格 <= 32m |
 | **单防/横移漏洞球员上限** | **`<= 18.0 分钟`** | 外防 < 65 球员 | 严控出场时间，常规时段多用人盯人，必要时防守对位换防隐藏 |
 | **核心外线射手底线保护** | **`>= 30.0 分钟`** | 3PT ≥ 80 核心射手 | 确保首发顶级射手时间吃满 30m+，维持场上持续进攻空间威胁 |
 
@@ -94,56 +94,56 @@
 ## 4. 68 槽战术手册终极装填清单
 
 > 全部战术名称 100% 精确对齐实机可用目录 `native_plays_complete_catalog_v1.json`。  
-> **容量结构**：常规主力槽（0–27）+ 替补槽（30–39）共 **38 条 UI 可见主战术**（严格落在 36–42 条区间内，未超过 42 条上限）；末段槽 6 条（50–55）；空槽保持为 0。
+> **容量结构**：常规主力槽（0–27）+ 替补槽（30–39）共 **40 条 UI 可见主战术**；末段槽 6 条；空槽保持为 0。
 
 ### 4.1 常规主力槽（Regular Slots 0–29，共 28 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 0 | `FIST 15 POP` | 挡拆外弹三分 | 斯托克顿+马尔卡宁/奥利尼克：高位挡拆外弹弧顶三分（破沉退中锋） |
-| 1 | `FIST 14 POP CNR` | 挡拆外弹三分 | 斯托克顿+马尔卡宁：掩护人外弹底角三分 |
-| 2 | `FIST 14 HORNS FLAT` | 挡拆外弹三分 | 斯托克顿+马尔卡宁+琼斯：牛角位双高外弹三分 |
-| 3 | `FIST 14 SIDE STS` | 挡拆外弹三分 | 侧翼挡拆+外弹+弱侧 STS 连环掩护三分 |
-| 4 | `FIST 5 SHORT 4 CNR` | 挡拆战术选项 | 斯托克顿+马尔卡宁：破夹击短顺下 4打3 分底角空位射手 |
-| 5 | `FIST 14 STS DOWN` | 挡拆战术选项 | 斯托克顿+马尔卡宁+塞克斯顿：挡拆后连环下掩护兜出 |
-| 6 | `FIST 5OUT 4` | 挡拆战术选项 | 全队五外多选项挡拆（4号位马尔卡宁参与策应） |
-| 7 | `FIST 15 SLIP` | 挡拆战术 | 斯托克顿+琼斯/阿祖布伊克：假掩护直接滑切空切顺下破换防 |
-| 8 | `CUT 15 SLIP` | 挡拆战术 | 琼斯/阿祖布伊克：顺下滑切吃饼直接攻筐 |
-| 9 | `FIST 15 GIVE` | 挡拆战术 | 挡拆推进后迅速回传手递手二次变速发动突分 |
-| 10 | `FLOPPY` | 三分 | 马尔卡宁/塞克斯顿：经典双底线兜出自选方向高炮台三分 |
-| 11 | `QUICK 12 FLARE` | 三分 | 马尔卡宁/塞克斯顿：弱侧 Flare 外弹掩护干拔三分 |
-| 12 | `QUICK 12 HAMMER` | 三分 | 塞克斯顿突破吸引防守，弱侧底角锤子掩护送马尔卡宁绝对三分 |
-| 13 | `QUICK 12 STS` | 三分 | 马尔卡宁/塞克斯顿：STS 连环掩护制造绝对空位三分 |
-| 14 | `QUICK 3 RIP 5OUT` | 三分 | THT/马尔卡宁：五外背掩护兜出远投三分 |
-| 15 | `QUICK 5OUT FLOPPY` | 三分 | 五外拉开站位下的 Floppy 射手兜出三分 |
-| 16 | `QUICK 2 FLARE CNR` | 三分 | 塞克斯顿/克拉克森：底角 Flare 掩护拉开接球三分 |
-| 17 | `QUICK 12 ELEVATOR` | 三分 | 双人电梯门掩护关门，送马尔卡宁/塞克斯顿弧顶三分 |
-| 18 | `GIVE 42 HORNS FIST` | 手递手 | 奥利尼克/马尔卡宁+塞克斯顿：牛角手递手转挡拆突破 |
-| 19 | `GIVE 52 5OUT` | 手递手 | 奥利尼克/琼斯+塞克斯顿：五外经典 5-2 手递手接球跳投 |
-| 20 | `GIVE 15 ELBOW FLEX` | 手递手 | 斯托克顿+奥利尼克：肘区策应衔接 Flex 掩护空切 |
-| 21 | `HIGH 5OUT` | 高位背身单打 | 奥利尼克/马尔卡宁：五外高位发牌辐射弱侧空切与底角三分 |
-| 22 | `HIGH 14 FIST` | 高位背身单打 | 马尔卡宁高位接球策应转顺下挡拆 |
-| 23 | `HIGH 15 CLEAR` | 高位背身单打 | 马尔卡宁：罚球线肘区清空单打干拔后仰或突击 |
-| 24 | `CUT 14 ALLEY` | 切入 | 斯托克顿+琼斯/马尔卡宁：高位发牌连线幽灵空接暴扣 |
-| 25 | `CUT 15 HORNS ALLEY` | 切入 | 牛角位起手，琼斯/阿祖布伊克借掩护空切空接攻筐 |
-| 26 | `CUT 15 RETURN ALLEY` | 切入 | 斯托克顿+琼斯：肘区回传空接轰炸禁区 |
-| 27 | `ISO 1 QUICK` | 单打 | 塞克斯顿/斯托克顿：弧顶变速单挑直接过人上篮 |
+| 0 | `FIST 15 POP` | 挡拆外弹三分 | John Stockton/Cozell McQueen 主力体系联动执行 |
+| 1 | `FIST 14 POP CNR` | 挡拆外弹三分 | John Stockton/Cozell McQueen 主力体系联动执行 |
+| 2 | `FIST 14 HORNS FLAT` | 挡拆外弹三分 | John Stockton/Cozell McQueen 主力体系联动执行 |
+| 3 | `FIST 14 SIDE STS` | 挡拆外弹三分 | John Stockton/Cozell McQueen 主力体系联动执行 |
+| 4 | `FIST 5 SHORT 4 CNR` | 挡拆战术选项 | John Stockton/Cozell McQueen 主力体系联动执行 |
+| 5 | `FIST 14 STS DOWN` | 挡拆战术选项 | John Stockton/Cozell McQueen 主力体系联动执行 |
+| 6 | `FIST 5OUT 4` | 挡拆战术选项 | John Stockton/Cozell McQueen 主力体系联动执行 |
+| 7 | `FIST 15 SLIP` | 挡拆战术 | John Stockton/Cozell McQueen 主力体系联动执行 |
+| 8 | `CUT 15 SLIP` | 挡拆战术 | John Stockton/Cozell McQueen 主力体系联动执行 |
+| 9 | `FIST 15 GIVE` | 挡拆战术 | John Stockton/Cozell McQueen 主力体系联动执行 |
+| 10 | `FLOPPY` | 三分 | John Stockton/Collin Sexton 核心持球与空间终结配合 |
+| 11 | `QUICK 12 FLARE` | 三分 | John Stockton/Collin Sexton 核心持球与空间终结配合 |
+| 12 | `QUICK 12 HAMMER` | 三分 | John Stockton/Collin Sexton 核心持球与空间终结配合 |
+| 13 | `QUICK 12 STS` | 三分 | John Stockton/Collin Sexton 核心持球与空间终结配合 |
+| 14 | `QUICK 3 RIP 5OUT` | 三分 | John Stockton/Collin Sexton 核心持球与空间终结配合 |
+| 15 | `QUICK 5OUT FLOPPY` | 三分 | John Stockton/Collin Sexton 核心持球与空间终结配合 |
+| 16 | `QUICK 2 FLARE CNR` | 三分 | John Stockton/Collin Sexton 核心持球与空间终结配合 |
+| 17 | `QUICK 12 ELEVATOR` | 三分 | John Stockton/Collin Sexton 核心持球与空间终结配合 |
+| 18 | `GIVE 42 HORNS FIST` | 手递手 | John Stockton/Collin Sexton 核心持球与空间终结配合 |
+| 19 | `GIVE 52 5OUT` | 手递手 | John Stockton/Collin Sexton 核心持球与空间终结配合 |
+| 20 | `GIVE 15 ELBOW FLEX` | 手递手 | Collin Sexton 与外线射手群阵地战术 |
+| 21 | `HIGH 5OUT` | 高位背身单打 | Collin Sexton 与外线射手群阵地战术 |
+| 22 | `HIGH 14 FIST` | 高位背身单打 | Collin Sexton 与外线射手群阵地战术 |
+| 23 | `HIGH 15 CLEAR` | 高位背身单打 | Collin Sexton 与外线射手群阵地战术 |
+| 24 | `CUT 14 ALLEY` | 切入 | Collin Sexton 与外线射手群阵地战术 |
+| 25 | `CUT 15 HORNS ALLEY` | 切入 | Collin Sexton 与外线射手群阵地战术 |
+| 26 | `CUT 15 RETURN ALLEY` | 切入 | Collin Sexton 与外线射手群阵地战术 |
+| 27 | `QUICK 13 FLARE` | 三分 | Collin Sexton 与外线射手群阵地战术 |
 | 28–29 | *(Empty)* | *(None)* | 保留空槽保持清爽 |
 
-### 4.2 替补与衔接段槽（Bench Slots 30–49，共 10 槽占用）
+### 4.2 替补与衔接段槽（Bench Slots 30–49，共 12 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 30 | `FIST 15` | 挡拆战术选项 | 克拉克森/斯托克顿+阿祖布伊克：基础简明高位挡拆 |
-| 31 | `FIST 4 OUT SHORT` | 挡拆外弹三分 | 克拉克森+奥利尼克：4号位外弹三分 |
-| 32 | `FIST 15 DOWN SPREAD` | 挡拆战术 | 克拉克森/塞克斯顿：拉开下掩护接挡拆顺下 |
-| 33 | `FIST 14 POP` | 挡拆外弹中投 | 全队外弹中投（奥利尼克/卡文纳尔 罚球线接球跳投） |
-| 34 | `GIVE 51 5OUT` | 手递手 | 阿祖布伊克/奥利尼克+克拉克森：五外手递手加速突破 |
-| 35 | `GIVE 35 ELBOW PITCH` | 手递手 | THT/斯坦斯伯里：肘区快速回传加速突击 |
+| 30 | `FIST 15` | 挡拆战术选项 | Karl Malone 领衔替补阵容衔接段战术 |
+| 31 | `FIST 4 OUT SHORT` | 挡拆外弹三分 | Karl Malone 领衔替补阵容衔接段战术 |
+| 32 | `FIST 15 DOWN SPREAD` | 挡拆战术 | Karl Malone 领衔替补阵容衔接段战术 |
+| 33 | `FIST 14 POP` | 挡拆外弹中投 | Karl Malone 领衔替补阵容衔接段战术 |
+| 34 | `GIVE 51 5OUT` | 手递手 | Karl Malone 领衔替补阵容衔接段战术 |
+| 35 | `GIVE 35 ELBOW PITCH` | 手递手 | Karl Malone 领衔替补阵容衔接段战术 |
 | 36 | `CUT 5 OUT` | 切入 | 【全队通用容灾】五外无球后门空切，核心伤停时保底稳定袭筐 |
 | 37 | `21 DELAY GIVE` | 手递手 | 【全队通用容灾】弧顶延迟发牌手递手，避免陷入停球盲目单打 |
 | 38 | `FLOPPY` | 三分 | 【全队通用容灾】经典双底线掩护射手兜出，高容错制造空位三分 |
 | 39 | `FIST 15` | 挡拆战术选项 | 【全队通用容灾】基础高位 1-5 挡拆多选项，全员可用破僵局 |
-| 40 | `CUT 2 DIVE 4 OUT` | 切入 | THT/斯坦斯伯里：四外一内无球后门空切攻筐 |
-| 41 | `PUNCH 3 HAMMER` | 后卫背身单打 | 盖伊/THT：二阵侧翼腰位背打吸引包夹分底角三分 |
+| 40 | `CUT 2 DIVE 4 OUT` | 切入 | Karl Malone 领衔替补阵容衔接段战术 |
+| 41 | `PUNCH 3 HAMMER` | 后卫背身单打 | Karl Malone 领衔替补阵容衔接段战术 |
 | 40–49 | *(Empty)* | *(None)* | 保留空槽保持清爽 |
 
 ### 4.3 末段关键球槽（Endgame Slots 50–59，共 6 槽占用）
@@ -178,22 +178,22 @@
 | :--- | :---: | :--- | :--- | :--- | :--- | :---: | :--- |
 | **John Stockton** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
 | **Collin Sexton** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
+| **Carey Scurry** | SF | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
+| **John Collins** | PF | `7 (P&R Roll Man)` | `14 (3 PT)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
+| **Cozell McQueen** | C | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
+| **Karl Malone** | PF | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
+| **Jordan Clarkson** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
 | **Leandro Bolmaro** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
 | **Joe Ingles** | SF | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
-| **Jaylen Adams** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Jordan Clarkson** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Lauri Markkanen** | PF | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
-| **John Collins** | PF | `7 (P&R Roll Man)` | `14 (3 PT)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
 | **Kemba Walker** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Carey Scurry** | SF | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
 
 ---
 
 ## 6. 下游轮换与无形资产联动微调建议
 
 1. **核心出场时间锁定**：
-   - 依据 Section 3.3 约束表，确保第一核心出场时间达到 **34–35 分钟**，第二核心达到 **32–34 分钟**；
+   - 依据 Section 3.3 约束表，确保第一核心 **John Stockton** 出场 **34–35 分钟**，第二核心 **Collin Sexton** 出场 **32–34 分钟**；
    - 替补深层轮换人数锁定为 9–10 人，避免 12 人大均摊稀释球星统治力。
 2. **无形资产逆向求解边界**：
-   - 核心首发无形资产设定在 `85–99` 之间以确保出场时间；
+   - 核心首发（John Stockton, Collin Sexton, Carey Scurry, John Collins, Cozell McQueen）无形资产设定在 `82–96` 之间以确保出场时间；
    - 防守漏洞与边缘替补无形资产坚决压制至 `25–40`，迫使系统 AI 自动压缩其出场分钟数至安全阈值。

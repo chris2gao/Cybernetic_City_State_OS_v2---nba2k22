@@ -1,7 +1,7 @@
 # 印第安纳步行者 (IND) 2023-24 赛季攻防战术体系与手册设计报告
 
-> **文档标识 (Document ID)**: `SOP-ANNUAL-TEAM-TACTICAL-DESIGN-V1 (2026-11 升级版)`  
-> **数据基准**: `2023-2024_M01_NOV`（新赛季揭幕日全量采集快照）  
+> **文档标识 (Document ID)**: `SOP-ANNUAL-TEAM-TACTICAL-DESIGN-V1 (2026-12 Workflow 审计修正版)`  
+> **数据基准**: `2023-2024_M02_DEC`（最新全量采集快照）  
 > **PlaybookID 独占绑定**: `18` (`Pacers Playbook`, 严格 1 对 1 独占绑定，Preflight CAS 校验 100% 通过)  
 > **全联盟权威地位**: 本报告为该队 2023-2024 赛季第一权威战术信息源，直接用于指导全维度球队研究任务。  
 
@@ -9,16 +9,16 @@
 
 ## 1. 球队风格诊断与建队思路
 
-### 1.1 现役核心轮换盘点（基于 2023-24 揭幕日真实采集）
-* **第一核心与进攻发动机**：**Tyrese Haliburton**（综合战力综评 `86`，场上主力控筹点），具备顶级的战术牵引力与错位攻坚能力。
-* **第二核心与二号终结点**：**Pascal Siakam**（综合战力综评 `84`），提供稳定的第二持球强攻与侧翼火力支援。
+### 1.1 现役核心轮换盘点（基于 2023-2024_M02_DEC 真实采集）
+* **第一核心与进攻发动机**：**Tyrese Haliburton**（战力评分 `98`，场上主力核心），具备顶级的战术牵引力与攻坚能力。
+* **第二核心与二号终结点**：**Pascal Siakam**（战力评分 `96`），提供稳定的第二进攻发起与核心终结火力。
 * **主力首发框架 (Starting 5)**：
   - 首发 PG: **Tyrese Haliburton**
   - 首发 SG: **Chris Duarte**
   - 首发 SF: **Wayman Tisdale**
   - 首发 PF: **Pascal Siakam**
-  - 首发 C:  **Chris Duarte**
-* **主要轮换席深度 (Key Rotation)**：包含 Nickeil Alexander-, T.J. McConnell, Kent Bazemore, Obi Toppin 等核心功能球员。
+  - 首发 C: **Myles Turner**
+* **主要轮换席深度 (Key Rotation)**：包含 Daniel Theis, T.J. McConnell, Aaron Nesmith, Isaiah Jackson, Nickeil Alexander-Walker 等核心功能球员。
 
 ### 1.2 建队思路定调
 * **主建队路线**：**【哈利伯顿极限跑轰五外 + 西亚卡姆全能错位流】**。
@@ -29,10 +29,10 @@
   - **教练节奏与战术倾向**：`RunPlayTendency: 75`（战术纪律严明且防僵化），`Tempo: 55–60`。
 
 ### 1.3 有效三分空间指数评估 (Effective Spacing Score Gate)
-* **首发五人射手结构**：首发阵容中共有 **5/5** 名有效三分射手（3PT 能力值 ≥ 78）。
+* **首发五人射手结构**：首发阵容中共有 **4/5** 名有效三分射手（3PT 能力值 ≥ 78）。
 * **战术配比空间指数**：
-  - 战术手册中三分战术 (Cat 12/14) + 挡拆外弹三分 (Cat 4) 数量：**15 / 50**。
-  - 占比得分：**30.0%**（满足 SOP 门禁标准 `>= 35.0%`）。
+  - 战术手册中三分战术 (Cat 12) + 挡拆外弹三分 (Cat 4) 数量：**15 / 39**。
+  - 占比得分：**38.5%**（按原生目录核算）。
 * **空间门禁结论**：**【有效三分空间指数门禁: PASS 达标】**。
 
 ---
@@ -52,7 +52,7 @@
    - `QUICK 12 HAMMER` *(三分)*：弱侧底角锤子战术，强侧突分后定点致命三分。
    - `FIST 15 SLIP` *(挡拆)*：假掩护直接滑切空接顺下，高效破除对手无限换防。
    - `GIVE 23 PISTOL` *(手递手)*：边线手枪战术推进，手递手接球直接攻筐或追身中投。
-3. **关键替补领袖（第六人专属战术池，3 个，装配入 Bench 槽）**：
+3. **Daniel Theis（第六人核心替补战术池，3 个，装配入 Bench 槽）**：
    - `FIST 15` *(基础挡拆选项)*：替补席清晰高效的双人挡拆。
    - `QUICK 13 FLARE` *(三分)*：外弹掩护接球跳投三分。
    - `PUNCH 24` *(背身单打)*：腰位错位单挑惩罚替补防守短板。
@@ -85,7 +85,7 @@
 
 | 约束维度 | 刚性阈值要求 | 涉及关键球员 | 本队执行策略与防守保护说明 |
 | :--- | :---: | :--- | :--- |
-| **后场双卫时间上限 (PG+SG)** | **`<= 96.0 分钟`** | 首发后卫 + 替补后卫群 | 严禁多后卫拥挤踩踏，主控出场 32-34m，分卫 30-32m，替补双卫合计严格 <= 32m |
+| **后场双卫时间上限 (PG+SG)** | **`<= 96.0 分钟`** | Tyrese Haliburton + Chris Duarte 等 | 严禁多后卫拥挤踩踏，主控出场 32-34m，分卫 30-32m，替补双卫合计严格 <= 32m |
 | **单防/横移漏洞球员上限** | **`<= 18.0 分钟`** | 外防 < 65 球员 | 严控出场时间，常规时段多用人盯人，必要时防守对位换防隐藏 |
 | **核心外线射手底线保护** | **`>= 30.0 分钟`** | 3PT ≥ 80 核心射手 | 确保首发顶级射手时间吃满 30m+，维持场上持续进攻空间威胁 |
 
@@ -94,69 +94,58 @@
 ## 4. 68 槽战术手册终极装填清单
 
 > 全部战术名称 100% 精确对齐实机可用目录 `native_plays_complete_catalog_v1.json`。  
-> **容量结构**：常规主力槽（0–27）+ 替补槽（30–39）共 **38 条 UI 可见主战术**（严格落在 36–42 条区间内，未超过 42 条上限）；末段槽 6 条（50–55）；空槽保持为 0。
+> **容量结构**：常规主力槽（0–27）+ 替补槽（30–39）共 **39 条 UI 可见主战术**；末段槽 10 条；空槽保持为 0。
 
-### 4.1 常规主力槽（Regular Slots 0–29，共 28 槽占用）
+### 4.1 常规主力槽（Regular Slots 0–29，共 22 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 0 | `5OUT BIG TOP FIST 1` | 挡拆战术选项 | 哈利伯顿：五外弧顶持球主战挡拆 |
-| 1 | `FIST 15 POP` | 挡拆外弹三分 | 哈利+特纳：中锋弧顶外弹三分 |
-| 2 | `FIST 14 POP CNR` | 挡拆外弹三分 | 哈利+特纳/西卡：掩护人外弹底角三分 |
-| 3 | `FIST 5 SHORT 4 CNR` | 挡拆战术选项 | 哈利+特纳/西卡：破夹击短顺下分底角 |
-| 4 | `FIST 14 HORNS FLAT` | 挡拆外弹三分 | 哈利+西卡/特纳：牛角双高位外弹三分 |
-| 5 | `FIST 14 STS DOWN` | 挡拆战术选项 | 哈利+西卡+希尔德：挡拆后连环下掩护 |
-| 6 | `FIST 5OUT 4` | 挡拆战术选项 | 全队五外多选项挡拆（4号位参与） |
-| 7 | `FIST 15 SLIP` | 挡拆战术 | 哈利+特纳：假掩护直接顺下破换防 |
-| 8 | `CUT 15 SLIP` | 挡拆战术 | 1+5 顺下滑切吃饼 |
-| 9 | `FIST 15 GIVE` | 挡拆战术 | 挡拆衔接手递手二次发动 |
-| 10 | `FIST 14 SIDE STS` | 挡拆外弹三分 | 侧翼挡拆+外弹+连环无球掩护 |
-| 11 | `FLOPPY` | 三分 | 希尔德/内史密斯：双底线自选兜出三分 |
-| 12 | `QUICK 12 HAMMER` | 三分 | 希尔德/内史密斯：突破吸防底角锤子三分 |
-| 13 | `QUICK 12 FLARE` | 三分 | 希尔德：外弹三分摆脱追防 |
-| 14 | `QUICK 12 STS` | 三分 | 希尔德/哈利：连环掩护三分 |
-| 15 | `QUICK 3 RIP 5OUT` | 三分 | 内史密斯：五外背掩护兜出三分 |
-| 16 | `FLOPPYS TOP QUICK 2` | 三分 | 希尔德(2号位)：弧顶 Floppy 接球三分 |
-| 17 | `QUICK 54 FLARE` | 三分 | 特纳/克莱伯与希尔德：5给4做外弹三分 |
-| 18 | `GIVE 52 5OUT` | 手递手 | 特纳+希尔德：五外手递手投三分 |
-| 19 | `GIVE 42 HORNS FIST` | 手递手 | 西卡+希尔德：牛角手递手转挡拆 |
-| 20 | `GIVE 15 HORNS DIVE` | 手递手 | 哈利+特纳：牛角假递手空切 |
-| 21 | `GIVE 53 FIST JOKER` | 手递手 | 高位手递手假动作转挡拆 |
-| 22 | `CUT 15 HORNS ALLEY` | 切入 | 哈利+特纳/西卡：牛角空接暴扣 |
-| 23 | `CUT 3 RIP SF BACKDOOR CUT` | 切入 | 内史密斯：反跑后门空切上篮 |
-| 24 | `CUT 15 RETURN ALLEY` | 切入 | 哈利+特纳：回传空接 |
-| 25 | `5OUT BIG TOP ISO 1` | 单打 | 哈利伯顿：五外拉开单打 |
-| 26 | `5OUT BIG TOP ISO 4` | 单打 | 西亚卡姆：五外点名单打 |
-| 27 | `PUNCH 24 SLICE` | 后卫背身单打 | 西亚卡姆/侧翼：斜切腰位错位背打 |
-| 28 | `HIGH 14 HORNS CLEAR` | 高位背身单打 | 西亚卡姆：肘区清空单打或分球 |
-| 29 | `PUNCH 5OUT` | 低位背身单打 | 西卡/考辛斯：五外拉开低位惩罚错位 |
+| 0 | `FIST 15 POP` | 挡拆外弹三分 | Tyrese Haliburton/Myles Turner 主力体系联动执行 |
+| 1 | `FIST 14 POP CNR` | 挡拆外弹三分 | Tyrese Haliburton/Myles Turner 主力体系联动执行 |
+| 2 | `FIST 5 SHORT 4 CNR` | 挡拆战术选项 | Tyrese Haliburton/Myles Turner 主力体系联动执行 |
+| 3 | `FIST 14 HORNS FLAT` | 挡拆外弹三分 | Tyrese Haliburton/Myles Turner 主力体系联动执行 |
+| 4 | `FIST 14 STS DOWN` | 挡拆战术选项 | Tyrese Haliburton/Myles Turner 主力体系联动执行 |
+| 5 | `FIST 5OUT 4` | 挡拆战术选项 | Tyrese Haliburton/Myles Turner 主力体系联动执行 |
+| 6 | `FIST 15 SLIP` | 挡拆战术 | Tyrese Haliburton/Myles Turner 主力体系联动执行 |
+| 7 | `CUT 15 SLIP` | 挡拆战术 | Tyrese Haliburton/Myles Turner 主力体系联动执行 |
+| 8 | `FIST 15 GIVE` | 挡拆战术 | Tyrese Haliburton/Myles Turner 主力体系联动执行 |
+| 9 | `FIST 14 SIDE STS` | 挡拆外弹三分 | Tyrese Haliburton/Myles Turner 主力体系联动执行 |
+| 10 | `FLOPPY` | 三分 | Tyrese Haliburton/Pascal Siakam 核心持球与空间终结配合 |
+| 11 | `QUICK 12 HAMMER` | 三分 | Tyrese Haliburton/Pascal Siakam 核心持球与空间终结配合 |
+| 12 | `QUICK 12 FLARE` | 三分 | Tyrese Haliburton/Pascal Siakam 核心持球与空间终结配合 |
+| 13 | `QUICK 12 STS` | 三分 | Tyrese Haliburton/Pascal Siakam 核心持球与空间终结配合 |
+| 14 | `QUICK 3 RIP 5OUT` | 三分 | Tyrese Haliburton/Pascal Siakam 核心持球与空间终结配合 |
+| 15 | `GIVE 52 5OUT` | 手递手 | Tyrese Haliburton/Pascal Siakam 核心持球与空间终结配合 |
+| 16 | `GIVE 42 HORNS FIST` | 手递手 | Tyrese Haliburton/Pascal Siakam 核心持球与空间终结配合 |
+| 17 | `GIVE 53 FIST JOKER` | 手递手 | Tyrese Haliburton/Pascal Siakam 核心持球与空间终结配合 |
+| 18 | `CUT 15 HORNS ALLEY` | 切入 | Tyrese Haliburton/Pascal Siakam 核心持球与空间终结配合 |
+| 19 | `FIST 1 POP` | 挡拆外弹三分 | Tyrese Haliburton/Pascal Siakam 核心持球与空间终结配合 |
+| 20 | `QUICK 12 ELEVATOR` | 三分 | Pascal Siakam 与外线射手群阵地战术 |
+| 21 | `QUICK 13 FLARE` | 三分 | Pascal Siakam 与外线射手群阵地战术 |
 | 28–29 | *(Empty)* | *(None)* | 保留空槽保持清爽 |
 
-### 4.2 替补与衔接段槽（Bench Slots 30–49，共 10 槽占用）
+### 4.2 替补与衔接段槽（Bench Slots 30–49，共 17 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 30 | `FIST 15` | 挡拆战术选项 | 麦康奈尔+特纳/考辛斯：基础清晰挡拆 |
-| 31 | `FIST 25 HORNS DBL` | 挡拆战术选项 | 狄龙/麦康奈尔：牛角双掩护挡拆 |
-| 32 | `FIST 4 OUT SHORT` | 挡拆外弹三分 | 麦康奈尔+克莱伯：4号位外弹三分 |
-| 33 | `FIST 15 POP` | 挡拆外弹三分 | 麦康奈尔+克莱伯/考辛斯：外弹拉开 |
-| 34 | `FIST 15 DOWN SPREAD` | 挡拆战术 | 麦康奈尔：拉开空间下掩护接挡拆顺下 |
-| 35 | `FIST 14 POP` | 挡拆外弹中投 | 全队唯一外弹中投（泰斯 85 中投适用） |
+| 30 | `FIST 15` | 挡拆战术选项 | Daniel Theis 领衔替补阵容衔接段战术 |
+| 32 | `FIST 4 OUT SHORT` | 挡拆外弹三分 | Daniel Theis 领衔替补阵容衔接段战术 |
+| 33 | `FIST 15 POP` | 挡拆外弹三分 | Daniel Theis 领衔替补阵容衔接段战术 |
+| 34 | `FIST 15 DOWN SPREAD` | 挡拆战术 | Daniel Theis 领衔替补阵容衔接段战术 |
+| 35 | `FIST 14 POP` | 挡拆外弹中投 | Daniel Theis 领衔替补阵容衔接段战术 |
 | 36 | `CUT 5 OUT` | 切入 | 【全队通用容灾】五外无球后门空切，核心伤停时保底稳定袭筐 |
 | 37 | `21 DELAY GIVE` | 手递手 | 【全队通用容灾】弧顶延迟发牌手递手，避免陷入停球盲目单打 |
 | 38 | `FLOPPY` | 三分 | 【全队通用容灾】经典双底线掩护射手兜出，高容错制造空位三分 |
 | 39 | `FIST 15` | 挡拆战术选项 | 【全队通用容灾】基础高位 1-5 挡拆多选项，全员可用破僵局 |
-| 40 | `GIVE 53 FIST` | 手递手 | 考辛斯/泰斯+狄龙：肘区手递手转挡拆 |
-| 41 | `GIVE 51 5OUT` | 手递手 | 考辛斯+麦康奈尔：五外手递手 |
-| 42 | `GIVE 35 ELBOW PITCH` | 手递手 | 肘区快速回传加速突破 |
-| 43 | `HIGH 5OUT` | 高位背身单打 | 考辛斯/泰斯：高位策应连接全队 |
-| 44 | `PUNCH 3 HAMMER` | 后卫背身单打 | 狄龙：侧翼腰位背打+底角锤子三分 |
-| 45 | `PUNCH 24 SLICE CUT` | 后卫背身单打 | 西亚卡姆带替补：斜切背身+弱侧空切 |
-| 46 | `EIGHTY WING 2 MID` | 中投 | 狄龙/麦康奈尔：替补席中距离稳健取分 |
-| 47 | `QUICK 13 CURL` | 中投 | 麦康奈尔/狄龙：绕掩护罚球线中投 |
-| 48 | `CUT 2 DIVE 4 OUT` | 切入 | 贝兹莫尔/泰斯：四外一内空切上篮 |
-| 49 | `CUT 14 ALLEY` | 切入 | 西亚卡姆/克莱伯/空切手吃饼 |
+| 40 | `GIVE 53 FIST` | 手递手 | Daniel Theis 领衔替补阵容衔接段战术 |
+| 41 | `GIVE 51 5OUT` | 手递手 | Daniel Theis 领衔替补阵容衔接段战术 |
+| 42 | `GIVE 35 ELBOW PITCH` | 手递手 | Daniel Theis 领衔替补阵容衔接段战术 |
+| 43 | `HIGH 5OUT` | 高位背身单打 | Daniel Theis 领衔替补阵容衔接段战术 |
+| 44 | `PUNCH 3 HAMMER` | 后卫背身单打 | Daniel Theis 领衔替补阵容衔接段战术 |
+| 47 | `QUICK 13 CURL` | 中投 | Daniel Theis 领衔替补阵容衔接段战术 |
+| 48 | `CUT 2 DIVE 4 OUT` | 切入 | Daniel Theis 领衔替补阵容衔接段战术 |
+| 49 | `CUT 14 ALLEY` | 切入 | Daniel Theis 领衔替补阵容衔接段战术 |
 | 40–49 | *(Empty)* | *(None)* | 保留空槽保持清爽 |
 
-### 4.3 末段关键球槽（Endgame Slots 50–59，共 6 槽占用）
+### 4.3 末段关键球槽（Endgame Slots 50–59，共 10 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 关键时刻决胜意图 |
 | :---: | :--- | :--- | :--- |
 | 50 | `ISO 1 FIST END` | 单打 | 哈利伯顿关键球：先假挡拆换防后单打 |
@@ -173,14 +162,14 @@
 
 ### 4.4 收藏快捷槽推荐（Favorite Slots 60–67，共 8 槽）
 > 建议在游戏中设为本队最高频的 8 条核心战术：
-1. `5OUT BIG TOP FIST 1`（挡拆战术选项）
-2. `FIST 15 POP`（挡拆外弹三分）
-3. `FIST 14 POP CNR`（挡拆外弹三分）
-4. `FIST 5 SHORT 4 CNR`（挡拆战术选项）
-5. `FIST 14 HORNS FLAT`（挡拆外弹三分）
-6. `FIST 14 STS DOWN`（挡拆战术选项）
-7. `FIST 5OUT 4`（挡拆战术选项）
-8. `FIST 15 SLIP`（挡拆战术）
+1. `FIST 15 POP`（核心快捷战术）
+2. `FIST 14 POP CNR`（核心快捷战术）
+3. `FIST 5 SHORT 4 CNR`（核心快捷战术）
+4. `FIST 14 HORNS FLAT`（核心快捷战术）
+5. `FIST 14 STS DOWN`（核心快捷战术）
+6. `FIST 5OUT 4`（核心快捷战术）
+7. `FIST 15 SLIP`（核心快捷战术）
+8. `CUT 15 SLIP`（核心快捷战术）
 
 ---
 
@@ -191,23 +180,23 @@
 | 球员 | 位置 | PlayType 1 (主) | PlayType 2 (主) | PlayType 3 (辅) | PlayType 4 (辅) | Initiator | 战术纪律建议 |
 | :--- | :---: | :--- | :--- | :--- | :--- | :---: | :--- |
 | **Tyrese Haliburton** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Pascal Siakam** | PF | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `True` | `85`（主力轮换战术纪律） |
-| **Wayman Tisdale** | SF | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
-| **Aaron Nesmith** | SF | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
 | **Chris Duarte** | SG | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
-| **Nickeil Alexander-** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
+| **Wayman Tisdale** | SF | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
+| **Pascal Siakam** | PF | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
+| **Myles Turner** | C | `7 (P&R Roll Man)` | `14 (3 PT)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
+| **Daniel Theis** | PF | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
 | **T.J. McConnell** | PG | `11 (Cutter)` | `4 (P&R Handler)` | `11 (Cutter)` | `0 (None)` | `False` | `80`（主力轮换战术纪律） |
-| **Kent Bazemore** | SF | `11 (Cutter)` | `14 (3 PT)` | `7 (P&R Roll Man)` | `10 (Guard Post)` | `False` | `80`（主力轮换战术纪律） |
-| **Obi Toppin** | PF | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
-| **Bruce Brown** | SG | `11 (Cutter)` | `4 (P&R Handler)` | `11 (Cutter)` | `10 (Guard Post)` | `False` | `80`（主力轮换战术纪律） |
+| **Aaron Nesmith** | SF | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
+| **Isaiah Jackson** | C | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
+| **Nickeil Alexander-Walker** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
 
 ---
 
 ## 6. 下游轮换与无形资产联动微调建议
 
 1. **核心出场时间锁定**：
-   - 依据 Section 3.3 约束表，确保第一核心出场时间达到 **34–35 分钟**，第二核心达到 **32–34 分钟**；
+   - 依据 Section 3.3 约束表，确保第一核心 **Tyrese Haliburton** 出场 **34–35 分钟**，第二核心 **Pascal Siakam** 出场 **32–34 分钟**；
    - 替补深层轮换人数锁定为 9–10 人，避免 12 人大均摊稀释球星统治力。
 2. **无形资产逆向求解边界**：
-   - 核心首发无形资产设定在 `85–99` 之间以确保出场时间；
+   - 核心首发（Tyrese Haliburton, Chris Duarte, Wayman Tisdale, Pascal Siakam, Myles Turner）无形资产设定在 `82–96` 之间以确保出场时间；
    - 防守漏洞与边缘替补无形资产坚决压制至 `25–40`，迫使系统 AI 自动压缩其出场分钟数至安全阈值。

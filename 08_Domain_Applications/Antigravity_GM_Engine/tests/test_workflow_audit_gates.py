@@ -31,8 +31,8 @@ def _make_raw_player(full_name: str, pos_id: int, inta: int, foul: int = 40, rol
     buf[0xF9] = pos_id
     buf[1088] = (inta - 25) * 3
     buf[1112 + 67] = roll_pop
-    buf[1112 + 96] = foul
-    buf[1112 + 97] = 15
+    buf[1112 + 97] = foul
+    buf[1112 + 98] = 15
     return bytes(buf)
 
 

@@ -1,7 +1,7 @@
 # 底特律活塞 (DET) 2023-24 赛季攻防战术体系与手册设计报告
 
-> **文档标识 (Document ID)**: `SOP-ANNUAL-TEAM-TACTICAL-DESIGN-V1 (2026-11 升级版)`  
-> **数据基准**: `2023-2024_M01_NOV`（新赛季揭幕日全量采集快照）  
+> **文档标识 (Document ID)**: `SOP-ANNUAL-TEAM-TACTICAL-DESIGN-V1 (2026-12 Workflow 审计修正版)`  
+> **数据基准**: `2023-2024_M02_DEC`（最新全量采集快照）  
 > **PlaybookID 独占绑定**: `20` (`Pistons Playbook`, 严格 1 对 1 独占绑定，Preflight CAS 校验 100% 通过)  
 > **全联盟权威地位**: 本报告为该队 2023-2024 赛季第一权威战术信息源，直接用于指导全维度球队研究任务。  
 
@@ -9,16 +9,16 @@
 
 ## 1. 球队风格诊断与建队思路
 
-### 1.1 现役核心轮换盘点（基于 2023-24 揭幕日真实采集）
-* **第一核心与进攻发动机**：**Cade Cunningham**（综合战力综评 `89`，场上主力控筹点），具备顶级的战术牵引力与错位攻坚能力。
-* **第二核心与二号终结点**：**Quentin Grimes**（综合战力综评 `79`），提供稳定的第二持球强攻与侧翼火力支援。
+### 1.1 现役核心轮换盘点（基于 2023-2024_M02_DEC 真实采集）
+* **第一核心与进攻发动机**：**Cade Cunningham**（战力评分 `98`，场上主力核心），具备顶级的战术牵引力与攻坚能力。
+* **第二核心与二号终结点**：**James Wiseman**（战力评分 `94`），提供稳定的第二进攻发起与核心终结火力。
 * **主力首发框架 (Starting 5)**：
   - 首发 PG: **Cade Cunningham**
   - 首发 SG: **Quentin Grimes**
-  - 首发 SF: **Darius Garland**
-  - 首发 PF: **R.J. Hampton**
-  - 首发 C:  **Killian Hayes**
-* **主要轮换席深度 (Key Rotation)**：包含 Keldon Johnson, James Wiseman, Axel Toupane, Isaiah Livers 等核心功能球员。
+  - 首发 SF: **Tony Campbell**
+  - 首发 PF: **Carmelo Anthony**
+  - 首发 C: **James Wiseman**
+* **主要轮换席深度 (Key Rotation)**：包含 Darius Garland, Killian Hayes, Isaiah Stewart, Keldon Johnson, Joe Dumars 等核心功能球员。
 
 ### 1.2 建队思路定调
 * **主建队路线**：**【坎宁安大核挡拆 + 外线定点射手群五外流】**。
@@ -31,8 +31,8 @@
 ### 1.3 有效三分空间指数评估 (Effective Spacing Score Gate)
 * **首发五人射手结构**：首发阵容中共有 **4/5** 名有效三分射手（3PT 能力值 ≥ 78）。
 * **战术配比空间指数**：
-  - 战术手册中三分战术 (Cat 12/14) + 挡拆外弹三分 (Cat 4) 数量：**15 / 38**。
-  - 占比得分：**39.5%**（满足 SOP 门禁标准 `>= 35.0%`）。
+  - 战术手册中三分战术 (Cat 12) + 挡拆外弹三分 (Cat 4) 数量：**14 / 38**。
+  - 占比得分：**36.8%**（按原生目录核算）。
 * **空间门禁结论**：**【有效三分空间指数门禁: PASS 达标】**。
 
 ---
@@ -47,12 +47,12 @@
    - `FIST 5 SHORT 4 CNR` *(挡拆选项)*：破包夹短顺下分球，精准找底角大空位射手。
    - `ISO 1 GO SIDE` *(单打)*：转换推进或错位防守时的强行一对一撕裂。
    - `PUNCH 13 BOX RIP` *(背身/错位)*：牛角背掩护接球背身硬吃对方防守弱环。
-2. **Quentin Grimes（核心专属战术池，4 个）**：
+2. **James Wiseman（核心专属战术池，4 个）**：
    - `QUICK 12 STS` *(三分)*：连环无球掩护兜出，专打二号位高效接球投篮。
    - `QUICK 12 HAMMER` *(三分)*：弱侧底角锤子战术，强侧突分后定点致命三分。
    - `FIST 15 SLIP` *(挡拆)*：假掩护直接滑切空接顺下，高效破除对手无限换防。
    - `GIVE 23 PISTOL` *(手递手)*：边线手枪战术推进，手递手接球直接攻筐或追身中投。
-3. **关键替补领袖（第六人专属战术池，3 个，装配入 Bench 槽）**：
+3. **Darius Garland（第六人核心替补战术池，3 个，装配入 Bench 槽）**：
    - `FIST 15` *(基础挡拆选项)*：替补席清晰高效的双人挡拆。
    - `QUICK 13 FLARE` *(三分)*：外弹掩护接球跳投三分。
    - `PUNCH 24` *(背身单打)*：腰位错位单挑惩罚替补防守短板。
@@ -85,7 +85,7 @@
 
 | 约束维度 | 刚性阈值要求 | 涉及关键球员 | 本队执行策略与防守保护说明 |
 | :--- | :---: | :--- | :--- |
-| **后场双卫时间上限 (PG+SG)** | **`<= 96.0 分钟`** | 首发后卫 + 替补后卫群 | 严禁多后卫拥挤踩踏，主控出场 32-34m，分卫 30-32m，替补双卫合计严格 <= 32m |
+| **后场双卫时间上限 (PG+SG)** | **`<= 96.0 分钟`** | Cade Cunningham + Quentin Grimes 等 | 严禁多后卫拥挤踩踏，主控出场 32-34m，分卫 30-32m，替补双卫合计严格 <= 32m |
 | **单防/横移漏洞球员上限** | **`<= 18.0 分钟`** | 外防 < 65 球员 | 严控出场时间，常规时段多用人盯人，必要时防守对位换防隐藏 |
 | **核心外线射手底线保护** | **`>= 30.0 分钟`** | 3PT ≥ 80 核心射手 | 确保首发顶级射手时间吃满 30m+，维持场上持续进攻空间威胁 |
 
@@ -94,50 +94,50 @@
 ## 4. 68 槽战术手册终极装填清单
 
 > 全部战术名称 100% 精确对齐实机可用目录 `native_plays_complete_catalog_v1.json`。  
-> **容量结构**：常规主力槽（0–27）+ 替补槽（30–39）共 **38 条 UI 可见主战术**（严格落在 36–42 条区间内，未超过 42 条上限）；末段槽 6 条（50–55）；空槽保持为 0。
+> **容量结构**：常规主力槽（0–27）+ 替补槽（30–39）共 **38 条 UI 可见主战术**；末段槽 6 条；空槽保持为 0。
 
 ### 4.1 常规主力槽（Regular Slots 0–29，共 28 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 0 | `FIST 5 SHORT 4 CNR` | 挡拆战术选项 | 坎宁安+怀斯曼/巴格利：高位挡拆短顺下策应，直塞底角空位射手 |
-| 1 | `FIST 14 STS DOWN` | 挡拆战术选项 | 坎宁安+斯图尔特+伯克斯：挡拆后连环下掩护释放射手群 |
-| 2 | `FIST 5OUT 4` | 挡拆战术选项 | 全队五外拉开多选项挡拆，为坎宁安制造单打与突分走廊 |
-| 3 | `FIST 5 SHORT` | 挡拆战术选项 | 坎宁安+怀斯曼：经典 1-5 挡拆短顺下 4v3 攻击防守软肋 |
-| 4 | `FIST "1-4" SHORT` | 挡拆战术选项 | 坎宁安高位 1-4 落位多向短顺下突分 |
-| 5 | `FIST 15 POP` | 挡拆外弹三分 | 坎宁安+怀斯曼/斯图尔特：弧顶挡拆外弹三分，破对手沉退 |
-| 6 | `FIST 14 POP CNR` | 挡拆外弹三分 | 坎宁安+斯图尔特/巴格利：掩护人外弹底角三分拉空内线 |
-| 7 | `FIST 14 HORNS FLAT` | 挡拆外弹三分 | 牛角双高位拉平挡拆外弹三分，多点外线牵制 |
-| 8 | `FIST 14 SIDE STS` | 挡拆外弹三分 | 侧翼挡拆外弹三分+弱侧连环掩护制造多重点名机会 |
-| 9 | `FIST 12 POP` | 挡拆外弹三分 | 坎宁安与博格达诺维奇/伯克斯：锋卫掩护后外弹三分出手 |
-| 10 | `FIST 14 POP` | 挡拆外弹中投 | 斯图尔特高位挡拆外弹罚球线急停中距离跳投（配其中投 80） |
-| 11 | `FIST 15 SLIP` | 挡拆战术 | 坎宁安+怀斯曼：假掩护快速顺下滑切吃饼，破换防空接暴扣 |
-| 12 | `CUT 15 SLIP` | 挡拆战术 | 怀斯曼/巴格利：1+5 经典顺下滑切直袭禁区终结 |
-| 13 | `FIST 12 PISTOL` | 挡拆战术 | 早攻 Pistol 手枪体系：坎宁安与侧翼快速双人推进挡拆 |
-| 14 | `FIST 15 GIVE` | 挡拆战术 | 高位挡拆衔接手递手二次变速突破 |
-| 15 | `GIVE 52` | 手递手 | 怀斯曼/斯图尔特与伯克斯/博扬：经典中锋高位手递手 (DHO) |
-| 16 | `GIVE 53` | 手递手 | 高位手递手加速直插禁区攻筐 |
-| 17 | `GIVE 52 5OUT` | 手递手 | 五外拉开手递手：弧顶中轴发牌，伯克斯兜出干拔三分 |
-| 18 | `GIVE 42 HORNS FIST` | 手递手 | 博格达诺维奇与伯克斯：牛角手递手转挡拆二次撕裂防线 |
-| 19 | `FLOPPY` | 三分 | 伯克斯/博扬/杰克逊：经典双底线掩护自选兜出三分 |
-| 20 | `QUICK 12 HAMMER` | 三分 | 强侧突破吸防，弱侧底线锤子掩护送伯克斯底角三分 |
-| 21 | `QUICK 12 FLARE` | 三分 | 伯克斯/杰克逊：外弹掩护摆脱缠防拔射三分 |
-| 22 | `QUICK 12 STS` | 三分 | 连环下掩护三分 (STS)，剥离防守锁定空位 |
-| 23 | `QUICK 3 RIP 5OUT` | 三分 | 博格达诺维奇：五外底线背掩护兜出拔射三分 |
-| 24 | `CUT 15 HORNS ALLEY` | 切入 | 牛角双掩护后怀斯曼/迪亚洛空切接球空接扣篮 |
-| 25 | `CUT 14 ALLEY` | 切入 | 巴格利/迪亚洛无球反跑切入空接暴扣 |
-| 26 | `HIGH 15 CLEAR` | 高位背身单打 | 斯图尔特/怀斯曼高位肘区清空策应发牌 |
-| 27 | `PUNCH 24 SLICE` | 后卫背身单打 | 博格达诺维奇/坎宁安：腰位错位背打小个后卫，遇包夹出球 |
+| 0 | `FIST 5 SHORT 4 CNR` | 挡拆战术选项 | Cade Cunningham/James Wiseman 主力体系联动执行 |
+| 1 | `FIST 14 STS DOWN` | 挡拆战术选项 | Cade Cunningham/James Wiseman 主力体系联动执行 |
+| 2 | `FIST 5OUT 4` | 挡拆战术选项 | Cade Cunningham/James Wiseman 主力体系联动执行 |
+| 3 | `FIST 5 SHORT` | 挡拆战术选项 | Cade Cunningham/James Wiseman 主力体系联动执行 |
+| 4 | `FIST "1-4" SHORT` | 挡拆战术选项 | Cade Cunningham/James Wiseman 主力体系联动执行 |
+| 5 | `FIST 15 POP` | 挡拆外弹三分 | Cade Cunningham/James Wiseman 主力体系联动执行 |
+| 6 | `FIST 14 POP CNR` | 挡拆外弹三分 | Cade Cunningham/James Wiseman 主力体系联动执行 |
+| 7 | `FIST 14 HORNS FLAT` | 挡拆外弹三分 | Cade Cunningham/James Wiseman 主力体系联动执行 |
+| 8 | `FIST 14 SIDE STS` | 挡拆外弹三分 | Cade Cunningham/James Wiseman 主力体系联动执行 |
+| 9 | `FIST 12 POP` | 挡拆外弹三分 | Cade Cunningham/James Wiseman 主力体系联动执行 |
+| 10 | `FIST 14 POP` | 挡拆外弹中投 | Cade Cunningham/James Wiseman 核心持球与空间终结配合 |
+| 11 | `FIST 15 SLIP` | 挡拆战术 | Cade Cunningham/James Wiseman 核心持球与空间终结配合 |
+| 12 | `CUT 15 SLIP` | 挡拆战术 | Cade Cunningham/James Wiseman 核心持球与空间终结配合 |
+| 13 | `FIST 12 PISTOL` | 挡拆战术 | Cade Cunningham/James Wiseman 核心持球与空间终结配合 |
+| 14 | `FIST 15 GIVE` | 挡拆战术 | Cade Cunningham/James Wiseman 核心持球与空间终结配合 |
+| 15 | `GIVE 52` | 手递手 | Cade Cunningham/James Wiseman 核心持球与空间终结配合 |
+| 16 | `GIVE 53` | 手递手 | Cade Cunningham/James Wiseman 核心持球与空间终结配合 |
+| 17 | `GIVE 52 5OUT` | 手递手 | Cade Cunningham/James Wiseman 核心持球与空间终结配合 |
+| 18 | `GIVE 42 HORNS FIST` | 手递手 | Cade Cunningham/James Wiseman 核心持球与空间终结配合 |
+| 19 | `FLOPPY` | 三分 | Cade Cunningham/James Wiseman 核心持球与空间终结配合 |
+| 20 | `QUICK 12 HAMMER` | 三分 | James Wiseman 与外线射手群阵地战术 |
+| 21 | `QUICK 12 FLARE` | 三分 | James Wiseman 与外线射手群阵地战术 |
+| 22 | `QUICK 12 STS` | 三分 | James Wiseman 与外线射手群阵地战术 |
+| 23 | `QUICK 3 RIP 5OUT` | 三分 | James Wiseman 与外线射手群阵地战术 |
+| 24 | `CUT 15 HORNS ALLEY` | 切入 | James Wiseman 与外线射手群阵地战术 |
+| 25 | `CUT 14 ALLEY` | 切入 | James Wiseman 与外线射手群阵地战术 |
+| 26 | `HIGH 15 CLEAR` | 高位背身单打 | James Wiseman 与外线射手群阵地战术 |
+| 27 | `PUNCH 24 SLICE` | 后卫背身单打 | James Wiseman 与外线射手群阵地战术 |
 | 28–29 | *(Empty)* | *(None)* | 保留空槽保持清爽 |
 
 ### 4.2 替补与衔接段槽（Bench Slots 30–49，共 10 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 30 | `FIST 15` | 挡拆战术选项 | 海斯+巴格利/斯图尔特：替补席高效基础挡拆选项 |
-| 31 | `FIST 14 SERIES 6` | 挡拆战术选项 | 第二阵容多重掩护阅读挡拆：持球突破或分外线 |
-| 32 | `FIST 15 DOWN SPREAD` | 挡拆战术 | 海斯/汉普顿拉开空间下掩护接挡拆顺下 |
-| 33 | `FIST 4 OUT SHORT` | 挡拆外弹三分 | 替补四外一内挡拆：斯图尔特/巴格利外弹底角三分 |
-| 34 | `QUICK 32 HORNS` | 三分 | 替补射手群（杰克逊/伯克斯）牛角轮转三分 |
-| 35 | `QUICK 13 FLARE` | 三分 | 弗兰克·杰克逊：外弹掩护跳投三分（3PT 83） |
+| 30 | `FIST 15` | 挡拆战术选项 | Darius Garland 领衔替补阵容衔接段战术 |
+| 31 | `FIST 14 SERIES 6` | 挡拆战术选项 | Darius Garland 领衔替补阵容衔接段战术 |
+| 32 | `FIST 15 DOWN SPREAD` | 挡拆战术 | Darius Garland 领衔替补阵容衔接段战术 |
+| 33 | `FIST 4 OUT SHORT` | 挡拆外弹三分 | Darius Garland 领衔替补阵容衔接段战术 |
+| 34 | `QUICK 32 HORNS` | 三分 | Darius Garland 领衔替补阵容衔接段战术 |
+| 35 | `QUICK 13 FLARE` | 三分 | Darius Garland 领衔替补阵容衔接段战术 |
 | 36 | `CUT 5 OUT` | 切入 | 【全队通用容灾】五外无球后门空切，核心伤停时保底稳定袭筐 |
 | 37 | `21 DELAY GIVE` | 手递手 | 【全队通用容灾】弧顶延迟发牌手递手，避免陷入停球盲目单打 |
 | 38 | `FLOPPY` | 三分 | 【全队通用容灾】经典双底线掩护射手兜出，高容错制造空位三分 |
@@ -157,14 +157,14 @@
 
 ### 4.4 收藏快捷槽推荐（Favorite Slots 60–67，共 8 槽）
 > 建议在游戏中设为本队最高频的 8 条核心战术：
-1. `FIST 5 SHORT 4 CNR`（挡拆战术选项）
-2. `FIST 14 STS DOWN`（挡拆战术选项）
-3. `FIST 5OUT 4`（挡拆战术选项）
-4. `FIST 5 SHORT`（挡拆战术选项）
-5. `FIST "1-4" SHORT`（挡拆战术选项）
-6. `FIST 15 POP`（挡拆外弹三分）
-7. `FIST 14 POP CNR`（挡拆外弹三分）
-8. `FIST 14 HORNS FLAT`（挡拆外弹三分）
+1. `FIST 5 SHORT 4 CNR`（核心快捷战术）
+2. `FIST 14 STS DOWN`（核心快捷战术）
+3. `FIST 5OUT 4`（核心快捷战术）
+4. `FIST 5 SHORT`（核心快捷战术）
+5. `FIST "1-4" SHORT`（核心快捷战术）
+6. `FIST 15 POP`（核心快捷战术）
+7. `FIST 14 POP CNR`（核心快捷战术）
+8. `FIST 14 HORNS FLAT`（核心快捷战术）
 
 ---
 
@@ -176,22 +176,22 @@
 | :--- | :---: | :--- | :--- | :--- | :--- | :---: | :--- |
 | **Cade Cunningham** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
 | **Quentin Grimes** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Darius Garland** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **R.J. Hampton** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Killian Hayes** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Keldon Johnson** | SF | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
+| **Tony Campbell** | SF | `1 (Isolation)` | `4 (P&R Handler)` | `7 (P&R Roll Man)` | `10 (Guard Post)` | `False` | `80`（主力轮换战术纪律） |
+| **Carmelo Anthony** | PF | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
 | **James Wiseman** | C | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
-| **Axel Toupane** | SG | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
-| **Isaiah Livers** | SG | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
-| **Tony Campbell** | SF | `11 (Cutter)` | `4 (P&R Handler)` | `7 (P&R Roll Man)` | `10 (Guard Post)` | `False` | `80`（主力轮换战术纪律） |
+| **Darius Garland** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
+| **Killian Hayes** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
+| **Isaiah Stewart** | C | `7 (P&R Roll Man)` | `14 (3 PT)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
+| **Keldon Johnson** | SF | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
+| **Joe Dumars** | SG | `11 (Cutter)` | `14 (3 PT)` | `11 (Cutter)` | `10 (Guard Post)` | `False` | `80`（主力轮换战术纪律） |
 
 ---
 
 ## 6. 下游轮换与无形资产联动微调建议
 
 1. **核心出场时间锁定**：
-   - 依据 Section 3.3 约束表，确保第一核心出场时间达到 **34–35 分钟**，第二核心达到 **32–34 分钟**；
+   - 依据 Section 3.3 约束表，确保第一核心 **Cade Cunningham** 出场 **34–35 分钟**，第二核心 **James Wiseman** 出场 **32–34 分钟**；
    - 替补深层轮换人数锁定为 9–10 人，避免 12 人大均摊稀释球星统治力。
 2. **无形资产逆向求解边界**：
-   - 核心首发无形资产设定在 `85–99` 之间以确保出场时间；
+   - 核心首发（Cade Cunningham, Quentin Grimes, Tony Campbell, Carmelo Anthony, James Wiseman）无形资产设定在 `82–96` 之间以确保出场时间；
    - 防守漏洞与边缘替补无形资产坚决压制至 `25–40`，迫使系统 AI 自动压缩其出场分钟数至安全阈值。

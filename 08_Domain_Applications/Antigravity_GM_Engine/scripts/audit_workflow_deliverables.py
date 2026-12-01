@@ -636,9 +636,9 @@ def audit_tendencies_training_task(
             tend = p["tendencies"]
             if not tend:
                 continue
-            foul = tend[96]       # 0x4B8
-            hard_foul = tend[97]  # 0x4B9
-            roll_pop = tend[67]   # 0x49B
+            foul = tend[97]       # 0x4B9 FOUL_TENDENCY
+            hard_foul = tend[98]  # 0x4BA HARD_FOUL_TENDENCY
+            roll_pop = tend[67]   # 0x49B ROLL_VS_POP_TENDENCY
             if foul > 50 or hard_foul > 35:
                 summary["foul_violations"] += 1
                 add_finding(
@@ -830,12 +830,12 @@ def audit_live_memory_state(
                     )
 
             if task_scope in ("all", "tendencies_training"):
-                foul = mem.read_bytes(p_addr + 0x4B8, 1)[0]
+                foul = mem.read_bytes(p_addr + 0x4B9, 1)[0]
                 if foul > 50:
                     live_stats["ram_foul_over"] += 1
                     add_finding(
                         findings, "tendencies_training", "TEST-TT-01-FOUL-SAFETY-CEILING", "blocker", abbr,
-                        f"{pname} 实机 RAM Foul(0x4B8)={foul} > 50 安全线",
+                        f"{pname} 实机 RAM Foul(0x4B9)={foul} > 50 安全线",
                         "workflow_stage_06_execution",
                     )
 

@@ -1,7 +1,7 @@
 # 克利夫兰骑士 (CLE) 2023-24 赛季攻防战术体系与手册设计报告
 
-> **文档标识 (Document ID)**: `SOP-ANNUAL-TEAM-TACTICAL-DESIGN-V1 (2026-11 升级版)`  
-> **数据基准**: `2023-2024_M01_NOV`（新赛季揭幕日全量采集快照）  
+> **文档标识 (Document ID)**: `SOP-ANNUAL-TEAM-TACTICAL-DESIGN-V1 (2026-12 Workflow 审计修正版)`  
+> **数据基准**: `2023-2024_M02_DEC`（最新全量采集快照）  
 > **PlaybookID 独占绑定**: `3` (`Cavaliers Playbook`, 严格 1 对 1 独占绑定，Preflight CAS 校验 100% 通过)  
 > **全联盟权威地位**: 本报告为该队 2023-2024 赛季第一权威战术信息源，直接用于指导全维度球队研究任务。  
 
@@ -9,16 +9,16 @@
 
 ## 1. 球队风格诊断与建队思路
 
-### 1.1 现役核心轮换盘点（基于 2023-24 揭幕日真实采集）
-* **第一核心与进攻发动机**：**Donovan Mitchell**（综合战力综评 `85`，场上主力控筹点），具备顶级的战术牵引力与错位攻坚能力。
-* **第二核心与二号终结点**：**Anthony Watson**（综合战力综评 `80`），提供稳定的第二持球强攻与侧翼火力支援。
+### 1.1 现役核心轮换盘点（基于 2023-2024_M02_DEC 真实采集）
+* **第一核心与进攻发动机**：**Evan Mobley**（战力评分 `98`，场上主力核心），具备顶级的战术牵引力与攻坚能力。
+* **第二核心与二号终结点**：**Donovan Mitchell**（战力评分 `98`），提供稳定的第二进攻发起与核心终结火力。
 * **主力首发框架 (Starting 5)**：
   - 首发 PG: **Anthony Watson**
   - 首发 SG: **Donovan Mitchell**
   - 首发 SF: **Isaac Okoro**
   - 首发 PF: **Evan Mobley**
-  - 首发 C:  **Isaac Okoro**
-* **主要轮换席深度 (Key Rotation)**：包含 John Wall, Georges Niang, Danilo Gallinari, Max Strus 等核心功能球员。
+  - 首发 C: **Uwe Blab**
+* **主要轮换席深度 (Key Rotation)**：包含 Keith Lee, Caris LeVert, Jarrett Allen, John Wall, Ricky Rubio 等核心功能球员。
 
 ### 1.2 建队思路定调
 * **主建队路线**：**【双控卫挡拆发动机 + 双塔防守反击流】**。
@@ -31,8 +31,8 @@
 ### 1.3 有效三分空间指数评估 (Effective Spacing Score Gate)
 * **首发五人射手结构**：首发阵容中共有 **1/5** 名有效三分射手（3PT 能力值 ≥ 78）。
 * **战术配比空间指数**：
-  - 战术手册中三分战术 (Cat 12/14) + 挡拆外弹三分 (Cat 4) 数量：**13 / 38**。
-  - 占比得分：**34.2%**（满足 SOP 门禁标准 `>= 35.0%`）。
+  - 战术手册中三分战术 (Cat 12) + 挡拆外弹三分 (Cat 4) 数量：**14 / 38**。
+  - 占比得分：**36.8%**（按原生目录核算）。
 * **空间门禁结论**：**【有效三分空间指数门禁: PASS 达标】**。
 
 ---
@@ -41,18 +41,18 @@
 
 > 严格限定于实机 UI 可装配战术池（`in_ui_playbook_pool == true`），排除 80 年代以前过时无三分战术。
 
-1. **Donovan Mitchell（核心专属战术池，5 个）**：
+1. **Evan Mobley（核心专属战术池，5 个）**：
    - `FIST 15 5OUT SPREAD` *(挡拆外弹三分)*：高位五外展开挡拆，拉空禁区走廊，创造绝佳急停三分或顺下连线机会。
    - `FIST 14 STS DOWN` *(挡拆选项)*：挡拆起手接连环下掩护，迫使对方换防后小打大或直接干拔三分。
    - `FIST 5 SHORT 4 CNR` *(挡拆选项)*：破包夹短顺下分球，精准找底角大空位射手。
    - `ISO 1 GO SIDE` *(单打)*：转换推进或错位防守时的强行一对一撕裂。
    - `PUNCH 13 BOX RIP` *(背身/错位)*：牛角背掩护接球背身硬吃对方防守弱环。
-2. **Anthony Watson（核心专属战术池，4 个）**：
+2. **Donovan Mitchell（核心专属战术池，4 个）**：
    - `QUICK 12 STS` *(三分)*：连环无球掩护兜出，专打二号位高效接球投篮。
    - `QUICK 12 HAMMER` *(三分)*：弱侧底角锤子战术，强侧突分后定点致命三分。
    - `FIST 15 SLIP` *(挡拆)*：假掩护直接滑切空接顺下，高效破除对手无限换防。
    - `GIVE 23 PISTOL` *(手递手)*：边线手枪战术推进，手递手接球直接攻筐或追身中投。
-3. **关键替补领袖（第六人专属战术池，3 个，装配入 Bench 槽）**：
+3. **Keith Lee（第六人核心替补战术池，3 个，装配入 Bench 槽）**：
    - `FIST 15` *(基础挡拆选项)*：替补席清晰高效的双人挡拆。
    - `QUICK 13 FLARE` *(三分)*：外弹掩护接球跳投三分。
    - `PUNCH 24` *(背身单打)*：腰位错位单挑惩罚替补防守短板。
@@ -85,7 +85,7 @@
 
 | 约束维度 | 刚性阈值要求 | 涉及关键球员 | 本队执行策略与防守保护说明 |
 | :--- | :---: | :--- | :--- |
-| **后场双卫时间上限 (PG+SG)** | **`<= 96.0 分钟`** | 首发后卫 + 替补后卫群 | 严禁多后卫拥挤踩踏，主控出场 32-34m，分卫 30-32m，替补双卫合计严格 <= 32m |
+| **后场双卫时间上限 (PG+SG)** | **`<= 96.0 分钟`** | Anthony Watson + Donovan Mitchell 等 | 严禁多后卫拥挤踩踏，主控出场 32-34m，分卫 30-32m，替补双卫合计严格 <= 32m |
 | **单防/横移漏洞球员上限** | **`<= 18.0 分钟`** | 外防 < 65 球员 | 严控出场时间，常规时段多用人盯人，必要时防守对位换防隐藏 |
 | **核心外线射手底线保护** | **`>= 30.0 分钟`** | 3PT ≥ 80 核心射手 | 确保首发顶级射手时间吃满 30m+，维持场上持续进攻空间威胁 |
 
@@ -94,50 +94,50 @@
 ## 4. 68 槽战术手册终极装填清单
 
 > 全部战术名称 100% 精确对齐实机可用目录 `native_plays_complete_catalog_v1.json`。  
-> **容量结构**：常规主力槽（0–27）+ 替补槽（30–39）共 **38 条 UI 可见主战术**（严格落在 36–42 条区间内，未超过 42 条上限）；末段槽 6 条（50–55）；空槽保持为 0。
+> **容量结构**：常规主力槽（0–27）+ 替补槽（30–39）共 **38 条 UI 可见主战术**；末段槽 6 条；空槽保持为 0。
 
 ### 4.1 常规主力槽（Regular Slots 0–29，共 28 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 0 | `FIST 14 STS DOWN` | 挡拆战术选项 | 双星+莫布利：挡拆后连环下掩护释放米切尔/加兰 |
-| 1 | `FIST 15 HORNS STS` | 挡拆战术 | 加兰+阿伦+莫布利：牛角位连环掩护挡拆多分支 |
-| 2 | `FIST 15 GIVE HORNS` | 挡拆战术 | 加兰+阿伦：牛角手递手转快速顺下空接 |
-| 3 | `FIST 5 SHORT 4 CNR` | 挡拆战术选项 | 加兰/米切尔+莫布利：短顺下4打3发牌底角三分 |
-| 4 | `FIST 25 HORNS RIP` | 挡拆战术 | 米切尔+阿伦：牛角背掩护挡拆突分暴扣 |
-| 5 | `FIST 24 HORNS FLEX` | 挡拆战术 | 米切尔+莫布利：牛角Flex掩护切入挡拆 |
-| 6 | `FIST 14 HORNS FLAT` | 挡拆外弹三分 | 加兰+莫布利+阿伦：牛角扁平双高位外弹/顺下 |
-| 7 | `FIST 14 POP CNR` | 挡拆外弹三分 | 米切尔/加兰+莫布利：掩护人外弹底角拉开禁区 |
-| 8 | `FIST 15 POP` | 挡拆外弹三分 | 弧顶挡拆外弹拉开，破对手中锋过度沉退 |
-| 9 | `FIST 15 5OUT SPREAD` | 挡拆外弹三分 | 五外拉开高位挡拆外弹，释放外线空间 |
-| 10 | `FIST 15 SLIP` | 挡拆战术 | 加兰/米切尔+阿伦：假掩护直接滑切顺下破换防 |
-| 11 | `CUT 15 SLIP` | 挡拆战术 | 阿伦 1+5 高位虚挡滑切禁区暴扣 |
-| 12 | `CUT 15 HORNS ALLEY` | 切入 | 阿伦专属：牛角位起手平筐高空作业空接暴扣 |
-| 13 | `CUT 15 RETURN ALLEY` | 切入 | 阿伦专属：高位手递手回传二次空切空接 |
-| 14 | `CUT 14 ALLEY` | 切入 | 莫布利专属：4号位空切接加兰/米切尔过顶高吊空接 |
-| 15 | `CUT 2 ALLEY` | 切入 | 米切尔专属：反跑后门空切滑翔暴扣(发挥93扣篮) |
-| 16 | `QUICK 12 STS` | 三分 | 米切尔/加兰：双星连环掩护外线追身三分 |
-| 17 | `QUICK 12 HAMMER` | 三分 | 弱侧底角锤子三分：突破吸引包夹专送底角空位 |
-| 18 | `QUICK 12 FLARE` | 三分 | 米切尔专属：外弹掩护摆脱追防干拔三分(90三分) |
-| 19 | `QUICK 12 ELEVATOR` | 三分 | 米切尔/加兰：双塔(莫布利+阿伦)关门电梯门三分 |
-| 20 | `FLOPPY` | 三分 | 经典双底线自选跑动：米切尔/加兰/奥科罗 |
-| 21 | `GIVE 42 HORNS FIST` | 手递手 | 莫布利+米切尔：牛角手递手直接转挡拆 |
-| 22 | `GIVE 23 PISTOL` | 手递手 | 米切尔+勒韦尔：经典边线手枪战术(Pistol)连续突击 |
-| 23 | `GIVE 12 FLIP` | 手递手 | 推进转换中的快速手递手翻转反切 |
-| 24 | `HIGH 14 FIST` | 高位背身单打 | 莫布利专属：高位肘区持球发牌连接弱侧或转挡拆 |
-| 25 | `HIGH 45 BOX` | 高位背身单打 | 双塔专属：莫布利高位策应+阿伦低位空切高低位配合 |
-| 26 | `ISO 5OUT 2` | 单打 | 米切尔专属：五外拉开2号位1v1清空单挑(97速度+90控球) |
-| 27 | `ISO 1 GO SIDE` | 单打 | 加兰/米切尔：侧翼强突转换单打 |
+| 0 | `FIST 14 STS DOWN` | 挡拆战术选项 | Evan Mobley/Uwe Blab 主力体系联动执行 |
+| 1 | `FIST 15 HORNS STS` | 挡拆战术 | Evan Mobley/Uwe Blab 主力体系联动执行 |
+| 2 | `FIST 15 GIVE HORNS` | 挡拆战术 | Evan Mobley/Uwe Blab 主力体系联动执行 |
+| 3 | `FIST 5 SHORT 4 CNR` | 挡拆战术选项 | Evan Mobley/Uwe Blab 主力体系联动执行 |
+| 4 | `FIST 25 HORNS RIP` | 挡拆战术 | Evan Mobley/Uwe Blab 主力体系联动执行 |
+| 5 | `FIST 24 HORNS FLEX` | 挡拆战术 | Evan Mobley/Uwe Blab 主力体系联动执行 |
+| 6 | `FIST 14 HORNS FLAT` | 挡拆外弹三分 | Evan Mobley/Uwe Blab 主力体系联动执行 |
+| 7 | `FIST 14 POP CNR` | 挡拆外弹三分 | Evan Mobley/Uwe Blab 主力体系联动执行 |
+| 8 | `FIST 15 POP` | 挡拆外弹三分 | Evan Mobley/Uwe Blab 主力体系联动执行 |
+| 9 | `FIST 15 5OUT SPREAD` | 挡拆外弹三分 | Evan Mobley/Uwe Blab 主力体系联动执行 |
+| 10 | `FIST 15 SLIP` | 挡拆战术 | Evan Mobley/Donovan Mitchell 核心持球与空间终结配合 |
+| 11 | `CUT 15 SLIP` | 挡拆战术 | Evan Mobley/Donovan Mitchell 核心持球与空间终结配合 |
+| 12 | `CUT 15 HORNS ALLEY` | 切入 | Evan Mobley/Donovan Mitchell 核心持球与空间终结配合 |
+| 13 | `CUT 15 RETURN ALLEY` | 切入 | Evan Mobley/Donovan Mitchell 核心持球与空间终结配合 |
+| 14 | `CUT 14 ALLEY` | 切入 | Evan Mobley/Donovan Mitchell 核心持球与空间终结配合 |
+| 15 | `CUT 2 ALLEY` | 切入 | Evan Mobley/Donovan Mitchell 核心持球与空间终结配合 |
+| 16 | `QUICK 12 STS` | 三分 | Evan Mobley/Donovan Mitchell 核心持球与空间终结配合 |
+| 17 | `QUICK 12 HAMMER` | 三分 | Evan Mobley/Donovan Mitchell 核心持球与空间终结配合 |
+| 18 | `QUICK 12 FLARE` | 三分 | Evan Mobley/Donovan Mitchell 核心持球与空间终结配合 |
+| 19 | `QUICK 12 ELEVATOR` | 三分 | Evan Mobley/Donovan Mitchell 核心持球与空间终结配合 |
+| 20 | `FLOPPY` | 三分 | Donovan Mitchell 与外线射手群阵地战术 |
+| 21 | `GIVE 42 HORNS FIST` | 手递手 | Donovan Mitchell 与外线射手群阵地战术 |
+| 22 | `GIVE 23 PISTOL` | 手递手 | Donovan Mitchell 与外线射手群阵地战术 |
+| 23 | `GIVE 12 FLIP` | 手递手 | Donovan Mitchell 与外线射手群阵地战术 |
+| 24 | `HIGH 14 FIST` | 高位背身单打 | Donovan Mitchell 与外线射手群阵地战术 |
+| 25 | `HIGH 45 BOX` | 高位背身单打 | Donovan Mitchell 与外线射手群阵地战术 |
+| 26 | `ISO 5OUT 2` | 单打 | Donovan Mitchell 与外线射手群阵地战术 |
+| 27 | `FIST 1 POP` | 挡拆外弹三分 | Donovan Mitchell 与外线射手群阵地战术 |
 | 28–29 | *(Empty)* | *(None)* | 保留空槽保持清爽 |
 
 ### 4.2 替补与衔接段槽（Bench Slots 30–49，共 10 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 30 | `FIST 15` | 挡拆战术选项 | 卢比奥/内托+莫布利/阿伦：替补席第一发起挡拆 |
-| 31 | `FIST 72 HORNS DBL` | 挡拆战术 | 替补席牛角双掩护高位挡拆发牌 |
-| 32 | `FIST 14 DOWN` | 挡拆战术 | 勒韦尔带队：下掩护起手持球挡拆突分 |
-| 33 | `FIST 4 OUT SHORT` | 挡拆外弹三分 | 替补四外一内短顺下发牌底角射手 |
-| 34 | `QUICK 12 PINDOWN` | 三分 | 勒韦尔/内托：下掩护接球跳投 |
-| 35 | `QUICK 13 FLARE` | 三分 | 丹尼·格林/温德勒：外弹接球三分(82/81三分) |
+| 30 | `FIST 15` | 挡拆战术选项 | Keith Lee 领衔替补阵容衔接段战术 |
+| 31 | `FIST 72 HORNS DBL` | 挡拆战术 | Keith Lee 领衔替补阵容衔接段战术 |
+| 32 | `FIST 14 DOWN` | 挡拆战术 | Keith Lee 领衔替补阵容衔接段战术 |
+| 33 | `FIST 4 OUT SHORT` | 挡拆外弹三分 | Keith Lee 领衔替补阵容衔接段战术 |
+| 34 | `QUICK 12 PINDOWN` | 三分 | Keith Lee 领衔替补阵容衔接段战术 |
+| 35 | `QUICK 13 FLARE` | 三分 | Keith Lee 领衔替补阵容衔接段战术 |
 | 36 | `CUT 5 OUT` | 切入 | 【全队通用容灾】五外无球后门空切，核心伤停时保底稳定袭筐 |
 | 37 | `21 DELAY GIVE` | 手递手 | 【全队通用容灾】弧顶延迟发牌手递手，避免陷入停球盲目单打 |
 | 38 | `FLOPPY` | 三分 | 【全队通用容灾】经典双底线掩护射手兜出，高容错制造空位三分 |
@@ -174,15 +174,15 @@
 
 | 球员 | 位置 | PlayType 1 (主) | PlayType 2 (主) | PlayType 3 (辅) | PlayType 4 (辅) | Initiator | 战术纪律建议 |
 | :--- | :---: | :--- | :--- | :--- | :--- | :---: | :--- |
-| **Donovan Mitchell** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
 | **Anthony Watson** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
+| **Donovan Mitchell** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
+| **Isaac Okoro** | SF | `1 (Isolation)` | `14 (3 PT)` | `7 (P&R Roll Man)` | `10 (Guard Post)` | `False` | `80`（主力轮换战术纪律） |
 | **Evan Mobley** | PF | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
+| **Uwe Blab** | C | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
+| **Keith Lee** | PF | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
 | **Caris LeVert** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Isaac Okoro** | SF | `11 (Cutter)` | `14 (3 PT)` | `7 (P&R Roll Man)` | `10 (Guard Post)` | `False` | `80`（主力轮换战术纪律） |
+| **Jarrett Allen** | C | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
 | **John Wall** | PG | `4 (P&R Handler)` | `1 (Isolation)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Georges Niang** | PF | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
-| **Danilo Gallinari** | PF | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
-| **Max Strus** | SF | `11 (Cutter)` | `14 (3 PT)` | `7 (P&R Roll Man)` | `10 (Guard Post)` | `False` | `80`（主力轮换战术纪律） |
 | **Ricky Rubio** | PG | `4 (P&R Handler)` | `1 (Isolation)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
 
 ---
@@ -190,8 +190,8 @@
 ## 6. 下游轮换与无形资产联动微调建议
 
 1. **核心出场时间锁定**：
-   - 依据 Section 3.3 约束表，确保第一核心出场时间达到 **34–35 分钟**，第二核心达到 **32–34 分钟**；
+   - 依据 Section 3.3 约束表，确保第一核心 **Evan Mobley** 出场 **34–35 分钟**，第二核心 **Donovan Mitchell** 出场 **32–34 分钟**；
    - 替补深层轮换人数锁定为 9–10 人，避免 12 人大均摊稀释球星统治力。
 2. **无形资产逆向求解边界**：
-   - 核心首发无形资产设定在 `85–99` 之间以确保出场时间；
+   - 核心首发（Anthony Watson, Donovan Mitchell, Isaac Okoro, Evan Mobley, Uwe Blab）无形资产设定在 `82–96` 之间以确保出场时间；
    - 防守漏洞与边缘替补无形资产坚决压制至 `25–40`，迫使系统 AI 自动压缩其出场分钟数至安全阈值。

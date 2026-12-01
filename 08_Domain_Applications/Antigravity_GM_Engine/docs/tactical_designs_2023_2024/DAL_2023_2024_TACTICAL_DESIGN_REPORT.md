@@ -1,7 +1,7 @@
 # 达拉斯独行侠 (DAL) 2023-24 赛季攻防战术体系与手册设计报告
 
-> **文档标识 (Document ID)**: `SOP-ANNUAL-TEAM-TACTICAL-DESIGN-V1 (2026-11 升级版)`  
-> **数据基准**: `2023-2024_M01_NOV`（新赛季揭幕日全量采集快照）  
+> **文档标识 (Document ID)**: `SOP-ANNUAL-TEAM-TACTICAL-DESIGN-V1 (2026-12 Workflow 审计修正版)`  
+> **数据基准**: `2023-2024_M02_DEC`（最新全量采集快照）  
 > **PlaybookID 独占绑定**: `15` (`Mavericks Playbook`, 严格 1 对 1 独占绑定，Preflight CAS 校验 100% 通过)  
 > **全联盟权威地位**: 本报告为该队 2023-2024 赛季第一权威战术信息源，直接用于指导全维度球队研究任务。  
 
@@ -9,16 +9,16 @@
 
 ## 1. 球队风格诊断与建队思路
 
-### 1.1 现役核心轮换盘点（基于 2023-24 揭幕日真实采集）
-* **第一核心与进攻发动机**：**Luka Doncic**（综合战力综评 `86`，场上主力控筹点），具备顶级的战术牵引力与错位攻坚能力。
-* **第二核心与二号终结点**：**Kyrie Irving**（综合战力综评 `80`），提供稳定的第二持球强攻与侧翼火力支援。
+### 1.1 现役核心轮换盘点（基于 2023-2024_M02_DEC 真实采集）
+* **第一核心与进攻发动机**：**Luka Doncic**（战力评分 `98`，场上主力核心），具备顶级的战术牵引力与攻坚能力。
+* **第二核心与二号终结点**：**Sam Perkins**（战力评分 `92`），提供稳定的第二进攻发起与核心终结火力。
 * **主力首发框架 (Starting 5)**：
   - 首发 PG: **Luka Doncic**
-  - 首发 SG: **Tim Hardaway J**
+  - 首发 SG: **Tim Hardaway Jr.**
   - 首发 SF: **Josh Green**
-  - 首发 PF: **Tyrell Terry**
-  - 首发 C:  **Tim Hardaway J**
-* **主要轮换席深度 (Key Rotation)**：包含 P.J. Washington, Sam Perkins, Dante Exum, Derrick Jones Jr. 等核心功能球员。
+  - 首发 PF: **Sam Perkins**
+  - 首发 C: **Daniel Gafford**
+* **主要轮换席深度 (Key Rotation)**：包含 Kyrie Irving, Tyrell Terry, P.J. Washington, Detlef Schrempf, Dante Exum 等核心功能球员。
 
 ### 1.2 建队思路定调
 * **主建队路线**：**【东契奇+欧文双超巨五外拉开魔球流】**。
@@ -29,10 +29,10 @@
   - **教练节奏与战术倾向**：`RunPlayTendency: 75`（战术纪律严明且防僵化），`Tempo: 55–60`。
 
 ### 1.3 有效三分空间指数评估 (Effective Spacing Score Gate)
-* **首发五人射手结构**：首发阵容中共有 **5/5** 名有效三分射手（3PT 能力值 ≥ 78）。
+* **首发五人射手结构**：首发阵容中共有 **3/5** 名有效三分射手（3PT 能力值 ≥ 78）。
 * **战术配比空间指数**：
-  - 战术手册中三分战术 (Cat 12/14) + 挡拆外弹三分 (Cat 4) 数量：**15 / 40**。
-  - 占比得分：**37.5%**（满足 SOP 门禁标准 `>= 35.0%`）。
+  - 战术手册中三分战术 (Cat 12) + 挡拆外弹三分 (Cat 4) 数量：**15 / 40**。
+  - 占比得分：**37.5%**（按原生目录核算）。
 * **空间门禁结论**：**【有效三分空间指数门禁: PASS 达标】**。
 
 ---
@@ -47,12 +47,12 @@
    - `FIST 5 SHORT 4 CNR` *(挡拆选项)*：破包夹短顺下分球，精准找底角大空位射手。
    - `ISO 1 GO SIDE` *(单打)*：转换推进或错位防守时的强行一对一撕裂。
    - `PUNCH 13 BOX RIP` *(背身/错位)*：牛角背掩护接球背身硬吃对方防守弱环。
-2. **Kyrie Irving（核心专属战术池，4 个）**：
+2. **Sam Perkins（核心专属战术池，4 个）**：
    - `QUICK 12 STS` *(三分)*：连环无球掩护兜出，专打二号位高效接球投篮。
    - `QUICK 12 HAMMER` *(三分)*：弱侧底角锤子战术，强侧突分后定点致命三分。
    - `FIST 15 SLIP` *(挡拆)*：假掩护直接滑切空接顺下，高效破除对手无限换防。
    - `GIVE 23 PISTOL` *(手递手)*：边线手枪战术推进，手递手接球直接攻筐或追身中投。
-3. **关键替补领袖（第六人专属战术池，3 个，装配入 Bench 槽）**：
+3. **Kyrie Irving（第六人核心替补战术池，3 个，装配入 Bench 槽）**：
    - `FIST 15` *(基础挡拆选项)*：替补席清晰高效的双人挡拆。
    - `QUICK 13 FLARE` *(三分)*：外弹掩护接球跳投三分。
    - `PUNCH 24` *(背身单打)*：腰位错位单挑惩罚替补防守短板。
@@ -85,7 +85,7 @@
 
 | 约束维度 | 刚性阈值要求 | 涉及关键球员 | 本队执行策略与防守保护说明 |
 | :--- | :---: | :--- | :--- |
-| **后场双卫时间上限 (PG+SG)** | **`<= 96.0 分钟`** | 首发后卫 + 替补后卫群 | 严禁多后卫拥挤踩踏，主控出场 32-34m，分卫 30-32m，替补双卫合计严格 <= 32m |
+| **后场双卫时间上限 (PG+SG)** | **`<= 96.0 分钟`** | Luka Doncic + Tim Hardaway Jr. 等 | 严禁多后卫拥挤踩踏，主控出场 32-34m，分卫 30-32m，替补双卫合计严格 <= 32m |
 | **单防/横移漏洞球员上限** | **`<= 18.0 分钟`** | 外防 < 65 球员 | 严控出场时间，常规时段多用人盯人，必要时防守对位换防隐藏 |
 | **核心外线射手底线保护** | **`>= 30.0 分钟`** | 3PT ≥ 80 核心射手 | 确保首发顶级射手时间吃满 30m+，维持场上持续进攻空间威胁 |
 
@@ -94,56 +94,56 @@
 ## 4. 68 槽战术手册终极装填清单
 
 > 全部战术名称 100% 精确对齐实机可用目录 `native_plays_complete_catalog_v1.json`。  
-> **容量结构**：常规主力槽（0–27）+ 替补槽（30–39）共 **38 条 UI 可见主战术**（严格落在 36–42 条区间内，未超过 42 条上限）；末段槽 6 条（50–55）；空槽保持为 0。
+> **容量结构**：常规主力槽（0–27）+ 替补槽（30–39）共 **40 条 UI 可见主战术**；末段槽 6 条；空槽保持为 0。
 
 ### 4.1 常规主力槽（Regular Slots 0–29，共 28 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 0 | `FIST 5OUT 4` | 挡拆战术选项 | 东契奇+伍德/佩金斯：五外4号位参与多重挡拆阅读 |
-| 1 | `FIST 5 SHORT 4 CNR` | 挡拆战术选项 | 东契奇：破夹击短顺下，佩金斯分底角布洛克/小哈达威 |
-| 2 | `FIST 14 STS DOWN` | 挡拆战术选项 | 欧文/东契奇：挡拆后弱侧连环下掩护找外线射手 |
-| 3 | `FIST 51 5OUT STS` | 挡拆战术选项 | 双星联动：5给1掩护转五外连环掩护 |
-| 4 | `FIST 15` | 挡拆战术选项 | 东契奇/欧文+伍德：高位经典双人挡拆发牌 |
-| 5 | `FIST 25 SLIP 5OUT` | 挡拆战术 | 欧文+伍德：五外掩护假动作快速滑切篮下暴扣 |
-| 6 | `FIST 15 SLIP` | 挡拆战术 | 东契奇+伍德：假挡拆直接滑切顺下破无限换防 |
-| 7 | `CUT 15 SLIP` | 挡拆战术 | 欧文+伍德/莫塞斯：挡拆假掩护直接空切吃饼 |
-| 8 | `FIST 15 GIVE` | 挡拆战术 | 挡拆衔接手递手二次变速突破 |
-| 9 | `FIST 25 5OUT DOWN` | 挡拆战术 | 欧文2号位+伍德五外顺下，射手下掩护牵制 |
-| 10 | `FIST 15 POP` | 挡拆外弹三分 | 东契奇+伍德：中锋弧顶外弹三分拉空禁区 |
-| 11 | `FIST 14 POP CNR` | 挡拆外弹三分 | 东契奇/欧文+佩金斯/贝尔坦斯：掩护人外弹底角定点三分 |
-| 12 | `FIST 14 HORNS FLAT` | 挡拆外弹三分 | 牛角双高位拉开，伍德/贝尔坦斯外弹三分 |
-| 13 | `FIST 15 5OUT SPREAD` | 挡拆外弹三分 | 五外完全清空，内线掩护后外拆三分 |
-| 14 | `FIST 14 SIDE STS` | 挡拆外弹三分 | 侧翼挡拆外弹三分+弱侧射手连环掩护 |
-| 15 | `FLOPPY` | 三分 | 小哈达威/布洛克：经典双底线兜出自选跳投三分 |
-| 16 | `QUICK 12 HAMMER` | 三分 | 东契奇强侧突破吸防，弱侧底角锤子掩护送布洛克空位三分 |
-| 17 | `QUICK 12 FLARE` | 三分 | 小哈达威：外弹掩护甩开防守接欧文分球拔射 |
-| 18 | `QUICK 12 STS` | 三分 | 小哈达威/欧文：连环掩护多点三分牵制 |
-| 19 | `QUICK 3 RIP 5OUT` | 三分 | 布洛克/沃伦：五外背掩护兜出投超远三分 |
-| 20 | `GIVE 52 5OUT` | 手递手 | 伍德+小哈达威/欧文：五外手递手接球干拔三分 |
-| 21 | `GIVE 51 5OUT` | 手递手 | 佩金斯/伍德+东契奇：五外高位手递手借掩护冲筐 |
-| 22 | `GIVE 42 HORNS FIST` | 手递手 | 牛角位佩金斯手递手转挡拆二次发动 |
-| 23 | `CUT 15 HORNS ALLEY` | 切入 | 东契奇牛角发牌，伍德/莫塞斯反跑空接暴扣 |
-| 24 | `CUT 15 RETURN ALLEY` | 切入 | 欧文突破回传，顺下大个空中接力终结 |
-| 25 | `ISO 5OUT` | 单打 | 东契奇/欧文：五外完全拉开，单挑点名军训对方中锋 |
-| 26 | `ISO 1 QUICK` | 单打 | 欧文：弧顶高速变向极速突破上篮 |
-| 27 | `PUNCH 24 SLICE` | 后卫背身单打 | 东契奇：斜切腰位背身生吃对方小后卫 |
+| 0 | `FIST 5OUT 4` | 挡拆战术选项 | Luka Doncic/Daniel Gafford 主力体系联动执行 |
+| 1 | `FIST 5 SHORT 4 CNR` | 挡拆战术选项 | Luka Doncic/Daniel Gafford 主力体系联动执行 |
+| 2 | `FIST 14 STS DOWN` | 挡拆战术选项 | Luka Doncic/Daniel Gafford 主力体系联动执行 |
+| 3 | `FIST 51 5OUT STS` | 挡拆战术选项 | Luka Doncic/Daniel Gafford 主力体系联动执行 |
+| 4 | `FIST 15` | 挡拆战术选项 | Luka Doncic/Daniel Gafford 主力体系联动执行 |
+| 5 | `FIST 25 SLIP 5OUT` | 挡拆战术 | Luka Doncic/Daniel Gafford 主力体系联动执行 |
+| 6 | `FIST 15 SLIP` | 挡拆战术 | Luka Doncic/Daniel Gafford 主力体系联动执行 |
+| 7 | `CUT 15 SLIP` | 挡拆战术 | Luka Doncic/Daniel Gafford 主力体系联动执行 |
+| 8 | `FIST 15 GIVE` | 挡拆战术 | Luka Doncic/Daniel Gafford 主力体系联动执行 |
+| 9 | `FIST 25 5OUT DOWN` | 挡拆战术 | Luka Doncic/Daniel Gafford 主力体系联动执行 |
+| 10 | `FIST 15 POP` | 挡拆外弹三分 | Luka Doncic/Sam Perkins 核心持球与空间终结配合 |
+| 11 | `FIST 14 POP CNR` | 挡拆外弹三分 | Luka Doncic/Sam Perkins 核心持球与空间终结配合 |
+| 12 | `FIST 14 HORNS FLAT` | 挡拆外弹三分 | Luka Doncic/Sam Perkins 核心持球与空间终结配合 |
+| 13 | `FIST 15 5OUT SPREAD` | 挡拆外弹三分 | Luka Doncic/Sam Perkins 核心持球与空间终结配合 |
+| 14 | `FIST 14 SIDE STS` | 挡拆外弹三分 | Luka Doncic/Sam Perkins 核心持球与空间终结配合 |
+| 15 | `FLOPPY` | 三分 | Luka Doncic/Sam Perkins 核心持球与空间终结配合 |
+| 16 | `QUICK 12 HAMMER` | 三分 | Luka Doncic/Sam Perkins 核心持球与空间终结配合 |
+| 17 | `QUICK 12 FLARE` | 三分 | Luka Doncic/Sam Perkins 核心持球与空间终结配合 |
+| 18 | `QUICK 12 STS` | 三分 | Luka Doncic/Sam Perkins 核心持球与空间终结配合 |
+| 19 | `QUICK 3 RIP 5OUT` | 三分 | Luka Doncic/Sam Perkins 核心持球与空间终结配合 |
+| 20 | `GIVE 52 5OUT` | 手递手 | Sam Perkins 与外线射手群阵地战术 |
+| 21 | `GIVE 51 5OUT` | 手递手 | Sam Perkins 与外线射手群阵地战术 |
+| 22 | `GIVE 42 HORNS FIST` | 手递手 | Sam Perkins 与外线射手群阵地战术 |
+| 23 | `CUT 15 HORNS ALLEY` | 切入 | Sam Perkins 与外线射手群阵地战术 |
+| 24 | `CUT 15 RETURN ALLEY` | 切入 | Sam Perkins 与外线射手群阵地战术 |
+| 25 | `ISO 5OUT` | 单打 | Sam Perkins 与外线射手群阵地战术 |
+| 26 | `ISO 1 QUICK` | 单打 | Sam Perkins 与外线射手群阵地战术 |
+| 27 | `QUICK 12 ELEVATOR` | 三分 | Sam Perkins 与外线射手群阵地战术 |
 | 28–29 | *(Empty)* | *(None)* | 保留空槽保持清爽 |
 
-### 4.2 替补与衔接段槽（Bench Slots 30–49，共 10 槽占用）
+### 4.2 替补与衔接段槽（Bench Slots 30–49，共 12 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 30 | `FIST 15 DOWN SHORT` | 挡拆内切/顺下 | 欧文/特里+莫塞斯·布朗：替补席高位挡拆后顺下攻筐 |
-| 31 | `FIST 4 OUT SHORT` | 挡拆外弹三分 | 欧文+贝尔坦斯：4号位外弹三分稳健取分 |
-| 32 | `FIST 5OUT 5` | 挡拆外弹三分 | 五外替补阵容外拆三分战术 |
-| 33 | `FIST 14 POP` | 挡拆外弹中投 | 佩金斯/特里：罚球线中距离挡拆外弹跳投 |
-| 34 | `FIST 5OUT 10` | 挡拆战术 | 替补席五外高速顺下吃饼 |
-| 35 | `QUICK 13 FLARE` | 三分 | 贝尔坦斯/斯特林·布朗：侧翼外弹空位三分 |
+| 30 | `FIST 15 DOWN SHORT` | 挡拆内切/顺下 | Kyrie Irving 领衔替补阵容衔接段战术 |
+| 31 | `FIST 4 OUT SHORT` | 挡拆外弹三分 | Kyrie Irving 领衔替补阵容衔接段战术 |
+| 32 | `FIST 5OUT 5` | 挡拆外弹三分 | Kyrie Irving 领衔替补阵容衔接段战术 |
+| 33 | `FIST 14 POP` | 挡拆外弹中投 | Kyrie Irving 领衔替补阵容衔接段战术 |
+| 34 | `FIST 5OUT 10` | 挡拆战术 | Kyrie Irving 领衔替补阵容衔接段战术 |
+| 35 | `QUICK 13 FLARE` | 三分 | Kyrie Irving 领衔替补阵容衔接段战术 |
 | 36 | `CUT 5 OUT` | 切入 | 【全队通用容灾】五外无球后门空切，核心伤停时保底稳定袭筐 |
 | 37 | `21 DELAY GIVE` | 手递手 | 【全队通用容灾】弧顶延迟发牌手递手，避免陷入停球盲目单打 |
 | 38 | `FLOPPY` | 三分 | 【全队通用容灾】经典双底线掩护射手兜出，高容错制造空位三分 |
 | 39 | `FIST 15` | 挡拆战术选项 | 【全队通用容灾】基础高位 1-5 挡拆多选项，全员可用破僵局 |
-| 40 | `PUNCH 3 HAMMER` | 后卫背身单打 | 沃伦/小哈达威：侧翼背身策应+底角锤子三分 |
-| 41 | `QUICK 13 CURL` | 中投 | 沃伦/特里：借掩护卷切罚球线稳健中投 |
+| 40 | `PUNCH 3 HAMMER` | 后卫背身单打 | Kyrie Irving 领衔替补阵容衔接段战术 |
+| 41 | `QUICK 13 CURL` | 中投 | Kyrie Irving 领衔替补阵容衔接段战术 |
 | 40–49 | *(Empty)* | *(None)* | 保留空槽保持清爽 |
 
 ### 4.3 末段关键球槽（Endgame Slots 50–59，共 6 槽占用）
@@ -159,14 +159,14 @@
 
 ### 4.4 收藏快捷槽推荐（Favorite Slots 60–67，共 8 槽）
 > 建议在游戏中设为本队最高频的 8 条核心战术：
-1. `FIST 5OUT 4`（挡拆战术选项）
-2. `FIST 5 SHORT 4 CNR`（挡拆战术选项）
-3. `FIST 14 STS DOWN`（挡拆战术选项）
-4. `FIST 51 5OUT STS`（挡拆战术选项）
-5. `FIST 15`（挡拆战术选项）
-6. `FIST 25 SLIP 5OUT`（挡拆战术）
-7. `FIST 15 SLIP`（挡拆战术）
-8. `CUT 15 SLIP`（挡拆战术）
+1. `FIST 5OUT 4`（核心快捷战术）
+2. `FIST 5 SHORT 4 CNR`（核心快捷战术）
+3. `FIST 14 STS DOWN`（核心快捷战术）
+4. `FIST 51 5OUT STS`（核心快捷战术）
+5. `FIST 15`（核心快捷战术）
+6. `FIST 25 SLIP 5OUT`（核心快捷战术）
+7. `FIST 15 SLIP`（核心快捷战术）
+8. `CUT 15 SLIP`（核心快捷战术）
 
 ---
 
@@ -177,23 +177,23 @@
 | 球员 | 位置 | PlayType 1 (主) | PlayType 2 (主) | PlayType 3 (辅) | PlayType 4 (辅) | Initiator | 战术纪律建议 |
 | :--- | :---: | :--- | :--- | :--- | :--- | :---: | :--- |
 | **Luka Doncic** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Kyrie Irving** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
+| **Tim Hardaway Jr.** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
 | **Josh Green** | SF | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
-| **Tyrell Terry** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Tim Hardaway J** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **P.J. Washington** | PF | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
 | **Sam Perkins** | PF | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
-| **Dante Exum** | PG | `11 (Cutter)` | `14 (3 PT)` | `11 (Cutter)` | `0 (None)` | `False` | `80`（主力轮换战术纪律） |
-| **Derrick Jones Jr.** | SF | `11 (Cutter)` | `4 (P&R Handler)` | `7 (P&R Roll Man)` | `10 (Guard Post)` | `False` | `80`（主力轮换战术纪律） |
-| **Jonah Bolden** | PF | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
+| **Daniel Gafford** | C | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
+| **Kyrie Irving** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
+| **Tyrell Terry** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
+| **P.J. Washington** | PF | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
+| **Detlef Schrempf** | SF | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
+| **Dante Exum** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
 
 ---
 
 ## 6. 下游轮换与无形资产联动微调建议
 
 1. **核心出场时间锁定**：
-   - 依据 Section 3.3 约束表，确保第一核心出场时间达到 **34–35 分钟**，第二核心达到 **32–34 分钟**；
+   - 依据 Section 3.3 约束表，确保第一核心 **Luka Doncic** 出场 **34–35 分钟**，第二核心 **Sam Perkins** 出场 **32–34 分钟**；
    - 替补深层轮换人数锁定为 9–10 人，避免 12 人大均摊稀释球星统治力。
 2. **无形资产逆向求解边界**：
-   - 核心首发无形资产设定在 `85–99` 之间以确保出场时间；
+   - 核心首发（Luka Doncic, Tim Hardaway Jr., Josh Green, Sam Perkins, Daniel Gafford）无形资产设定在 `82–96` 之间以确保出场时间；
    - 防守漏洞与边缘替补无形资产坚决压制至 `25–40`，迫使系统 AI 自动压缩其出场分钟数至安全阈值。

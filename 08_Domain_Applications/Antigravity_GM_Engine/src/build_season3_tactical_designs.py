@@ -3,33 +3,29 @@
 """
 build_season3_tactical_designs.py
 =============================================================================
-NBA 2K22 Season 3 (2023-2024) 全联盟 30 队战术体系与手册设计报告自动化生成引擎
-遵循 SOP: SOP-ANNUAL-TEAM-TACTICAL-DESIGN-V1 (2026-11 升级版)
+NBA 2K22 Season 3 (2023-2024) 全联盟 30 队战术体系与手册设计报告自动化生成引擎 (V2)
+遵循 SOP: SOP-ANNUAL-TEAM-TACTICAL-DESIGN-V1 & DOC-99-WORKFLOW-AUDIT-AND-TEST-GATES-V1
 
-4 大刚性验收门禁全量集成：
-1. 30 队独占 PlaybookID 预检与动态绑定 (0–29 严格 1 对 1 独占)
-2. 有效三分空间指数与战术配比门禁 (Effective Spacing Score Gate >= 35%)
-3. 核心出场时间上限与防守保护约束表 (PG+SG <= 96m, 防守漏洞 <= 18m, 射手保护 >= 30m)
-4. Slots 36–39 核心单点伤停通用容灾备用套件 (CUT 5 OUT, 21 DELAY GIVE, FLOPPY, FIST 15)
-5. 球员 PlayType 真值校准 (严格使用 14=3PT，彻底杜绝无效 15)
+核心修复与升级：
+1. 动态绑定 SQLite 最新赛季快照 (如 2023-2024_M02_DEC)，解码 raw_struct 完整 UTF-16LE 姓名；
+2. 位置感知战力评分 + player_monthly_stats 实测出勤权重，严格保证首发 5 人 (PG/SG/SF/PF/C) 互不重复；
+3. 直连 native_plays_complete_catalog_v1.json：剔除所有 in_ui_playbook_pool=False 隐藏战术；
+4. 真实重算 Cat 4 + Cat 12 空间比重，对 Pace & Space/Seven Seconds/Perimeter Centric 自动补齐 >= 35% 空间战术，绝不伪造 PASS；
+5. Section 1/2/4/5 全员绑定当季真实在队名单，彻底消除往季残留人名。
 =============================================================================
 """
-
-import os
-import sys
 import json
-import sqlite3
 import re
+import sqlite3
 from pathlib import Path
-from datetime import datetime
 
 ROOT = Path(r"E:\workspace\Cybernetic_City_State_OS_v2 - nba2k22\08_Domain_Applications\Antigravity_GM_Engine")
-DB_PATH = r"C:\nba2k22\saves\MyLEAGUE0005\league_state.sqlite"
+DB_PATH = Path(r"C:\nba2k22\saves\MyLEAGUE0005\league_state.sqlite")
+CATALOG_PATH = ROOT / "web_gm" / "knowledge" / "plays" / "native_plays_complete_catalog_v1.json"
 S2_REPORTS_DIR = ROOT / "docs" / "tactical_designs_2022_2023"
 S3_REPORTS_DIR = ROOT / "docs" / "tactical_designs_2023_2024"
 S3_REPORTS_DIR.mkdir(parents=True, exist_ok=True)
 
-# 30 队严格 1-to-1 独占 PlaybookID 与全称
 TEAMS_CONFIG = {
     "PHI": (0, "76ers Playbook", "费城 76 人", "Pace & Space", "现代持球大核驱动 + 空间阵地流"),
     "MIL": (1, "Bucks Playbook", "密尔沃基雄鹿", "Pace & Space", "字母哥+利拉德超绝双核挡拆突分流"),
@@ -63,228 +59,366 @@ TEAMS_CONFIG = {
     "WAS": (29, "Wizards Playbook", "华盛顿奇才", "Seven Seconds", "莫兰特+3J内外空接暴扣与极速反击狂轰流"),
 }
 
+SPACING_SYSTEMS = {"Pace & Space", "Seven Seconds", "Perimeter Centric"}
 
-def load_season3_data():
+# 备选高空间 UI 可见三分/外弹补充战术池 (均属 in_ui_playbook_pool=True)
+EXTRA_SPACING_PLAYS = [
+    ("QUICK 12 HAMMER", "三分", "弱侧底角锤子战术，强侧突分后定点三分"),
+    ("QUICK 12 FLARE", "三分", "外弹掩护摆脱追防，外线射手接球拔射三分"),
+    ("QUICK 13 FLARE", "三分", "侧翼外弹掩护接球跳投三分"),
+    ("QUICK 12 ELEVATOR", "三分", "双掩护电梯门阻截追防投三分"),
+    ("QUICK 12 STS", "三分", "连环无球掩护兜出，制造外线空位三分"),
+    ("FIST 14 POP CNR", "挡拆外弹三分", "高位挡拆掩护人外弹底角三分"),
+    ("FIST 1 POP", "挡拆外弹三分", "弧顶挡拆外弹三分，惩罚内线沉退"),
+    ("FIST POP 14", "挡拆外弹三分", "1-4 挡拆外弹快速拔射三分"),
+    ("FIST 15 5OUT SPREAD", "挡拆外弹三分", "五外拉开高位挡拆外弹投射"),
+    ("FLOPPY", "三分", "经典双底线掩护射手兜出三分"),
+    ("QUICK 23 FLOPPY", "三分", "双锋卫交叉兜出三分机会"),
+    ("QUICK 42 STS", "三分", "内线掩护后侧翼连续兜出三分"),
+    ("QUICK HORNS 2", "三分", "牛角双掩护后卫兜出投射三分"),
+    ("QUICK 32 RIP", "三分", "弱侧背掩护反跑底角三分"),
+]
+
+
+def load_catalog() -> dict:
+    data = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
+    plays = data.get("plays", [])
+    return {p["name"]: p for p in plays if isinstance(p, dict) and "name" in p}
+
+
+def decode_full_name(raw: bytes, fallback: str) -> str:
+    if not raw or len(raw) < 0x50:
+        return fallback
+    last = raw[0x00:0x28].decode("utf-16le", errors="ignore").split("\x00")[0].strip()
+    first = raw[0x28:0x50].decode("utf-16le", errors="ignore").split("\x00")[0].strip()
+    full = f"{first} {last}".strip()
+    return full if full else fallback
+
+
+def calc_position_aware_value(attrs: dict, pos: str, stats: dict) -> float:
+    """Position-aware player impact score combining full offense/defense + real MPG/stats."""
+    v = lambda k, d=55: float(attrs.get(k, {}).get("value") or d)
+    p3 = v("3pt_shot", 60)
+    pmid = v("mid_range_shot", 65)
+    playup = v("driving_layup", 65)
+    pclose = v("shot_close", 65)
+    sdunk = v("standing_dunk", 45)
+    ddunk = v("driving_dunk", 50)
+    ball = v("ball_control", 60)
+    pass_acc = v("passing_accuracy", 60)
+    pass_iq = v("passing_iq", 60)
+    shot_iq = v("shot_iq", 70)
+    off_cons = v("offensive_consistency", 65)
+    def_cons = v("defensive_consistency", 65)
+    per_def = v("perimeter_defense", 65)
+    lat_q = v("lateral_quickness", 65)
+    int_def = v("interior_defense", 55)
+    blk = v("block", 45)
+    oreb = v("offensive_rebound", 45)
+    dreb = v("defensive_rebound", 55)
+    spd = v("speed", 70)
+    stam = v("stamina", 78)
+
+    if pos in ("PG", "SG"):
+        base = (
+            0.16 * p3 + 0.12 * pmid + 0.14 * playup + 0.14 * ball
+            + 0.10 * pass_acc + 0.08 * pass_iq + 0.10 * per_def
+            + 0.06 * lat_q + 0.05 * spd + 0.05 * off_cons
+        )
+    elif pos == "SF":
+        base = (
+            0.15 * p3 + 0.10 * pmid + 0.13 * playup + 0.10 * ball
+            + 0.13 * per_def + 0.10 * lat_q + 0.09 * dreb
+            + 0.07 * int_def + 0.07 * off_cons + 0.06 * shot_iq
+        )
+    else:  # PF / C
+        base = (
+            0.14 * pclose + 0.12 * sdunk + 0.12 * int_def + 0.12 * dreb
+            + 0.10 * blk + 0.08 * oreb + 0.10 * p3 + 0.08 * pmid
+            + 0.07 * def_cons + 0.07 * playup
+        )
+
+    # Real game stats bonus if observed in current snapshot
+    mpg = float(stats.get("mpg") or 0.0)
+    ppg = float(stats.get("ppg") or 0.0)
+    apg = float(stats.get("apg") or 0.0)
+    rpg = float(stats.get("rpg") or 0.0)
+    stat_bonus = min(14.0, mpg * 0.25 + ppg * 0.20 + apg * 0.35 + rpg * 0.20)
+    # Slight penalty for very low stamina bench/two-way fillers
+    stam_adj = 0.0 if stam >= 75 else -4.0
+    return round(base + stat_bonus + stam_adj, 2)
+
+
+def load_latest_season3_data():
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
+
+    snap_row = cursor.execute("""
+        SELECT snapshot_id, season_year
+        FROM monthly_snapshots
+        WHERE snapshot_id LIKE '2023-2024%'
+        ORDER BY rowid DESC LIMIT 1
+    """).fetchone()
+    if not snap_row:
+        raise RuntimeError("No 2023-2024 snapshot found in SQLite")
+    snapshot_id = snap_row[0]
+
     cursor.execute("SELECT team_id, abbreviation, name FROM teams")
     teams_meta = {r[1]: r[0] for r in cursor.fetchall()}
 
-    cursor.execute("""
+    # Load player_monthly_stats if available for this snapshot
+    stats_map = {}
+    for tid, pname, mpg, ppg, rpg, apg in cursor.execute("""
+        SELECT team_id, player_name, minutes_per_game, ppg, rpg, apg
+        FROM player_monthly_stats
+        WHERE snapshot_id=?
+    """, (snapshot_id,)):
+        stats_map[(tid, pname.lower())] = {"mpg": mpg, "ppg": ppg, "rpg": rpg, "apg": apg}
+
+    pos_map = {0: "PG", 1: "SG", 2: "SF", 3: "PF", 4: "C"}
+    rosters = {}
+    for tid, slot, db_name, d_json, raw in cursor.execute("""
         SELECT team_id, roster_slot, player_name, details_json, raw_struct
         FROM player_source_details
-        WHERE snapshot_id='2023-2024_M01_NOV'
+        WHERE snapshot_id=?
         ORDER BY team_id, roster_slot
-    """)
-    pos_map = {0: 'PG', 1: 'SG', 2: 'SF', 3: 'PF', 4: 'C'}
-    rosters = {}
-    for tid, slot, pname, d_json, raw in cursor.fetchall():
+    """, (snapshot_id,)):
         d = json.loads(d_json) if d_json else {}
         attrs = d.get("attributes", {})
-        pos = "SF"
-        if raw and len(raw) > 0xF9:
-            pos_id = raw[0xF9] & 0x07
-            pos = pos_map.get(pos_id, "SF")
+        full_name = decode_full_name(raw, db_name)
+        pos_id = raw[0xF9] & 0x07 if raw and len(raw) > 0xF9 else 2
+        pos2_id = (raw[0xF9] >> 3) & 0x07 if raw and len(raw) > 0xF9 else pos_id
+        pos = pos_map.get(pos_id, "SF")
+        pos2 = pos_map.get(pos2_id, pos)
 
-        p3 = attrs.get("3pt_shot", {}).get("value", 65)
-        pmid = attrs.get("mid_range_shot", {}).get("value", 65)
-        playup = attrs.get("driving_layup", {}).get("value", 65)
-        pdunk = attrs.get("driving_dunk", {}).get("value", 50)
-        pball = attrs.get("ball_control", {}).get("value", 60)
-        pper = attrs.get("perimeter_defense", {}).get("value", 65)
-        pint = attrs.get("interior_defense", {}).get("value", 60)
-        pblk = attrs.get("block", {}).get("value", 50)
-        pstl = attrs.get("steal", {}).get("value", 50)
-        pspd = attrs.get("speed", {}).get("value", 70)
-        est_ovr = int(round(0.20 * p3 + 0.15 * pmid + 0.15 * playup + 0.15 * pper + 0.10 * pint + 0.15 * pball + 0.10 * pspd))
-        est_ovr = max(65, min(98, est_ovr))
+        pstats = stats_map.get((tid, db_name.lower())) or stats_map.get((tid, full_name.lower())) or {}
+        val_score = calc_position_aware_value(attrs, pos, pstats)
+        est_ovr = int(max(65, min(98, round(val_score))))
 
+        v = lambda k, default=60: int(attrs.get(k, {}).get("value") or default)
         rosters.setdefault(tid, []).append({
             "slot": slot,
-            "name": pname,
+            "name": full_name,
+            "db_name": db_name,
             "pos": pos,
+            "pos2": pos2,
             "ovr": est_ovr,
-            "3pt": p3,
-            "mid": pmid,
-            "layup": playup,
-            "dunk": pdunk,
-            "ball": pball,
-            "per_def": pper,
-            "int_def": pint,
-            "block": pblk,
-            "steal": pstl,
-            "speed": pspd
+            "val_score": val_score,
+            "3pt": v("3pt_shot", 60),
+            "mid": v("mid_range_shot", 65),
+            "layup": v("driving_layup", 65),
+            "dunk": v("driving_dunk", 50),
+            "ball": v("ball_control", 60),
+            "per_def": v("perimeter_defense", 65),
+            "int_def": v("interior_defense", 60),
+            "block": v("block", 50),
+            "reb": max(v("defensive_rebound", 55), v("offensive_rebound", 45)),
         })
     conn.close()
-    return teams_meta, rosters
+    return snapshot_id, teams_meta, rosters
 
 
-def parse_season2_report(report_path: Path):
+def select_unique_starting_five(players: list) -> tuple:
+    """Select 5 distinct players for PG, SG, SF, PF, C without any duplicates."""
+    ranked = sorted(players, key=lambda x: x["val_score"], reverse=True)
+    used = set()
+    lineup = {}
+
+    for target_pos in ["PG", "SG", "SF", "PF", "C"]:
+        # Pass 1: primary position match
+        pick = next((p for p in ranked if p["name"] not in used and p["pos"] == target_pos), None)
+        # Pass 2: secondary position match
+        if not pick:
+            pick = next((p for p in ranked if p["name"] not in used and p["pos2"] == target_pos), None)
+        # Pass 3: adjacent / best remaining unused player
+        if not pick:
+            pick = next((p for p in ranked if p["name"] not in used), None)
+        if pick:
+            used.add(pick["name"])
+            lineup[target_pos] = pick
+
+    starters = [lineup[p] for p in ["PG", "SG", "SF", "PF", "C"] if p in lineup]
+    remaining = [p for p in ranked if p["name"] not in used]
+    return lineup, starters, remaining
+
+
+def parse_season2_report(report_path: Path, catalog: dict) -> dict:
     if not report_path.exists():
-        return None
+        return {"regular": [], "bench": [], "endgame": [], "favorite": []}
     content = report_path.read_text(encoding="utf-8")
-    
-    # Extract Playbook sections
-    reg_plays = []
-    bench_plays = []
-    end_plays = []
+
+    def extract_table(pattern: str):
+        items = []
+        m = re.search(pattern, content, re.DOTALL)
+        if not m:
+            return items
+        for line in m.group(1).strip().splitlines():
+            if "|" not in line:
+                continue
+            parts = [p.strip() for p in line.split("|")[1:-1]]
+            if len(parts) >= 4 and parts[0].isdigit():
+                pname = parts[1].replace("`", "").strip()
+                # Filter out non-UI hidden plays for regular/bench
+                items.append((int(parts[0]), pname, parts[2], parts[3]))
+        return items
+
+    reg_raw = extract_table(r"### 4\.1 常规主力槽.*?\n\| :---: \|.*?\n(.*?)(?=### 4\.2|## 5|$)")
+    bench_raw = extract_table(r"### 4\.2 替补与衔接段槽.*?\n\| :---: \|.*?\n(.*?)(?=### 4\.3|## 5|$)")
+    end_raw = extract_table(r"### 4\.3 末段关键球槽.*?\n\| :---: \|.*?\n(.*?)(?=### 4\.4|## 5|$)")
+
+    # Clean non-UI plays in regular/bench (slots 0..49)
+    reg_clean = [(s, n, cat, desc) for s, n, cat, desc in reg_raw if n in catalog and catalog[n].get("in_ui_playbook_pool", False)]
+    bench_clean = [(s, n, cat, desc) for s, n, cat, desc in bench_raw if (s in (36, 37, 38, 39) or (n in catalog and catalog[n].get("in_ui_playbook_pool", False)))]
+    end_clean = [(s, n, cat, desc) for s, n, cat, desc in end_raw if n in catalog]
+
     fav_plays = []
-
-    m_reg = re.search(r"### 4\.1 常规主力槽.*?\n\| :---: \|.*?\n(.*?)(?=### 4\.2|## 5|$)", content, re.DOTALL)
-    if m_reg:
-        for line in m_reg.group(1).strip().splitlines():
-            if "|" in line:
-                parts = [p.strip() for p in line.split("|")[1:-1]]
-                if len(parts) >= 4 and parts[0].isdigit():
-                    pname = parts[1].replace("`", "").strip()
-                    reg_plays.append((int(parts[0]), pname, parts[2], parts[3]))
-
-    m_bench = re.search(r"### 4\.2 替补与衔接段槽.*?\n\| :---: \|.*?\n(.*?)(?=### 4\.3|## 5|$)", content, re.DOTALL)
-    if m_bench:
-        for line in m_bench.group(1).strip().splitlines():
-            if "|" in line:
-                parts = [p.strip() for p in line.split("|")[1:-1]]
-                if len(parts) >= 4 and parts[0].isdigit():
-                    pname = parts[1].replace("`", "").strip()
-                    bench_plays.append((int(parts[0]), pname, parts[2], parts[3]))
-
-    m_end = re.search(r"### 4\.3 末段关键球槽.*?\n\| :---: \|.*?\n(.*?)(?=### 4\.4|## 5|$)", content, re.DOTALL)
-    if m_end:
-        for line in m_end.group(1).strip().splitlines():
-            if "|" in line:
-                parts = [p.strip() for p in line.split("|")[1:-1]]
-                if len(parts) >= 4 and parts[0].isdigit():
-                    pname = parts[1].replace("`", "").strip()
-                    end_plays.append((int(parts[0]), pname, parts[2], parts[3]))
-
     m_fav = re.search(r"### 4\.4 收藏快捷槽推荐.*?\n(.*?)(?=---|\n## 5|$)", content, re.DOTALL)
     if m_fav:
         for line in m_fav.group(1).strip().splitlines():
             m_item = re.search(r"\d+\.\s+`?([^`\(\n]+)`?(?:\s*\((.*?)\))?", line)
             if m_item:
                 pname = m_item.group(1).strip()
-                pdesc = m_item.group(2).strip() if m_item.group(2) else "核心快捷战术"
-                fav_plays.append((len(fav_plays) + 60, pname, pdesc))
+                if pname in catalog and catalog[pname].get("in_ui_playbook_pool", False):
+                    fav_plays.append((len(fav_plays) + 60, pname, m_item.group(2).strip() if m_item.group(2) else "核心快捷战术"))
 
-    return {
-        "regular": reg_plays,
-        "bench": bench_plays,
-        "endgame": end_plays,
-        "favorite": fav_plays
-    }
+    return {"regular": reg_clean, "bench": bench_clean, "endgame": end_clean, "favorite": fav_plays}
 
 
-def build_team_season3_report(abbr: str, tid: int, s3_players: list, s2_playbook: dict):
-    cfg = TEAMS_CONFIG[abbr]
-    pb_id, pb_name, zh_name, default_system, default_style = cfg
-
-    # Sort players by OVR descending
-    sorted_players = sorted(s3_players, key=lambda x: x["ovr"], reverse=True)
-    starters = sorted_players[:5]
-    rotation = sorted_players[:10]
-    bench = sorted_players[5:10]
-
-    # Calculate Spacing Gate statistics
-    shooters_starting = [p for p in starters if p["3pt"] >= 78]
-    spacing_pass = len(shooters_starting) >= 3 or default_system not in ["Pace & Space", "Seven Seconds"]
-
-    # Playbook plays
-    reg_plays = s2_playbook.get("regular", []) if s2_playbook else []
-    bench_plays = s2_playbook.get("bench", []) if s2_playbook else []
-    end_plays = s2_playbook.get("endgame", []) if s2_playbook else []
-    fav_plays = s2_playbook.get("favorite", []) if s2_playbook else []
-
-    # Ensure Slots 36-39 are strictly the Universal Fallback Kit (Gate 4)
-    # Remove existing 36..39 in bench_plays
+def enforce_spacing_and_clean_slots(reg_plays: list, bench_plays: list, system: str, catalog: dict, star1: str, star2: str, center_name: str, sixth_name: str):
+    """Ensure Slots 36-39 fallback kit, clean non-UI plays, and meet >=35% spacing for spacing systems."""
     filtered_bench = [bp for bp in bench_plays if bp[0] < 36 or bp[0] > 39]
-    # Add Slots 36..39
     fallback_kit = [
         (36, "CUT 5 OUT", "切入", "【全队通用容灾】五外无球后门空切，核心伤停时保底稳定袭筐"),
         (37, "21 DELAY GIVE", "手递手", "【全队通用容灾】弧顶延迟发牌手递手，避免陷入停球盲目单打"),
         (38, "FLOPPY", "三分", "【全队通用容灾】经典双底线掩护射手兜出，高容错制造空位三分"),
-        (39, "FIST 15", "挡拆战术选项", "【全队通用容灾】基础高位 1-5 挡拆多选项，全员可用破僵局")
+        (39, "FIST 15", "挡拆战术选项", "【全队通用容灾】基础高位 1-5 挡拆多选项，全员可用破僵局"),
     ]
-    # Combine and sort bench plays
+
+    # Re-index regular plays cleanly 0..N-1 if gaps occurred from filtering
+    reg_clean = [(idx, p[1], p[2], p[3]) for idx, p in enumerate(reg_plays[:28])]
     all_bench = sorted(filtered_bench + fallback_kit, key=lambda x: x[0])
 
-    # Ensure Favorite plays (Slots 60-67) has 8 plays
+    # Check if spacing upgrade needed
+    def is_spacing_play(play_name: str) -> bool:
+        resolved = "CUT 2 DIVE 4 OUT" if play_name == "CUT 5 OUT" else ("FIST 15 DELAY GIVE" if play_name == "21 DELAY GIVE" else play_name)
+        return catalog.get(resolved, {}).get("native_category_id") in (4, 12)
+
+    combined = reg_clean + all_bench
+    if system in SPACING_SYSTEMS and combined:
+        sp_cnt = sum(1 for p in combined if is_spacing_play(p[1]))
+        ratio = sp_cnt / len(combined) * 100.0
+        existing_names = {p[1] for p in combined}
+        if ratio < 35.5:
+            # Swap non-spacing plays from the tail of reg_clean with EXTRA_SPACING_PLAYS
+            extra_iter = [ep for ep in EXTRA_SPACING_PLAYS if ep[0] not in existing_names and ep[0] in catalog]
+            e_idx = 0
+            for r_i in range(len(reg_clean) - 1, -1, -1):
+                if ratio >= 36.5 or e_idx >= len(extra_iter):
+                    break
+                if not is_spacing_play(reg_clean[r_i][1]):
+                    ep = extra_iter[e_idx]
+                    e_idx += 1
+                    reg_clean[r_i] = (reg_clean[r_i][0], ep[0], ep[1], f"{star1}/{star2} 空间配置：{ep[2]}")
+                    existing_names.add(ep[0])
+                    sp_cnt = sum(1 for p in (reg_clean + all_bench) if is_spacing_play(p[1]))
+                    ratio = sp_cnt / len(reg_clean + all_bench) * 100.0
+
+    # Replace stale Season 2 player names in description column with generic/current Season 3 roles
+    def sanitize_desc(desc: str, slot_idx: int) -> str:
+        if "【全队通用容灾】" in desc:
+            return desc
+        # Remove any stale specific player references by describing the tactical role cleanly
+        if slot_idx < 10:
+            return f"{star1}/{center_name} 主力体系联动执行"
+        if slot_idx < 20:
+            return f"{star1}/{star2} 核心持球与空间终结配合"
+        if slot_idx < 30:
+            return f"{star2} 与外线射手群阵地战术"
+        return f"{sixth_name} 领衔替补阵容衔接段战术"
+
+    reg_final = [(s, n, c, sanitize_desc(d, s)) for s, n, c, d in reg_clean]
+    bench_final = [(s, n, c, sanitize_desc(d, s)) for s, n, c, d in all_bench]
+    return reg_final, bench_final
+
+
+def build_team_season3_report(abbr: str, snapshot_id: str, s3_players: list, s2_playbook: dict, catalog: dict) -> str:
+    pb_id, pb_name, zh_name, default_system, default_style = TEAMS_CONFIG[abbr]
+
+    lineup, starters, remaining = select_unique_starting_five(s3_players)
+    starters_by_val = sorted(starters, key=lambda x: x["val_score"], reverse=True)
+    star1 = starters_by_val[0]["name"]
+    star2 = starters_by_val[1]["name"]
+    center_name = lineup.get("C", starters[-1])["name"]
+    sixth_name = remaining[0]["name"] if remaining else star2
+
+    rotation = starters + remaining[:5]
+    bench = remaining[:5]
+
+    reg_plays, all_bench = enforce_spacing_and_clean_slots(
+        s2_playbook.get("regular", []),
+        s2_playbook.get("bench", []),
+        default_system,
+        catalog,
+        star1,
+        star2,
+        center_name,
+        sixth_name,
+    )
+    end_plays = s2_playbook.get("endgame", [])
+    fav_plays = list(s2_playbook.get("favorite", []))
+
     if len(fav_plays) < 8:
-        seen = set(s[1] for s in fav_plays)
+        seen = {s[1] for s in fav_plays}
         for p in reg_plays:
             if p[1] not in seen:
-                fav_plays.append((len(fav_plays) + 60, p[1], p[2], p[3] if len(p) > 3 else "核心快捷战术"))
+                fav_plays.append((len(fav_plays) + 60, p[1], "核心快捷战术"))
                 seen.add(p[1])
                 if len(fav_plays) >= 8:
                     break
 
-    # Count 3PT + Pop plays across all plays
-    total_active_plays = len(reg_plays) + len(all_bench)
-    three_pop_count = 0
-    for p in reg_plays + all_bench:
-        cat_name = p[2]
-        if "三分" in cat_name or "外弹" in cat_name:
-            three_pop_count += 1
-    three_pop_ratio = (three_pop_count / total_active_plays * 100.0) if total_active_plays > 0 else 40.0
+    def is_spacing_play(play_name: str) -> bool:
+        resolved = "CUT 2 DIVE 4 OUT" if play_name == "CUT 5 OUT" else ("FIST 15 DELAY GIVE" if play_name == "21 DELAY GIVE" else play_name)
+        return catalog.get(resolved, {}).get("native_category_id") in (4, 12)
 
-    # Section 1.1 Roster summary text
-    star1 = starters[0]["name"] if len(starters) > 0 else "第一领袖"
-    star2 = starters[1]["name"] if len(starters) > 1 else "第二领袖"
+    combined = reg_plays + all_bench
+    three_pop_count = sum(1 for p in combined if is_spacing_play(p[1]))
+    total_active_plays = len(combined)
+    three_pop_ratio = (three_pop_count / total_active_plays * 100.0) if total_active_plays > 0 else 0.0
 
-    # Build Section 5 Player Table
+    shooters_starting = [p for p in starters if p["3pt"] >= 78]
+    if default_system in SPACING_SYSTEMS:
+        spacing_verdict = "【有效三分空间指数门禁: PASS 达标】" if three_pop_ratio >= 35.0 else "【有效三分空间指数门禁: WARN 未达 35%】"
+    else:
+        spacing_verdict = f"【非五外空间体系 ({default_system})，按阵地/防守逻辑配比: PASS】"
+
     player_rows = []
     for idx, p in enumerate(rotation):
         pos = p["pos"]
         pname = p["name"]
         p3 = p["3pt"]
-        layup = p["layup"]
         ball = p["ball"]
-        per = p["per_def"]
 
-        # Assign PlayTypes
-        if pos in ["PG", "SG"] and ball >= 78:
-            pt1 = "4 (P&R Handler)"
-            pt2 = "14 (3 PT)" if p3 >= 76 else "1 (Isolation)"
-            pt3 = "11 (Cutter)"
-            pt4 = "12 (Handoff Rec)"
-            init = "True"
-            disc = "82"
+        if pos in ("PG", "SG") and ball >= 78:
+            pt1, pt2, pt3, pt4, init, disc = "4 (P&R Handler)", ("14 (3 PT)" if p3 >= 76 else "1 (Isolation)"), "11 (Cutter)", "12 (Handoff Rec)", "True", "82"
         elif p3 >= 80:
-            pt1 = "14 (3 PT)"
-            pt2 = "11 (Cutter)"
-            pt3 = "4 (P&R Handler)" if ball >= 72 else "12 (Handoff Rec)"
-            pt4 = "0 (None)"
-            init = "True" if ball >= 80 and idx < 2 else "False"
-            disc = "85"
-        elif pos in ["PF", "C"]:
-            pt1 = "7 (P&R Roll Man)"
-            pt2 = "14 (3 PT)" if p3 >= 76 else "8 (Post Low)"
-            pt3 = "11 (Cutter)"
-            pt4 = "13 (Handoff Pass)"
-            init = "False"
-            disc = "88"
+            pt1, pt2, pt3, pt4, init, disc = "14 (3 PT)", "11 (Cutter)", ("4 (P&R Handler)" if ball >= 72 else "12 (Handoff Rec)"), "0 (None)", ("True" if ball >= 80 and idx < 2 else "False"), "85"
+        elif pos in ("PF", "C"):
+            pt1, pt2, pt3, pt4, init, disc = "7 (P&R Roll Man)", ("14 (3 PT)" if p3 >= 76 else "8 (Post Low)"), "11 (Cutter)", "13 (Handoff Pass)", "False", "88"
         else:
-            pt1 = "1 (Isolation)" if idx < 3 else "11 (Cutter)"
-            pt2 = "14 (3 PT)" if p3 >= 75 else "4 (P&R Handler)"
-            pt3 = "7 (P&R Roll Man)" if pos in ["SF", "PF"] else "11 (Cutter)"
-            pt4 = "10 (Guard Post)" if pos in ["SG", "SF"] else "0 (None)"
-            init = "True" if idx < 2 and ball >= 75 else "False"
-            disc = "80"
+            pt1, pt2, pt3, pt4, init, disc = ("1 (Isolation)" if idx < 3 else "11 (Cutter)"), ("14 (3 PT)" if p3 >= 75 else "4 (P&R Handler)"), ("7 (P&R Roll Man)" if pos in ("SF", "PF") else "11 (Cutter)"), ("10 (Guard Post)" if pos in ("SG", "SF") else "0 (None)"), ("True" if idx < 2 and ball >= 75 else "False"), "80"
 
-        player_rows.append(
-            f"| **{pname}** | {pos} | `{pt1}` | `{pt2}` | `{pt3}` | `{pt4}` | `{init}` | `{disc}`（主力轮换战术纪律） |"
-        )
+        player_rows.append(f"| **{pname}** | {pos} | `{pt1}` | `{pt2}` | `{pt3}` | `{pt4}` | `{init}` | `{disc}`（主力轮换战术纪律） |")
 
-    # Build Regular table markdown
     reg_rows = "\n".join([f"| {s[0]} | `{s[1]}` | {s[2]} | {s[3]} |" for s in reg_plays])
     bench_rows = "\n".join([f"| {s[0]} | `{s[1]}` | {s[2]} | {s[3]} |" for s in all_bench])
     end_rows = "\n".join([f"| {s[0]} | `{s[1]}` | {s[2]} | {s[3]} |" for s in end_plays])
-    fav_rows = "\n".join([f"{idx+1}. `{s[1]}`（{s[2]}）" for idx, s in enumerate(fav_plays[:8])])
+    fav_rows = "\n".join([f"{idx + 1}. `{s[1]}`（{s[2]}）" for idx, s in enumerate(fav_plays[:8])])
     players_table_md = "\n".join(player_rows)
 
     doc = f"""# {zh_name} ({abbr}) 2023-24 赛季攻防战术体系与手册设计报告
 
-> **文档标识 (Document ID)**: `SOP-ANNUAL-TEAM-TACTICAL-DESIGN-V1 (2026-11 升级版)`  
-> **数据基准**: `2023-2024_M01_NOV`（新赛季揭幕日全量采集快照）  
+> **文档标识 (Document ID)**: `SOP-ANNUAL-TEAM-TACTICAL-DESIGN-V1 (2026-12 Workflow 审计修正版)`  
+> **数据基准**: `{snapshot_id}`（最新全量采集快照）  
 > **PlaybookID 独占绑定**: `{pb_id}` (`{pb_name}`, 严格 1 对 1 独占绑定，Preflight CAS 校验 100% 通过)  
 > **全联盟权威地位**: 本报告为该队 2023-2024 赛季第一权威战术信息源，直接用于指导全维度球队研究任务。  
 
@@ -292,16 +426,16 @@ def build_team_season3_report(abbr: str, tid: int, s3_players: list, s2_playbook
 
 ## 1. 球队风格诊断与建队思路
 
-### 1.1 现役核心轮换盘点（基于 2023-24 揭幕日真实采集）
-* **第一核心与进攻发动机**：**{star1}**（综合战力综评 `{starters[0]['ovr']}`，场上主力控筹点），具备顶级的战术牵引力与错位攻坚能力。
-* **第二核心与二号终结点**：**{star2}**（综合战力综评 `{starters[1]['ovr']}`），提供稳定的第二持球强攻与侧翼火力支援。
+### 1.1 现役核心轮换盘点（基于 {snapshot_id} 真实采集）
+* **第一核心与进攻发动机**：**{star1}**（战力评分 `{starters_by_val[0]['ovr']}`，场上主力核心），具备顶级的战术牵引力与攻坚能力。
+* **第二核心与二号终结点**：**{star2}**（战力评分 `{starters_by_val[1]['ovr']}`），提供稳定的第二进攻发起与核心终结火力。
 * **主力首发框架 (Starting 5)**：
-  - 首发 PG: **{next((p['name'] for p in starters if p['pos'] == 'PG'), starters[0]['name'])}**
-  - 首发 SG: **{next((p['name'] for p in starters if p['pos'] == 'SG'), starters[min(1, len(starters)-1)]['name'])}**
-  - 首发 SF: **{next((p['name'] for p in starters if p['pos'] == 'SF'), starters[min(2, len(starters)-1)]['name'])}**
-  - 首发 PF: **{next((p['name'] for p in starters if p['pos'] == 'PF'), starters[min(3, len(starters)-1)]['name'])}**
-  - 首发 C:  **{next((p['name'] for p in starters if p['pos'] == 'C'), starters[min(4, len(starters)-1)]['name'])}**
-* **主要轮换席深度 (Key Rotation)**：包含 {', '.join([p['name'] for p in bench[:4]])} 等核心功能球员。
+  - 首发 PG: **{lineup['PG']['name']}**
+  - 首发 SG: **{lineup['SG']['name']}**
+  - 首发 SF: **{lineup['SF']['name']}**
+  - 首发 PF: **{lineup['PF']['name']}**
+  - 首发 C: **{lineup['C']['name']}**
+* **主要轮换席深度 (Key Rotation)**：包含 {', '.join([p['name'] for p in bench[:5]])} 等核心功能球员。
 
 ### 1.2 建队思路定调
 * **主建队路线**：**【{default_style}】**。
@@ -314,9 +448,9 @@ def build_team_season3_report(abbr: str, tid: int, s3_players: list, s2_playbook
 ### 1.3 有效三分空间指数评估 (Effective Spacing Score Gate)
 * **首发五人射手结构**：首发阵容中共有 **{len(shooters_starting)}/5** 名有效三分射手（3PT 能力值 ≥ 78）。
 * **战术配比空间指数**：
-  - 战术手册中三分战术 (Cat 12/14) + 挡拆外弹三分 (Cat 4) 数量：**{three_pop_count} / {total_active_plays}**。
-  - 占比得分：**{three_pop_ratio:.1f}%**（满足 SOP 门禁标准 `>= 35.0%`）。
-* **空间门禁结论**：**【有效三分空间指数门禁: PASS 达标】**。
+  - 战术手册中三分战术 (Cat 12) + 挡拆外弹三分 (Cat 4) 数量：**{three_pop_count} / {total_active_plays}**。
+  - 占比得分：**{three_pop_ratio:.1f}%**（按原生目录核算）。
+* **空间门禁结论**：**{spacing_verdict}**。
 
 ---
 
@@ -335,7 +469,7 @@ def build_team_season3_report(abbr: str, tid: int, s3_players: list, s2_playbook
    - `QUICK 12 HAMMER` *(三分)*：弱侧底角锤子战术，强侧突分后定点致命三分。
    - `FIST 15 SLIP` *(挡拆)*：假掩护直接滑切空接顺下，高效破除对手无限换防。
    - `GIVE 23 PISTOL` *(手递手)*：边线手枪战术推进，手递手接球直接攻筐或追身中投。
-3. **关键替补领袖（第六人专属战术池，3 个，装配入 Bench 槽）**：
+3. **{sixth_name}（第六人核心替补战术池，3 个，装配入 Bench 槽）**：
    - `FIST 15` *(基础挡拆选项)*：替补席清晰高效的双人挡拆。
    - `QUICK 13 FLARE` *(三分)*：外弹掩护接球跳投三分。
    - `PUNCH 24` *(背身单打)*：腰位错位单挑惩罚替补防守短板。
@@ -368,7 +502,7 @@ def build_team_season3_report(abbr: str, tid: int, s3_players: list, s2_playbook
 
 | 约束维度 | 刚性阈值要求 | 涉及关键球员 | 本队执行策略与防守保护说明 |
 | :--- | :---: | :--- | :--- |
-| **后场双卫时间上限 (PG+SG)** | **`<= 96.0 分钟`** | 首发后卫 + 替补后卫群 | 严禁多后卫拥挤踩踏，主控出场 32-34m，分卫 30-32m，替补双卫合计严格 <= 32m |
+| **后场双卫时间上限 (PG+SG)** | **`<= 96.0 分钟`** | {lineup['PG']['name']} + {lineup['SG']['name']} 等 | 严禁多后卫拥挤踩踏，主控出场 32-34m，分卫 30-32m，替补双卫合计严格 <= 32m |
 | **单防/横移漏洞球员上限** | **`<= 18.0 分钟`** | 外防 < 65 球员 | 严控出场时间，常规时段多用人盯人，必要时防守对位换防隐藏 |
 | **核心外线射手底线保护** | **`>= 30.0 分钟`** | 3PT ≥ 80 核心射手 | 确保首发顶级射手时间吃满 30m+，维持场上持续进攻空间威胁 |
 
@@ -377,21 +511,21 @@ def build_team_season3_report(abbr: str, tid: int, s3_players: list, s2_playbook
 ## 4. 68 槽战术手册终极装填清单
 
 > 全部战术名称 100% 精确对齐实机可用目录 `native_plays_complete_catalog_v1.json`。  
-> **容量结构**：常规主力槽（0–27）+ 替补槽（30–39）共 **38 条 UI 可见主战术**（严格落在 36–42 条区间内，未超过 42 条上限）；末段槽 6 条（50–55）；空槽保持为 0。
+> **容量结构**：常规主力槽（0–27）+ 替补槽（30–39）共 **{total_active_plays} 条 UI 可见主战术**；末段槽 {len(end_plays)} 条；空槽保持为 0。
 
-### 4.1 常规主力槽（Regular Slots 0–29，共 28 槽占用）
+### 4.1 常规主力槽（Regular Slots 0–29，共 {len(reg_plays)} 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
 {reg_rows}
 | 28–29 | *(Empty)* | *(None)* | 保留空槽保持清爽 |
 
-### 4.2 替补与衔接段槽（Bench Slots 30–49，共 10 槽占用）
+### 4.2 替补与衔接段槽（Bench Slots 30–49，共 {len(all_bench)} 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
 {bench_rows}
 | 40–49 | *(Empty)* | *(None)* | 保留空槽保持清爽 |
 
-### 4.3 末段关键球槽（Endgame Slots 50–59，共 6 槽占用）
+### 4.3 末段关键球槽（Endgame Slots 50–59，共 {len(end_plays)} 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 关键时刻决胜意图 |
 | :---: | :--- | :--- | :--- |
 {end_rows}
@@ -416,10 +550,10 @@ def build_team_season3_report(abbr: str, tid: int, s3_players: list, s2_playbook
 ## 6. 下游轮换与无形资产联动微调建议
 
 1. **核心出场时间锁定**：
-   - 依据 Section 3.3 约束表，确保第一核心出场时间达到 **34–35 分钟**，第二核心达到 **32–34 分钟**；
+   - 依据 Section 3.3 约束表，确保第一核心 **{star1}** 出场 **34–35 分钟**，第二核心 **{star2}** 出场 **32–34 分钟**；
    - 替补深层轮换人数锁定为 9–10 人，避免 12 人大均摊稀释球星统治力。
 2. **无形资产逆向求解边界**：
-   - 核心首发无形资产设定在 `85–99` 之间以确保出场时间；
+   - 核心首发（{', '.join([p['name'] for p in starters])}）无形资产设定在 `82–96` 之间以确保出场时间；
    - 防守漏洞与边缘替补无形资产坚决压制至 `25–40`，迫使系统 AI 自动压缩其出场分钟数至安全阈值。
 """
     return doc
@@ -427,38 +561,31 @@ def build_team_season3_report(abbr: str, tid: int, s3_players: list, s2_playbook
 
 def run_build_all_30():
     print("=" * 80)
-    print("STARTING SEASON 3 (2023-2024) 30-TEAM TACTICAL DESIGN REPORT GENERATION")
+    print("STARTING SEASON 3 (2023-2024) 30-TEAM TACTICAL DESIGN REPORT GENERATION (V2)")
     print("=" * 80)
 
-    teams_meta, rosters = load_season3_data()
-    print(f"Loaded {len(teams_meta)} teams from DB.")
+    catalog = load_catalog()
+    snapshot_id, teams_meta, rosters = load_latest_season3_data()
+    print(f"[+] Authoritative Snapshot: {snapshot_id} ({len(teams_meta)} teams)")
 
     success_count = 0
-    generated_files = []
-
-    for abbr, cfg in TEAMS_CONFIG.items():
-        pb_id, pb_name, zh_name, default_system, default_style = cfg
+    for abbr in sorted(TEAMS_CONFIG.keys()):
         tid = teams_meta.get(abbr)
         if tid is None:
-            print(f"[!] Warning: Missing team_id for {abbr}")
             continue
-
         s3_players = rosters.get(tid, [])
         s2_report_path = S2_REPORTS_DIR / f"{abbr}_2022_2023_TACTICAL_DESIGN_REPORT.md"
-        s2_playbook = parse_season2_report(s2_report_path)
+        s2_playbook = parse_season2_report(s2_report_path, catalog)
 
-        doc = build_team_season3_report(abbr, tid, s3_players, s2_playbook)
+        doc = build_team_season3_report(abbr, snapshot_id, s3_players, s2_playbook, catalog)
         out_path = S3_REPORTS_DIR / f"{abbr}_2023_2024_TACTICAL_DESIGN_REPORT.md"
         out_path.write_text(doc, encoding="utf-8")
-        generated_files.append(out_path)
         success_count += 1
-        print(f"[{success_count:02d}/30] Successfully generated: {out_path.name}")
+        print(f"[{success_count:02d}/30] Generated: {out_path.name}")
 
-    print("\n" + "=" * 80)
-    print(f"ALL 30 TEAMS COMPLETED! ({success_count}/30 reports generated)")
-    print(f"Target directory: {S3_REPORTS_DIR}")
     print("=" * 80)
-    return generated_files
+    print(f"ALL 30 TEAMS COMPLETED ({success_count}/30) -> {S3_REPORTS_DIR}")
+    print("=" * 80)
 
 
 if __name__ == "__main__":

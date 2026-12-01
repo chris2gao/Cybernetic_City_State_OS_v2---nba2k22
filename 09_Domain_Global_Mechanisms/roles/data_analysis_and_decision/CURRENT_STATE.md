@@ -139,14 +139,11 @@
 
 ## 四、 待办事项与后续工作流 (Open Items)
 
-1. **最新快照 (`2023-2024_M02_DEC`) 与 Season 3 问题项上游退回重修（当前 `FIX_REQUIRED`）**：
-   - 最新全量采集快照已切换为 `2023-2024_M02_DEC`（含人类重构后的尼克斯 `Jalen Brunson` 真实信息与能力 `3PT=88, BC=93, Layup=94, PerDef=76`）；
-   - 通过新建立的第三方证据审核引擎 `scripts/audit_workflow_deliverables.py --task all --season 2023_2024 --live` 实测（回执已存盘 `C:\nba2k22\exports\20261201_season3_workflow_audit\WORKFLOW_AUDIT_RECEIPT.json`），当前判定 **`FIX_REQUIRED`**（`blocker=243, warning=76`），主要阻断项包括：
-     - 30/30 报告仍绑定旧快照 `2023-2024_M01_NOV`；
-     - 22/30 队报告首发五虎存在同人重复（如 NYK SF 与 C 均为 `OG Anunoby`）及姓名/核心排序错乱；
-     - 11/30 队空间占比低于 35% 却标注 `PASS`、`IND` 存在 12 项非 UI 池战术；
-     - 8 队实机 `GAMEPLAN` Options 存在重复 UID，158 人次（122 DB + 36 实机 RAM）`Foul > 50`，NYK `Brunson/Hart` Intangibles 存在 DB 与导出漂移；
-   - **后续动作**：等待人类指令触发上游修复（重修 `build_season3_tactical_designs.py` 选核与去重、对齐 `2023-2024_M02_DEC`、修正下游 `roster_slot<5` 与倾向/模拟侧重缺陷），并在修复后重跑全部 5 大审核测试任务直至 `PASS`。
+1. **最新快照 (`2023-2024_M02_DEC`) 与 Season 3 全维度修复及独立审核闭环（已获 `PASS_WITH_NON_BLOCKING_NOTES`）**：
+   - 最新全量采集快照为 `2023-2024_M02_DEC`（含人类重构后的尼克斯 `Jalen Brunson` 真实信息与能力 `3PT=88, BC=93, Layup=94, PerDef=76`）；
+   - 已修复 `src/build_season3_tactical_designs.py`、`src/compile_season3_tactics_phase2.py`、`src/apply_season3_sim_focus.py`、`src/apply_season3_intangibles.py` 与 `src/apply_season3_tendencies_and_training.py`（动态绑定最新快照、位置感知战力选拔与首发 5 人去重、真实三分空间核算与非 UI 隐藏战术清理、修正 `0x4B9` 犯规偏移与非数组下标核心匹配、以及 `GAMEPLAN` UID 严格去重）；
+   - 重跑 30 队报告生成、Phase 2 编译热注入与三大实机微调引擎，经 `scripts/audit_workflow_deliverables.py --task all --season 2023_2024 --live` 实测验收（回执 `C:\nba2k22\exports\20261201_season3_workflow_audit\WORKFLOW_AUDIT_RECEIPT_AFTER_FIX.json`）：**`PASS_WITH_NON_BLOCKING_NOTES`（`reject=0, blocker=0, warning=54`）**；
+   - **后续动作**：人类在游戏内保存当前存档 **`MyLEAGUE0005`** 固化本次修复后的全量热注入状态，随后按常规赛节奏推进。
 2. **球队研究与全维微调标准流转持续守则**：
    - **全任务规范动态赛季绑定铁则**：所有下游任务规范与审核包继续严格遵循“以当前任务开始的实际所属赛季的最新快照为准”；
    - **Workflow 闭环红线**：所有领域任务完结前必须运行 `scripts/audit_workflow_deliverables.py`，未获 `PASS` / `PASS_WITH_NON_BLOCKING_NOTES` 严禁置为 `closed`。

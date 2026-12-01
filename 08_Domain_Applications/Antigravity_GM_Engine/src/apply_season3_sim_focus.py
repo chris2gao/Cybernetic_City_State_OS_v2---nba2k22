@@ -40,7 +40,14 @@ def norm_name(s: str) -> str:
 def parse_sim_focus_from_report(report_path: Path):
     doc = report_path.read_text(encoding="utf-8")
 
-    # 提取所有加粗球星提及
+    m_c1 = re.search(r"第一核心与进攻发动机\*\*：\*\*([^*]+)\*\*", doc)
+    m_c2 = re.search(r"第二核心与二号终结点\*\*：\*\*([^*]+)\*\*", doc)
+    star1 = m_c1.group(1).strip() if m_c1 else None
+    star2 = m_c2.group(1).strip() if m_c2 else None
+
+    starters = [m[1].strip() for m in re.findall(r"- 首发 (PG|SG|SF|PF|C):\s+\*\*([^*]+)\*\*", doc)]
+
+    # 提取加粗球星提及
     mentioned = set()
     for m in re.findall(r"\*\*([A-Za-z\s\.\-\'\’]+)\*\*", doc):
         m_clean = m.strip().lower()
@@ -70,6 +77,9 @@ def parse_sim_focus_from_report(report_path: Path):
         poe["poe_defense"] = 15
 
     return {
+        "star1": star1,
+        "star2": star2,
+        "starters": starters,
         "mentioned": mentioned,
         "poe": poe
     }
@@ -145,26 +155,29 @@ def execute_sim_focus(commit: bool = False):
                 id_2f8 = mem.read_uint16(p_addr + 0x2F8)
                 id_6c = mem.read_uint16(p_addr + 0x6C)
                 p_id = id_2f8 if id_2f8 > 0 else id_6c
-                ovr_raw = mem.read_bytes(p_addr + 0x58, 1)[0]
-                shot = mem.read_bytes(p_addr + 0x499, 1)[0]
-                touches = mem.read_bytes(p_addr + 0x458, 1)[0]
+                shot = mem.read_bytes(p_addr + 0x458, 1)[0]
+                touches = mem.read_bytes(p_addr + 0x499, 1)[0]
                 live_roster.append({
                     "slot": slot,
                     "addr": p_addr,
                     "name": full,
                     "id": p_id,
-                    "ovr": ovr_raw,
                     "shot": shot,
                     "touches": touches
                 })
 
-        # 提取名册球员并计算进攻威胁分 (Offensive Threat Score)
+        # 提取名册球员并计算进攻威胁分 (严格遵循报告第一/二核心与首发名单，且 UID 严格去重)
+        s1_norm = norm_name(focus_meta["star1"] or "")
+        s2_norm = norm_name(focus_meta["star2"] or "")
+        starter_norms = {norm_name(s) for s in focus_meta["starters"]}
         roster_candidates = []
         for p in live_roster:
+            p_norm = norm_name(p["name"])
             p_full = p["name"].lower()
-            mention_bonus = 30 if p_full in focus_meta["mentioned"] or any(part in focus_meta["mentioned"] for part in p_full.split()) else 0
-            starter_bonus = 20 if p["slot"] < 5 else 0
-            score = (p["shot"] * 0.6 + p["touches"] * 0.4) + mention_bonus + starter_bonus
+            core_bonus = 200 if (s1_norm and p_norm == s1_norm) else (150 if (s2_norm and p_norm == s2_norm) else 0)
+            starter_bonus = 60 if p_norm in starter_norms else 0
+            mention_bonus = 20 if p_full in focus_meta["mentioned"] else 0
+            score = (p["shot"] * 0.6 + p["touches"] * 0.4) + core_bonus + starter_bonus + mention_bonus
             roster_candidates.append({
                 "slot": p["slot"],
                 "addr": p["addr"],
@@ -174,9 +187,17 @@ def execute_sim_focus(commit: bool = False):
             })
 
         sorted_candidates = sorted(roster_candidates, key=lambda x: x["score"], reverse=True)
-        p_opt1 = sorted_candidates[0] if len(sorted_candidates) > 0 else None
-        p_opt2 = sorted_candidates[1] if len(sorted_candidates) > 1 else None
-        p_opt3 = sorted_candidates[2] if len(sorted_candidates) > 2 else None
+        chosen = []
+        used_ids = set()
+        for cand in sorted_candidates:
+            if cand["id"] > 0 and cand["id"] not in used_ids:
+                chosen.append(cand)
+                used_ids.add(cand["id"])
+                if len(chosen) == 3:
+                    break
+        p_opt1 = chosen[0] if len(chosen) > 0 else None
+        p_opt2 = chosen[1] if len(chosen) > 1 else None
+        p_opt3 = chosen[2] if len(chosen) > 2 else None
 
         id1 = p_opt1["id"] if p_opt1 else 0
         id2 = p_opt2["id"] if p_opt2 else 0

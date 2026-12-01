@@ -154,15 +154,29 @@ def execute_tendencies_and_training(commit: bool = False):
         tname = teams[tid]["name"]
         taddr = teams[tid]["address"]
 
-        # 读取该队已锁定的 Sim Focus 核心规格
-        sim_spec_path = SIM_FOCUS_DIR / f"{tabbr}_sim_focus_spec.json"
+        # 读取该队已修正的 Season 3 战术报告中的第一/二核心、首发五虎与轮换替补
+        rep_path = ROOT / "docs" / "tactical_designs_2023_2024" / f"{tabbr}_2023_2024_TACTICAL_DESIGN_REPORT.md"
         c1_name, c2_name, c3_name = None, None, None
+        starter_norms, rot_norms = set(), set()
+        if rep_path.exists():
+            rep_doc = rep_path.read_text(encoding="utf-8")
+            m_c1 = re.search(r"第一核心与进攻发动机\*\*：\*\*([^*]+)\*\*", rep_doc)
+            m_c2 = re.search(r"第二核心与二号终结点\*\*：\*\*([^*]+)\*\*", rep_doc)
+            c1_name = m_c1.group(1).strip() if m_c1 else None
+            c2_name = m_c2.group(1).strip() if m_c2 else None
+            starter_norms = {norm_name(m[1].strip()) for m in re.findall(r"- 首发 (PG|SG|SF|PF|C):\s+\*\*([^*]+)\*\*", rep_doc)}
+            rot_m = re.search(r"主要轮换席深度[^\n]*?包含\s*([^\n]+?)\s*等", rep_doc)
+            if rot_m:
+                rot_norms = {norm_name(p.strip()) for p in rot_m.group(1).split(",") if len(p.strip()) > 2}
+
+        sim_spec_path = SIM_FOCUS_DIR / f"{tabbr}_sim_focus_spec.json"
         if sim_spec_path.exists():
             sim_spec = json.loads(sim_spec_path.read_text(encoding="utf-8"))
-            opts = [opt["name"] for opt in sim_spec.get("scoring_options", []) if opt.get("name")]
-            if len(opts) > 0: c1_name = opts[0]
-            if len(opts) > 1: c2_name = opts[1]
-            if len(opts) > 2: c3_name = opts[2]
+            for opt in sim_spec.get("scoring_options", []):
+                oname = opt.get("name")
+                if oname and norm_name(oname) not in {norm_name(c1_name or ""), norm_name(c2_name or "")}:
+                    c3_name = oname
+                    break
 
         team_tend_updates = 0
         team_train_updates = 0
@@ -211,12 +225,12 @@ def execute_tendencies_and_training(commit: bool = False):
             blk = 25 + mem.read_bytes(p_addr + 1073, 1)[0] // 3
             reb = 25 + mem.read_bytes(p_addr + 1068, 1)[0] // 3
 
-            # 角色分层判定
-            is_c1 = c1_name and norm_name(c1_name) in norm_p
-            is_c2 = c2_name and norm_name(c2_name) in norm_p
-            is_c3 = c3_name and norm_name(c3_name) in norm_p
-            is_starter = slot < 5
-            is_rot = 5 <= slot <= 7
+            # 角色分层判定 (严格对齐报告核心/首发/轮换)
+            is_c1 = c1_name and norm_name(c1_name) == norm_p
+            is_c2 = c2_name and norm_name(c2_name) == norm_p
+            is_c3 = c3_name and norm_name(c3_name) == norm_p
+            is_starter = norm_p in starter_norms
+            is_rot = norm_p in rot_norms
 
             # =========================================================================
             # PART 1: 99 项倾向调校 (DOC 85 核心规范)
@@ -294,11 +308,11 @@ def execute_tendencies_and_training(commit: bool = False):
                     cur_tend[67] = 22
 
             # 1.4 犯规天花板硬锁 (Doc 85 铁律 5)
-            # Foul: 0x4B8 (offset 96), Hard Foul: 0x4B9 (offset 97)
-            if cur_tend[96] > 50:
-                cur_tend[96] = 48  # 强制压制在 50 以下
-            if cur_tend[97] > 35:
-                cur_tend[97] = 28  # 凶狠犯规严控上限
+            # 0x4B8(96)=BLOCK_SHOT, 0x4B9(97)=FOUL, 0x4BA(98)=HARD_FOUL
+            if cur_tend[97] > 50:
+                cur_tend[97] = 48  # 强制压制在 50 以下
+            if cur_tend[98] > 35:
+                cur_tend[98] = 28  # 凶狠犯规严控上限
 
             # 执行倾向写入与 CAS
             if bytes(cur_tend) != orig_tend:
@@ -368,7 +382,7 @@ def execute_tendencies_and_training(commit: bool = False):
                 "shot_tendency": cur_tend[0],
                 "touches": cur_tend[65],
                 "roll_vs_pop": cur_tend[67] if pos_code in (3, 4) else None,
-                "foul_tendency": cur_tend[96],
+                "foul_tendency": cur_tend[97],
                 "training": train_spec,
             })
 
@@ -389,28 +403,40 @@ def execute_tendencies_and_training(commit: bool = False):
         out_team = OUT_DIR / f"{tabbr}_tendencies_training_spec.json"
         out_team.write_text(json.dumps(team_summary, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # 双写持久化至 SQLite 数据库 (player_source_details raw_struct 1112..1210)
+    # 双写持久化至 SQLite 数据库 (player_source_details raw_struct 1112..1210, 动态绑定最新 2023-2024 快照)
     if commit and db_updates and DB_PATH.exists():
         conn = sqlite3.connect(DB_PATH)
         cursor = conn.cursor()
+        snap_row = cursor.execute("""
+            SELECT snapshot_id FROM monthly_snapshots
+            WHERE snapshot_id LIKE '2023-2024%'
+            ORDER BY rowid DESC LIMIT 1
+        """).fetchone()
+        latest_snap = snap_row[0] if snap_row else "2023-2024_M01_NOV"
         db_synced = 0
-        cursor.execute("SELECT roster_slot, player_name, raw_struct FROM player_source_details WHERE snapshot_id='2023-2024_M01_NOV'")
+        cursor.execute("SELECT team_id, roster_slot, player_name, raw_struct FROM player_source_details WHERE snapshot_id=?", (latest_snap,))
         rows = cursor.fetchall()
         for tend_bytes, target_name in db_updates:
-            for slot, db_pname, r_struct in rows:
-                if r_struct and len(r_struct) >= 1211 and (target_name.lower() in db_pname.lower() or db_pname.lower() in target_name.lower()):
+            t_norm = norm_name(target_name)
+            for db_tid, slot, db_pname, r_struct in rows:
+                if not r_struct or len(r_struct) < 1211:
+                    continue
+                last = r_struct[0x00:0x28].decode("utf-16le", errors="ignore").split("\x00")[0].strip()
+                first = r_struct[0x28:0x50].decode("utf-16le", errors="ignore").split("\x00")[0].strip()
+                full_db = f"{first} {last}".strip() or db_pname
+                if norm_name(full_db) == t_norm or norm_name(db_pname) == t_norm:
                     ba = bytearray(r_struct)
                     ba[1112:1211] = tend_bytes  # 99 字节连续覆盖
                     cursor.execute("""
-                        UPDATE player_source_details 
-                        SET raw_struct=? 
-                        WHERE snapshot_id='2023-2024_M01_NOV' AND player_name=?
-                    """, (bytes(ba), db_pname))
+                        UPDATE player_source_details
+                        SET raw_struct=?
+                        WHERE snapshot_id=? AND team_id=? AND roster_slot=?
+                    """, (bytes(ba), latest_snap, db_tid, slot))
                     db_synced += 1
                     break
         conn.commit()
         conn.close()
-        print(f"[+] SQLite 数据库双写持久化同步成功: {db_synced} 名球员倾向记录更新")
+        print(f"[+] SQLite 数据库 ({latest_snap}) 双写持久化同步成功: {db_synced} 名球员倾向记录更新")
 
     out_receipt = OUT_DIR / "30_TEAMS_SEASON3_TENDENCIES_TRAINING_RECEIPT.json"
     out_receipt.write_text(json.dumps(receipt, ensure_ascii=False, indent=2), encoding="utf-8")

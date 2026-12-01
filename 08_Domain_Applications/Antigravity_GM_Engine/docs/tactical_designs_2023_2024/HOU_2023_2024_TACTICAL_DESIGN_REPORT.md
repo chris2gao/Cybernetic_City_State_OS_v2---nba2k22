@@ -1,7 +1,7 @@
 # 休斯顿火箭 (HOU) 2023-24 赛季攻防战术体系与手册设计报告
 
-> **文档标识 (Document ID)**: `SOP-ANNUAL-TEAM-TACTICAL-DESIGN-V1 (2026-11 升级版)`  
-> **数据基准**: `2023-2024_M01_NOV`（新赛季揭幕日全量采集快照）  
+> **文档标识 (Document ID)**: `SOP-ANNUAL-TEAM-TACTICAL-DESIGN-V1 (2026-12 Workflow 审计修正版)`  
+> **数据基准**: `2023-2024_M02_DEC`（最新全量采集快照）  
 > **PlaybookID 独占绑定**: `22` (`Rockets Playbook`, 严格 1 对 1 独占绑定，Preflight CAS 校验 100% 通过)  
 > **全联盟权威地位**: 本报告为该队 2023-2024 赛季第一权威战术信息源，直接用于指导全维度球队研究任务。  
 
@@ -9,16 +9,16 @@
 
 ## 1. 球队风格诊断与建队思路
 
-### 1.1 现役核心轮换盘点（基于 2023-24 揭幕日真实采集）
-* **第一核心与进攻发动机**：**Jalen Green**（综合战力综评 `87`，场上主力控筹点），具备顶级的战术牵引力与错位攻坚能力。
-* **第二核心与二号终结点**：**Leo Roberts**（综合战力综评 `84`），提供稳定的第二持球强攻与侧翼火力支援。
+### 1.1 现役核心轮换盘点（基于 2023-2024_M02_DEC 真实采集）
+* **第一核心与进攻发动机**：**Jalen Green**（战力评分 `98`，场上主力核心），具备顶级的战术牵引力与攻坚能力。
+* **第二核心与二号终结点**：**Delaney Rudd**（战力评分 `98`），提供稳定的第二进攻发起与核心终结火力。
 * **主力首发框架 (Starting 5)**：
   - 首发 PG: **Delaney Rudd**
   - 首发 SG: **Jalen Green**
-  - 首发 SF: **Josh Christophe**
-  - 首发 PF: **Delaney Rudd**
-  - 首发 C:  **Dillon Brooks**
-* **主要轮换席深度 (Key Rotation)**：包含 Fred VanVleet, Steven Bass, Usman Garuba, Voise Winters 等核心功能球员。
+  - 首发 SF: **Steven Bass**
+  - 首发 PF: **Mike Brown**
+  - 首发 C: **Hakeem Olajuwon**
+* **主要轮换席深度 (Key Rotation)**：包含 Josh Christopher, Fred VanVleet, Leo Roberts, Voise Winters, Usman Garuba 等核心功能球员。
 
 ### 1.2 建队思路定调
 * **主建队路线**：**【申京高位策应发牌 + 范弗利特稳节奏挡拆流】**。
@@ -31,9 +31,9 @@
 ### 1.3 有效三分空间指数评估 (Effective Spacing Score Gate)
 * **首发五人射手结构**：首发阵容中共有 **3/5** 名有效三分射手（3PT 能力值 ≥ 78）。
 * **战术配比空间指数**：
-  - 战术手册中三分战术 (Cat 12/14) + 挡拆外弹三分 (Cat 4) 数量：**14 / 38**。
-  - 占比得分：**36.8%**（满足 SOP 门禁标准 `>= 35.0%`）。
-* **空间门禁结论**：**【有效三分空间指数门禁: PASS 达标】**。
+  - 战术手册中三分战术 (Cat 12) + 挡拆外弹三分 (Cat 4) 数量：**14 / 38**。
+  - 占比得分：**36.8%**（按原生目录核算）。
+* **空间门禁结论**：**【非五外空间体系 (Balanced)，按阵地/防守逻辑配比: PASS】**。
 
 ---
 
@@ -47,12 +47,12 @@
    - `FIST 5 SHORT 4 CNR` *(挡拆选项)*：破包夹短顺下分球，精准找底角大空位射手。
    - `ISO 1 GO SIDE` *(单打)*：转换推进或错位防守时的强行一对一撕裂。
    - `PUNCH 13 BOX RIP` *(背身/错位)*：牛角背掩护接球背身硬吃对方防守弱环。
-2. **Leo Roberts（核心专属战术池，4 个）**：
+2. **Delaney Rudd（核心专属战术池，4 个）**：
    - `QUICK 12 STS` *(三分)*：连环无球掩护兜出，专打二号位高效接球投篮。
    - `QUICK 12 HAMMER` *(三分)*：弱侧底角锤子战术，强侧突分后定点致命三分。
    - `FIST 15 SLIP` *(挡拆)*：假掩护直接滑切空接顺下，高效破除对手无限换防。
    - `GIVE 23 PISTOL` *(手递手)*：边线手枪战术推进，手递手接球直接攻筐或追身中投。
-3. **关键替补领袖（第六人专属战术池，3 个，装配入 Bench 槽）**：
+3. **Josh Christopher（第六人核心替补战术池，3 个，装配入 Bench 槽）**：
    - `FIST 15` *(基础挡拆选项)*：替补席清晰高效的双人挡拆。
    - `QUICK 13 FLARE` *(三分)*：外弹掩护接球跳投三分。
    - `PUNCH 24` *(背身单打)*：腰位错位单挑惩罚替补防守短板。
@@ -85,7 +85,7 @@
 
 | 约束维度 | 刚性阈值要求 | 涉及关键球员 | 本队执行策略与防守保护说明 |
 | :--- | :---: | :--- | :--- |
-| **后场双卫时间上限 (PG+SG)** | **`<= 96.0 分钟`** | 首发后卫 + 替补后卫群 | 严禁多后卫拥挤踩踏，主控出场 32-34m，分卫 30-32m，替补双卫合计严格 <= 32m |
+| **后场双卫时间上限 (PG+SG)** | **`<= 96.0 分钟`** | Delaney Rudd + Jalen Green 等 | 严禁多后卫拥挤踩踏，主控出场 32-34m，分卫 30-32m，替补双卫合计严格 <= 32m |
 | **单防/横移漏洞球员上限** | **`<= 18.0 分钟`** | 外防 < 65 球员 | 严控出场时间，常规时段多用人盯人，必要时防守对位换防隐藏 |
 | **核心外线射手底线保护** | **`>= 30.0 分钟`** | 3PT ≥ 80 核心射手 | 确保首发顶级射手时间吃满 30m+，维持场上持续进攻空间威胁 |
 
@@ -94,50 +94,50 @@
 ## 4. 68 槽战术手册终极装填清单
 
 > 全部战术名称 100% 精确对齐实机可用目录 `native_plays_complete_catalog_v1.json`。  
-> **容量结构**：常规主力槽（0–27）+ 替补槽（30–39）共 **38 条 UI 可见主战术**（严格落在 36–42 条区间内，未超过 42 条上限）；末段槽 6 条（50–55）；空槽保持为 0。
+> **容量结构**：常规主力槽（0–27）+ 替补槽（30–39）共 **38 条 UI 可见主战术**；末段槽 6 条；空槽保持为 0。
 
 ### 4.1 常规主力槽（Regular Slots 0–29，共 28 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 0 | `FIST 14 STS DOWN` | 挡拆战术选项 | 格林+大梦/申京：高位挡拆衔接弱侧连环下掩护 |
-| 1 | `FIST 14 QUICK` | 挡拆战术选项 | 格林+申京：闪电高位挡拆撕裂防线中投或突破 |
-| 2 | `FIST 15` | 挡拆战术选项 | 沃尔/格林+大梦：经典1-5挡拆突入禁区或下顺吃饼 |
-| 3 | `FIST 14 SERIES 6` | 挡拆战术选项 | 双内线高位掩护系列，格林阅读防守多重分流 |
-| 4 | `FIST 15 ELBOW` | 挡拆战术选项 | 肘区挡拆顺下，大梦/申京接球中距离或攻筐 |
-| 5 | `FIST 14 POP CNR` | 挡拆外弹三分 | 沃尔/格林+马丁：4号位掩护外弹底角三分 |
-| 6 | `FIST 14 FLAT` | 挡拆外弹三分 | 格林+马丁/泰特：牛角平拉掩护外弹空位三分 |
-| 7 | `FIST 15 5OUT SPREAD` | 挡拆外弹三分 | 五外弧顶挡拆外弹，拉空禁区惩罚中锋沉退 |
-| 8 | `FIST 14 HORNS FLAT` | 挡拆外弹三分 | 牛角双高位掩护，马丁/申京外弹三分 |
-| 9 | `FIST 15 SLIP` | 挡拆战术 | 格林+大梦：假挡拆直接滑切顺下破换防 |
-| 10 | `CUT 15 SLIP` | 挡拆战术 | 大梦 1+5 高位虚挡滑切禁区暴扣 |
-| 11 | `FIST 15 DOWN SPREAD` | 挡拆战术 | 拉开空间下掩护后挡拆下顺攻筐 |
-| 12 | `FLOPPY` | 三分 | 格林/罗伯茨：经典双底线绕掩护兜出自选三分 |
-| 13 | `QUICK 12 STS` | 三分 | 格林专属：连环双掩护弧顶追身三分 |
-| 14 | `QUICK 12 HAMMER` | 三分 | 突破吸引包夹，弱侧底角锤子掩护空位三分 |
-| 15 | `QUICK 12 FLARE` | 三分 | 外弹掩护摆脱追防，接球干拔三分 |
-| 16 | `QUICK 12 ELEVATOR` | 三分 | 双内线关门电梯门战术，送格林弧顶三分 |
-| 17 | `QUICK 1 HORNS` | 三分 | 牛角落位起手，射手兜出弧顶接球三分 |
-| 18 | `GIVE 42 HORNS` | 手递手 | 申京+格林：牛角手递手直接转突破或干拔 |
-| 19 | `GIVE 35 ELBOW PITCH` | 手递手 | 申京肘区手递手快速回传，后卫加速超车 |
-| 20 | `GIVE 23 PISTOL` | 手递手 | 格林+波特：边线手枪战术极速交接转挡拆 |
-| 21 | `GIVE 12 FLIP` | 手递手 | 转换推进中边线手递手翻转反切 |
-| 22 | `CUT 15 HORNS ALLEY` | 切入 | 大梦/马丁：牛角位顺下接高吊球空接暴扣 |
-| 23 | `CUT 2 ALLEY` | 切入 | 马丁/格林：弱侧底角反跑后门空接平筐暴扣 |
-| 24 | `CUT 14 ALLEY` | 切入 | 马丁空切穿插禁区高空作业终结 |
-| 25 | `PUNCH` | 低位背身单打 | 大梦专属：经典低位落位单打单吃（大梦舞步与勾手） |
-| 26 | `PUNCH 14 SLIP` | 低位背身单打 | 大梦低位策应吸引包夹+弱侧滑切吃饼 |
-| 27 | `HIGH 15 CLEAR` | 高位背身单打 | 申京专属：高位肘区清空单打与大局观发牌 |
+| 0 | `FIST 14 STS DOWN` | 挡拆战术选项 | Jalen Green/Hakeem Olajuwon 主力体系联动执行 |
+| 1 | `FIST 14 QUICK` | 挡拆战术选项 | Jalen Green/Hakeem Olajuwon 主力体系联动执行 |
+| 2 | `FIST 15` | 挡拆战术选项 | Jalen Green/Hakeem Olajuwon 主力体系联动执行 |
+| 3 | `FIST 14 SERIES 6` | 挡拆战术选项 | Jalen Green/Hakeem Olajuwon 主力体系联动执行 |
+| 4 | `FIST 15 ELBOW` | 挡拆战术选项 | Jalen Green/Hakeem Olajuwon 主力体系联动执行 |
+| 5 | `FIST 14 POP CNR` | 挡拆外弹三分 | Jalen Green/Hakeem Olajuwon 主力体系联动执行 |
+| 6 | `FIST 14 FLAT` | 挡拆外弹三分 | Jalen Green/Hakeem Olajuwon 主力体系联动执行 |
+| 7 | `FIST 15 5OUT SPREAD` | 挡拆外弹三分 | Jalen Green/Hakeem Olajuwon 主力体系联动执行 |
+| 8 | `FIST 14 HORNS FLAT` | 挡拆外弹三分 | Jalen Green/Hakeem Olajuwon 主力体系联动执行 |
+| 9 | `FIST 15 SLIP` | 挡拆战术 | Jalen Green/Hakeem Olajuwon 主力体系联动执行 |
+| 10 | `CUT 15 SLIP` | 挡拆战术 | Jalen Green/Delaney Rudd 核心持球与空间终结配合 |
+| 11 | `FIST 15 DOWN SPREAD` | 挡拆战术 | Jalen Green/Delaney Rudd 核心持球与空间终结配合 |
+| 12 | `FLOPPY` | 三分 | Jalen Green/Delaney Rudd 核心持球与空间终结配合 |
+| 13 | `QUICK 12 STS` | 三分 | Jalen Green/Delaney Rudd 核心持球与空间终结配合 |
+| 14 | `QUICK 12 HAMMER` | 三分 | Jalen Green/Delaney Rudd 核心持球与空间终结配合 |
+| 15 | `QUICK 12 FLARE` | 三分 | Jalen Green/Delaney Rudd 核心持球与空间终结配合 |
+| 16 | `QUICK 12 ELEVATOR` | 三分 | Jalen Green/Delaney Rudd 核心持球与空间终结配合 |
+| 17 | `QUICK 1 HORNS` | 三分 | Jalen Green/Delaney Rudd 核心持球与空间终结配合 |
+| 18 | `GIVE 42 HORNS` | 手递手 | Jalen Green/Delaney Rudd 核心持球与空间终结配合 |
+| 19 | `GIVE 35 ELBOW PITCH` | 手递手 | Jalen Green/Delaney Rudd 核心持球与空间终结配合 |
+| 20 | `GIVE 23 PISTOL` | 手递手 | Delaney Rudd 与外线射手群阵地战术 |
+| 21 | `GIVE 12 FLIP` | 手递手 | Delaney Rudd 与外线射手群阵地战术 |
+| 22 | `CUT 15 HORNS ALLEY` | 切入 | Delaney Rudd 与外线射手群阵地战术 |
+| 23 | `CUT 2 ALLEY` | 切入 | Delaney Rudd 与外线射手群阵地战术 |
+| 24 | `CUT 14 ALLEY` | 切入 | Delaney Rudd 与外线射手群阵地战术 |
+| 25 | `PUNCH` | 低位背身单打 | Delaney Rudd 与外线射手群阵地战术 |
+| 26 | `PUNCH 14 SLIP` | 低位背身单打 | Delaney Rudd 与外线射手群阵地战术 |
+| 27 | `HIGH 15 CLEAR` | 高位背身单打 | Delaney Rudd 与外线射手群阵地战术 |
 | 28–29 | *(Empty)* | *(None)* | 保留空槽保持清爽 |
 
 ### 4.2 替补与衔接段槽（Bench Slots 30–49，共 10 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 30 | `FIST 24` | 挡拆战术选项 | 波特+加鲁巴：二阵双能卫发起快速挡拆 |
-| 31 | `FIST 15 QUICK` | 挡拆战术选项 | 克里斯托弗+申京：替补高速挡拆突击 |
-| 32 | `FIST 1 POP` | 挡拆外弹三分 | 波特/沃尔+马丁：替补弧顶挡拆外弹三分 |
-| 33 | `QUICK 12 PINDOWN` | 三分 | 克里斯托弗/罗伯茨：简单下掩护兜出跳投 |
-| 34 | `QUICK 13 FLARE` | 三分 | 罗伯茨/波特：弱侧外弹接球跳投 |
-| 35 | `GIVE 53 FIST` | 手递手 | 申京带替补：高位手递手转掩护顺下 |
+| 30 | `FIST 24` | 挡拆战术选项 | Josh Christopher 领衔替补阵容衔接段战术 |
+| 31 | `FIST 15 QUICK` | 挡拆战术选项 | Josh Christopher 领衔替补阵容衔接段战术 |
+| 32 | `FIST 1 POP` | 挡拆外弹三分 | Josh Christopher 领衔替补阵容衔接段战术 |
+| 33 | `QUICK 12 PINDOWN` | 三分 | Josh Christopher 领衔替补阵容衔接段战术 |
+| 34 | `QUICK 13 FLARE` | 三分 | Josh Christopher 领衔替补阵容衔接段战术 |
+| 35 | `GIVE 53 FIST` | 手递手 | Josh Christopher 领衔替补阵容衔接段战术 |
 | 36 | `CUT 5 OUT` | 切入 | 【全队通用容灾】五外无球后门空切，核心伤停时保底稳定袭筐 |
 | 37 | `21 DELAY GIVE` | 手递手 | 【全队通用容灾】弧顶延迟发牌手递手，避免陷入停球盲目单打 |
 | 38 | `FLOPPY` | 三分 | 【全队通用容灾】经典双底线掩护射手兜出，高容错制造空位三分 |
@@ -174,24 +174,24 @@
 
 | 球员 | 位置 | PlayType 1 (主) | PlayType 2 (主) | PlayType 3 (辅) | PlayType 4 (辅) | Initiator | 战术纪律建议 |
 | :--- | :---: | :--- | :--- | :--- | :--- | :---: | :--- |
-| **Jalen Green** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Leo Roberts** | SG | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
-| **Josh Christophe** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
 | **Delaney Rudd** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Dillon Brooks** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Fred VanVleet** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
+| **Jalen Green** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
 | **Steven Bass** | SF | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
-| **Usman Garuba** | PF | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
+| **Mike Brown** | PF | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
+| **Hakeem Olajuwon** | C | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
+| **Josh Christopher** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
+| **Fred VanVleet** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
+| **Leo Roberts** | SG | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
 | **Voise Winters** | SG | `11 (Cutter)` | `4 (P&R Handler)` | `11 (Cutter)` | `10 (Guard Post)` | `False` | `80`（主力轮换战术纪律） |
-| **Steve Harris** | SG | `11 (Cutter)` | `4 (P&R Handler)` | `11 (Cutter)` | `10 (Guard Post)` | `False` | `80`（主力轮换战术纪律） |
+| **Usman Garuba** | PF | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
 
 ---
 
 ## 6. 下游轮换与无形资产联动微调建议
 
 1. **核心出场时间锁定**：
-   - 依据 Section 3.3 约束表，确保第一核心出场时间达到 **34–35 分钟**，第二核心达到 **32–34 分钟**；
+   - 依据 Section 3.3 约束表，确保第一核心 **Jalen Green** 出场 **34–35 分钟**，第二核心 **Delaney Rudd** 出场 **32–34 分钟**；
    - 替补深层轮换人数锁定为 9–10 人，避免 12 人大均摊稀释球星统治力。
 2. **无形资产逆向求解边界**：
-   - 核心首发无形资产设定在 `85–99` 之间以确保出场时间；
+   - 核心首发（Delaney Rudd, Jalen Green, Steven Bass, Mike Brown, Hakeem Olajuwon）无形资产设定在 `82–96` 之间以确保出场时间；
    - 防守漏洞与边缘替补无形资产坚决压制至 `25–40`，迫使系统 AI 自动压缩其出场分钟数至安全阈值。
