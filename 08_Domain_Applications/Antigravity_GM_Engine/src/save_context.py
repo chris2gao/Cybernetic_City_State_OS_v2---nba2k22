@@ -12,7 +12,7 @@ from typing import Dict, Optional
 
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CANONICAL_DATABASE_DIR = os.path.join(PROJECT_DIR, "database")
-DATABASE_DIR = os.environ.get("NBA2K22_DATA_DIR", CANONICAL_DATABASE_DIR)
+DATABASE_DIR = os.environ.get("NBA2K22_DATA_DIR")  # 必须显式设置，指向代码仓库之外；不再默认落到仓库 database/ 下
 TEMPLATE_DIR = os.path.join(CANONICAL_DATABASE_DIR, "templates")
 TEMPLATE_CONFIG = os.path.join(TEMPLATE_DIR, "save_template.json")
 TEMPLATE_VERSION = 2
@@ -69,6 +69,8 @@ def ensure_template_database() -> str:
 
 def save_paths(save_id: str) -> Dict[str, str]:
     save_id = validate_save_id(save_id)
+    if not DATABASE_DIR:
+        raise RuntimeError("NBA2K22_DATA_DIR 未设置：存档数据必须位于代码仓库之外")
     save_dir = os.path.abspath(os.path.join(DATABASE_DIR, "saves", save_id))
     saves_root = os.path.abspath(os.path.join(DATABASE_DIR, "saves"))
     if os.path.commonpath([save_dir, saves_root]) != saves_root:
@@ -156,6 +158,8 @@ def resolve_context(save_id: Optional[str] = None) -> Dict[str, str]:
     """Resolve a save-specific context; None preserves the legacy shared DB."""
     if save_id:
         return create_or_open_save(save_id)
+    if not DATABASE_DIR:
+        raise RuntimeError("NBA2K22_DATA_DIR 未设置：存档数据必须位于代码仓库之外")
     os.makedirs(os.path.join(DATABASE_DIR, "snapshots"), exist_ok=True)
     os.makedirs(os.path.join(DATABASE_DIR, "backups"), exist_ok=True)
     os.makedirs(os.path.join(DATABASE_DIR, "evaluations"), exist_ok=True)
