@@ -289,8 +289,17 @@ def run_ai_sampling_audit(
             "face_id": active_face_id,
             "verified": False,
         }
+        # 以名册为准：游戏实际使用的球员结构体是球队名册指针指向的那份，不是 active_player 副本。
+        roster_addr = None
         if active_row is not None:
-            p_addr = int(live_active_player["address"], 16)
+            team_base = live_teams[active_row["team_id"]]["address"]
+            for slot in range(0x00, 0xC8, 8):
+                ptr = mem.require_uint64(team_base + slot)
+                if ptr and mem.require_uint16(ptr + config.PLAYER_OFFSETS["FACE_ID"]) == active_face_id:
+                    roster_addr = ptr
+                    break
+        if roster_addr is not None:
+            p_addr = roster_addr
             raw_pos = mem.require_uint8(p_addr + config.PLAYER_OFFSETS["POSITION"]) & 0x07
             active_live = {
                 "position": POS_NAMES.get(raw_pos),
