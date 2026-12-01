@@ -1,0 +1,51 @@
+schema_version: citystate.domain.audit_task.v1
+task_id: TASK-AUDIT-SIM-GAMEPLAN-FOCUS-V1
+target_business_task: "教练模拟侧重 (Simulated Gameplan Focus) 30 队计算与注入"
+workflow_stages_covered:
+  - workflow_stage_04_test_generation
+  - workflow_stage_07_test_execution
+roles:
+  producer_role: decision_architecture
+  executor_role: execution
+  reviewer_role: independent_review
+  role_separation_required: true
+
+upstream_reference:
+  native_spec: "08_Domain_Applications/Antigravity_GM_Engine/research/rea_native_control/SIMULATED_GAMEPLAN_FOCUS_NATIVE_SPEC.md"
+  audit_standard: "08_Domain_Applications/Antigravity_GM_Engine/docs/99_WORKFLOW_AUDIT_AND_TEST_GATES_STANDARD.md"
+
+third_party_evidence_sources:
+  E1_roster_db:
+    path: "C:\\nba2k22\\saves\\MyLEAGUE0005\\league_state.sqlite"
+    rule: "以目标赛季最新快照在队名册为准，校验 UID/槽位对应及真实核心定位。"
+  E2_tactical_reports:
+    path: "08_Domain_Applications/Antigravity_GM_Engine/docs/tactical_designs_<SEASON>/"
+    rule: "前提：上游 tactical 报告本身须已通过 TASK-AUDIT-ANNUAL-TEAM-TACTICAL-V1。"
+  E3_exports_and_ram:
+    exports_pattern: "C:\\nba2k22\\exports\\*sim_focus_execution*"
+    live_process: "NBA2K22.exe"
+
+frozen_tests:
+  - id: TEST-SIM-01-NO-PLACEHOLDER-OR-DUPLICATES
+    severity: reject
+    description: "30 队 GAMEPLAN (+0x7854, offsets 376..381) Scoring Options 1~3 严禁出现 65535 占位，且三项不得重复指向同一球员。"
+    invalidate_target: workflow_stage_06_execution
+  - id: TEST-SIM-02-CORE-ALIGNMENT-AND-OFFSET-SEMANTICS
+    severity: blocker
+    description: "Option 1~3 必须对应本队真实核心球员（严禁将 `0x58` 误读作 OVR 或将 `0x458 SHOT_TENDENCY` 与 `0x499 TOUCHES_TENDENCY` 反向混读导致选核心失真）。"
+    invalidate_target: workflow_stage_05_step_decomposition
+  - id: TEST-SIM-03-POE-ENUM-BOUNDS-AND-COACH-SYNC
+    severity: blocker
+    description: "GAMEPLAN +382..387 共 6 项 POE 必须在合法枚举区间 [1..21] 内，且与本季战术报告 Section 1.2 / 3.2 定调及 COACHDATA (+0xCE8, offset 316) 联动写入完全一致。"
+    invalidate_target: workflow_stage_06_execution
+  - id: TEST-SIM-04-LIVE-CAS-READBACK
+    severity: blocker
+    description: "实机运行时验证：NBA2K22.exe Franchise GAMEPLAN 连续 12 字节回读与导出 spec_json 100% 匹配。"
+    invalidate_target: workflow_stage_06_execution
+
+executable_command:
+  static: "python 08_Domain_Applications/Antigravity_GM_Engine/scripts/audit_workflow_deliverables.py --task sim_focus --season <SEASON>"
+  live: "python 08_Domain_Applications/Antigravity_GM_Engine/scripts/audit_workflow_deliverables.py --task sim_focus --season <SEASON> --live"
+
+verdict_contract:
+  allowed_values: [PASS, PASS_WITH_NON_BLOCKING_NOTES, FIX_REQUIRED, REJECT]

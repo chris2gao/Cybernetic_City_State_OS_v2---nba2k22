@@ -30,7 +30,8 @@
 | **世界线注册表** | `08_Domain_Applications/Antigravity_GM_Engine/config/state_io_native/world.json` | V1 | 核心字段偏移字典 (`SLOT_TRADE` 基址 `0x0632B498`) |
 | **球员全量倾向规范** | `08_Domain_Applications/Antigravity_GM_Engine/docs/85_PLAYER_TENDENCIES_FULL_DIMENSIONAL_CALIBRATION_STANDARD.md` | V1 | 99项全量倾向、解耦热区、运球门槛与成长豁免、战术重力放大法则 |
 | **球员训练防伤规范** | `08_Domain_Applications/Antigravity_GM_Engine/docs/86_PLAYER_TRAINING_TEMPLATES_AND_LOAD_MANAGEMENT_STANDARD.md` | V1 | 9大技术模板、纯模板化决策、年轻正常老年轻微保守负荷管理 |
-| **年度战术手册标准化规范** | `08_Domain_Applications/Antigravity_GM_Engine/docs/97_TEAM_PLAYBOOK_AND_TACTICAL_DESIGN_TASK_SOP.md` | V1.1 (含5大审计门禁) | 赛季揭幕日优先执行，产出30队战力分析与战术基准报告（30/30齐套门禁、有效三分空间门禁、PG+SG<=96m防守保护表、Slots 36-39容灾、实机读回比对） |
+| **年度战术手册标准化规范** | `08_Domain_Applications/Antigravity_GM_Engine/docs/97_TEAM_PLAYBOOK_AND_TACTICAL_DESIGN_TASK_SOP.md` | V1.2 (含 Stage 04/07 门禁) | 赛季揭幕日优先执行，产出30队战力分析与战术基准报告，强制通过 `TASK-AUDIT-ANNUAL-TEAM-TACTICAL-V1` 方可完结 |
+| **Workflow 审核与测试门禁规范** | `08_Domain_Applications/Antigravity_GM_Engine/docs/99_WORKFLOW_AUDIT_AND_TEST_GATES_STANDARD.md` | V1 (2026-12-01) | 对齐 OS 04/07 阶段：第三方证据冻结测试、5大任务审核包 (`docs/audit_tasks/`)、统一 `PASS/FIX_REQUIRED/REJECT` 裁决与上游失效 |
 
 ---
 
@@ -138,14 +139,19 @@
 
 ## 四、 待办事项与后续工作流 (Open Items)
 
-1. **Season 3 (2023-2024) 存档固化与常规赛演进监控**：
-   - 确认人类在游戏内完成一次保存当前存档 **`MyLEAGUE0005`**，将 Season 3 六大子系统（战术手册 68 槽+独占 PlaybookID、模拟侧重、无形资产、99 项倾向、个人训练模板、团队防伤锁）全部热注入状态持久化落盘；
-   - 推进 2023-2024 赛季常规赛日历模拟，在后续月度/季末采集快照后，动态基于 `docs/tactical_designs_2023_2024/` 进行赛后战力兑现与轮换时间复盘审计。
+1. **最新快照 (`2023-2024_M02_DEC`) 与 Season 3 问题项上游退回重修（当前 `FIX_REQUIRED`）**：
+   - 最新全量采集快照已切换为 `2023-2024_M02_DEC`（含人类重构后的尼克斯 `Jalen Brunson` 真实信息与能力 `3PT=88, BC=93, Layup=94, PerDef=76`）；
+   - 通过新建立的第三方证据审核引擎 `scripts/audit_workflow_deliverables.py --task all --season 2023_2024 --live` 实测（回执已存盘 `C:\nba2k22\exports\20261201_season3_workflow_audit\WORKFLOW_AUDIT_RECEIPT.json`），当前判定 **`FIX_REQUIRED`**（`blocker=243, warning=76`），主要阻断项包括：
+     - 30/30 报告仍绑定旧快照 `2023-2024_M01_NOV`；
+     - 22/30 队报告首发五虎存在同人重复（如 NYK SF 与 C 均为 `OG Anunoby`）及姓名/核心排序错乱；
+     - 11/30 队空间占比低于 35% 却标注 `PASS`、`IND` 存在 12 项非 UI 池战术；
+     - 8 队实机 `GAMEPLAN` Options 存在重复 UID，158 人次（122 DB + 36 实机 RAM）`Foul > 50`，NYK `Brunson/Hart` Intangibles 存在 DB 与导出漂移；
+   - **后续动作**：等待人类指令触发上游修复（重修 `build_season3_tactical_designs.py` 选核与去重、对齐 `2023-2024_M02_DEC`、修正下游 `roster_slot<5` 与倾向/模拟侧重缺陷），并在修复后重跑全部 5 大审核测试任务直至 `PASS`。
 2. **球队研究与全维微调标准流转持续守则**：
-   - **全任务规范动态赛季绑定铁则**：所有下游任务规范（Doc 49、Doc 85、Doc 86、Doc 26 等）继续严格遵循“以当前任务开始的实际所属赛季为准”读取 `docs/tactical_designs_<SEASON>/`，严禁写死往季路径；
-   - **低额度确定性工程优先**：在模型额度受限时，优先依托现已验证的确定性 Python 编译/注入/CAS 验证管线完成 30 队同步，保持代码与回执纯洁。
+   - **全任务规范动态赛季绑定铁则**：所有下游任务规范与审核包继续严格遵循“以当前任务开始的实际所属赛季的最新快照为准”；
+   - **Workflow 闭环红线**：所有领域任务完结前必须运行 `scripts/audit_workflow_deliverables.py`，未获 `PASS` / `PASS_WITH_NON_BLOCKING_NOTES` 严禁置为 `closed`。
 3. **1985 届之后历史选秀与下一赛季演进准备**：
-   - 监控 Season 3 推进至休赛期阶段时，准备执行对应 1986 届（第 3 纪元）与 2024 年休赛期双轨历史线交易签约及下一赛季 Day 1 战术手册刷新任务。
+   - 待 Season 3 战术与各子系统修复并通过全量独立审核后，推进常规赛演进及后续休赛期双轨历史线任务。
 
 ---
 
@@ -157,7 +163,7 @@
    - 人类告知：“你的角色是数据分析和决策角色”；
    - 模型立即定位并加载本领域的 [`09_Domain_Global_Mechanisms/roles/data_analysis_and_decision/BOOTSTRAP_GUIDE.md`](BOOTSTRAP_GUIDE.md)。
 2. **Step 2（恢复记忆与账本）**：
-   - 阅读同目录下的 [`OFFLINE_CONTEXT_MEMORY.md`](OFFLINE_CONTEXT_MEMORY.md)（恢复 14 大核心记忆单元）；
-   - 阅读本文件 [`CURRENT_STATE.md`](CURRENT_STATE.md)（对齐当前 Season 3 活动基线、已交付资产账本与待办事项）。
+   - 阅读同目录下的 [`OFFLINE_CONTEXT_MEMORY.md`](OFFLINE_CONTEXT_MEMORY.md)（恢复 15 大核心记忆单元）；
+   - 阅读本文件 [`CURRENT_STATE.md`](CURRENT_STATE.md)（对齐当前 `2023-2024_M02_DEC` 基线、`FIX_REQUIRED` 上游修复待办与已交付资产账本）。
 3. **Step 3（输出回执，立即可用）**：
    - 输出标准的 `ROLE_INIT_RECEIPT` 回执，汇报当前基线与待办，无需人类重贴任何历史长文，即可立即进入分析、派单或审计状态！

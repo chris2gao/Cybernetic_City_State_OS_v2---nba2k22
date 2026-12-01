@@ -128,5 +128,11 @@
      - `ActiveSystem`、`RunPlayTendency`、`HelpDefense`、`BenchUtilization`
      - `POEOffense 1–3`、`POEDefense 1–3`、`FreelanceType 1–4`
    - 严格比对读回值与设计报告的差异率。**若发现任何一项保持为 0 或未生效（如魔术队停留为 0 的情况），立即阻断并触发重新写入，严禁假成功空跑！**
-4. **蜂群批处理建议**：
+4. **独立审核与证据驱动冻结测试闭环（Stage 04 / 07 Workflow Gate）**：
+   - Phase 1 报告生成后与 Phase 2 写入完成后，严禁仅靠字符串出现判定 PASS，必须运行对应审核测试任务 [`TASK-AUDIT-ANNUAL-TEAM-TACTICAL-V1`](audit_tasks/TASK-AUDIT-ANNUAL-TEAM-TACTICAL-V1.yml)（详见 [99_WORKFLOW_AUDIT_AND_TEST_GATES_STANDARD.md](99_WORKFLOW_AUDIT_AND_TEST_GATES_STANDARD.md)）：
+     ```powershell
+     python 08_Domain_Applications/Antigravity_GM_Engine/scripts/audit_workflow_deliverables.py --task tactical --season <SEASON> --live
+     ```
+   - 核验最新赛季快照绑定（禁止过期快照）、首发 5 人岗位互异性（严禁 SF 与 C 同人重复）、真实三分空间比重重算（严禁 `<35%` 假写 PASS）、跨章节球员在队一致性及 68 槽/REA/RAM 一致性。只有审核裁决返回 `PASS` 或 `PASS_WITH_NON_BLOCKING_NOTES`，方可宣告任务完成；返回 `FIX_REQUIRED` 或 `REJECT` 必须触发 `invalidate_upstream` 退回重修。
+5. **蜂群批处理建议**：
    Phase 1 可使用 Swarm（每批 5 队、冷启动读取 `scratch/swarm_inputs/<TEAM>_m02_dec.json` 与 `ui_usable_plays_by_cat.json`）；Phase 2 统一由单个具备写/MCP 权限的 Subagent 按顺序逐队执行。

@@ -248,3 +248,18 @@
      - 球员 `PLAYER+249` 为离散位置编码（`72=PG`, `81=SG`, `90=SF`, `83=SF/PF`, `99=PF`, `108=C`），出生年份按 `PLAYER+0x6E..0x70` 位域精确解包以计算年龄（`<=25` 岁设 `Medium=3` 促成长，`>=26` 岁设 `Low=2` 防疲劳伤病，强制 `is_intensity_overriden=1`，团队层面激活 `team_training+0x54` `bit 4 & bit 5` 背靠背全队休息锁）。
   3. **Windows PowerShell 7 命令陷阱防护**：
      - 在 `pwsh` 命令行中严禁直接通过 `python -c "..."` 内联包含反引号 `` ` `` 的正则字符串（反引号会被 PowerShell 当作转义符吞掉导致 `PatternError`），凡涉及复杂正则或写入逻辑必须先落盘至 `.py` 脚本再执行。
+
+---
+
+## 记忆单元 15：第三方证据驱动的七阶段 Workflow 冻结测试与独立审核门禁 (Doc 99 / 2026-12-01 复盘)
+
+- **事故复盘与核心洞察（`Season 3` 单队战术与全维度任务真实审计发现）**：
+  2026-12-01 人类与本角色联合复盘确认：尽管 `Season 3` 30 队报告与实机写入曾通过旧脚本检查，但因旧检查仅校验“章节标题/关键词子串是否出现”，属“由 B 的自我标注证明 B 自身”，导致严重漏检并掩盖了多项实质缺陷：
+  1. **旧快照未对齐最新全量采集**：人类已完成 `2023-2024_M02_DEC` 新采集并重构了尼克斯布伦森（`3PT=88, BC=93, Layup=94, PerDef=76`），但报告仍停留在 `2023-2024_M01_NOV`；
+  2. **首发五人重复占槽与姓名截断**：`build_season3_tactical_designs.py` 使用忽略内线的启发式评分且无去重机制，造成 **30 队中有 22 队**首发出现同人占两席（例如 NYK 首发 SF 与 C 均为 `OG Anunoby`），且部分姓名沿用 `player_name` 截断拼写而非 `raw_struct[0x00:0x50]` UTF-16LE 全称；
+  3. **空间门禁伪造 PASS 与隐藏战术漏出**：11 队在 `Pace & Space` 等体系下实测三分+外弹占比 `< 35%`（如 NYK `23.7%`）仍硬编码输出 `PASS 达标`；`IND` 等队手册含 `in_ui_playbook_pool=False` 隐藏战术；Section 4 说明栏残留往季已离队球员名字；
+  4. **下游逻辑错位**：按数组 `roster_slot < 5` 误认首发（导致处于 slot 8/11/13/14 的 OG/DiVincenzo/Ewing/Hart 等被错置）、`GAMEPLAN` 实机 `Options` 8 队存在 UID 重复、`Foul > 50` 在库/实机大量漏网。
+- **永久固化的 OS 七阶段审核闭环（Stage 04 冻结测试 + Stage 07 独立审核）**：
+  - 确立权威标准：[99_WORKFLOW_AUDIT_AND_TEST_GATES_STANDARD.md](file:///e:/workspace/Cybernetic_City_State_OS_v2%20-%20nba2k22/08_Domain_Applications/Antigravity_GM_Engine/docs/99_WORKFLOW_AUDIT_AND_TEST_GATES_STANDARD.md) 与 5 份配套审核任务包（`docs/audit_tasks/TASK-AUDIT-*.yml`）；
+  - 落地第三方证据校验引擎：[audit_workflow_deliverables.py](file:///e:/workspace/Cybernetic_City_State_OS_v2%20-%20nba2k22/08_Domain_Applications/Antigravity_GM_Engine/scripts/audit_workflow_deliverables.py) 与离线单元测试 [test_workflow_audit_gates.py](file:///e:/workspace/Cybernetic_City_State_OS_v2%20-%20nba2k22/08_Domain_Applications/Antigravity_GM_Engine/tests/test_workflow_audit_gates.py)；
+  - **严格遵循**：测试只能由最新 SQLite 快照 + 原生目录 + 实机 RAM 等第三方证据推导；任何任务收尾前必须运行对应审核任务且 verdict 达到 `PASS` / `PASS_WITH_NON_BLOCKING_NOTES`，若返回 `FIX_REQUIRED` / `REJECT` 必须触发 `invalidate_upstream` 退回重修，绝不允许带病关闭任务。

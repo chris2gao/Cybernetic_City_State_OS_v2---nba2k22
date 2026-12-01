@@ -1,0 +1,48 @@
+schema_version: citystate.domain.audit_task.v1
+task_id: TASK-AUDIT-TENDENCIES-TRAINING-V1
+target_business_task: "全量 99 项倾向校准 (Doc 85) 与球员训练模板/防伤负荷 (Doc 86)"
+workflow_stages_covered:
+  - workflow_stage_04_test_generation
+  - workflow_stage_07_test_execution
+roles:
+  producer_role: decision_architecture
+  executor_role: execution
+  reviewer_role: independent_review
+  role_separation_required: true
+
+upstream_reference:
+  doc85: "08_Domain_Applications/Antigravity_GM_Engine/docs/85_PLAYER_TENDENCIES_FULL_DIMENSIONAL_CALIBRATION_STANDARD.md"
+  doc86: "08_Domain_Applications/Antigravity_GM_Engine/docs/86_PLAYER_TRAINING_TEMPLATES_AND_LOAD_MANAGEMENT_STANDARD.md"
+
+third_party_evidence_sources:
+  E1_roster_db:
+    path: "C:\\nba2k22\\saves\\MyLEAGUE0005\\league_state.sqlite"
+    rule: "依据最新快照解码球员 DOB(0x6E..0x70) 真实年龄、0xF9 位置、控球与投射属性。"
+  E2_exports_and_ram:
+    exports_pattern: "C:\\nba2k22\\exports\\*tendencies_training_execution*"
+    live_process: "NBA2K22.exe"
+
+frozen_tests:
+  - id: TEST-TT-01-FOUL-SAFETY-CEILING
+    severity: blocker
+    description: "Doc 85 铁律 5：全联盟所有球员 Foul (0x4B8) <= 50 且 Hard Foul (0x4B9) <= 35，严禁犯规倾向爆表导致日历模拟早退。"
+    invalidate_target: workflow_stage_06_execution
+  - id: TEST-TT-02-DRIBBLE-GATE-AND-ROLL-POP-BOUNDS
+    severity: blocker
+    description: "Doc 85 铁律 2/4：年龄 >24 且控球 <60 的传统内线 8 项花式运球 (0x48D..0x494) <= 5 且 No Move (0x495) >= 90；内线 Roll vs Pop (0x49B) 严格收敛于 [15, 85]（严禁 0/100 极端值）。"
+    invalidate_target: workflow_stage_05_step_decomposition
+  - id: TEST-TT-03-STAR-GRAVITY-AND-OFFSET-PRECISION
+    severity: blocker
+    description: "核心球星 Shot (0x458) 与 Touches (0x499) 与战术核心顺位一致；实机与 SQLite 同步 99 字节 (1112..1210) 100% 吻合。"
+    invalidate_target: workflow_stage_06_execution
+  - id: TEST-TT-04-TRAINING-AGE-LOAD-AND-B2B-LOCK
+    severity: blocker
+    description: "Doc 86 铁律：凡存在原生训练槽 (pid ∈ training_map) 的球员须满足 age<=25 -> intensity==3 (Medium), age>=26 -> intensity==2 (Low), is_intensity_overriden==1；全联盟 30 队 team_training+0x54 bit4 & bit5 必须为 1。"
+    invalidate_target: workflow_stage_06_execution
+
+executable_command:
+  static: "python 08_Domain_Applications/Antigravity_GM_Engine/scripts/audit_workflow_deliverables.py --task tendencies_training --season <SEASON>"
+  live: "python 08_Domain_Applications/Antigravity_GM_Engine/scripts/audit_workflow_deliverables.py --task tendencies_training --season <SEASON> --live"
+
+verdict_contract:
+  allowed_values: [PASS, PASS_WITH_NON_BLOCKING_NOTES, FIX_REQUIRED, REJECT]

@@ -1,0 +1,45 @@
+schema_version: citystate.domain.audit_task.v1
+task_id: TASK-AUDIT-OFFSEASON-AND-DRAFT-V1
+target_business_task: "休赛期双轨历史线交易签约与历史选秀名单注入 (Doc 44/45 & Doc 95)"
+workflow_stages_covered:
+  - workflow_stage_04_test_generation
+  - workflow_stage_07_test_execution
+roles:
+  producer_role: decision_architecture
+  executor_role: execution
+  reviewer_role: independent_review
+  role_separation_required: true
+
+upstream_reference:
+  offseason_sop: "08_Domain_Applications/Antigravity_GM_Engine/docs/HISTORICAL_OFFSEASON_DUAL_TIMELINE_SOP_V1.md"
+  draft_sop: "08_Domain_Applications/Antigravity_GM_Engine/docs/41_HISTORICAL_DRAFT_CLASS_NATIVE_EXECUTION_SOP.md"
+  peak_age_doc: "08_Domain_Applications/Antigravity_GM_Engine/docs/95_PLAYER_PEAK_AGE_CALIBRATION_STANDARD_AND_SOP.md"
+
+third_party_evidence_sources:
+  E1_roster_db:
+    path: "C:\\nba2k22\\saves\\MyLEAGUE0005\\league_state.sqlite"
+    rule: "核对最新快照球员归属、0x88/0x90/0xF4 指针完整性与 0x072 巅峰年龄位域。"
+  E2_receipts_and_specs:
+    offseason_dir: "08_Domain_Applications/Antigravity_GM_Engine/database/offseason/"
+    live_process: "NBA2K22.exe"
+
+frozen_tests:
+  - id: TEST-OD-01-IMMUTABLE-ANCHORS-INTACT
+    severity: reject
+    description: "全联盟与新秀球员底层三不动基石必须完好：0xF4 UniqueId != 0（且在改写前后未漂移），0x88 HeadMorph 与 0x90 Appearance 堆指针未被破坏。"
+    invalidate_target: workflow_stage_06_execution
+  - id: TEST-OD-02-PEAK-AGE-BITFIELD-BOUNDS
+    severity: blocker
+    description: "PLAYER+0x072 (uint16) 保留低 4 位标志，且 21 <= PEAKSTART < PEAKEND <= 42、PEAKEND - PEAKSTART >= 4。"
+    invalidate_target: workflow_stage_06_execution
+  - id: TEST-OD-03-ROSTER-ALIGNMENT-AND-MIN-COUNT
+    severity: blocker
+    description: "休赛期双轨交易/签约回执中全部目标球星（如 Ewing->NYK, Kyrie->DAL, Sabonis->POR）在最新快照团队归属 100% 命中，且 30 队有效在队人数合法（>=11 人，无幽灵空队）。"
+    invalidate_target: workflow_stage_06_execution
+
+executable_command:
+  static: "python 08_Domain_Applications/Antigravity_GM_Engine/scripts/audit_workflow_deliverables.py --task offseason_draft --season <SEASON>"
+  live: "python 08_Domain_Applications/Antigravity_GM_Engine/scripts/audit_workflow_deliverables.py --task offseason_draft --season <SEASON> --live"
+
+verdict_contract:
+  allowed_values: [PASS, PASS_WITH_NON_BLOCKING_NOTES, FIX_REQUIRED, REJECT]

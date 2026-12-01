@@ -1,0 +1,48 @@
+schema_version: citystate.domain.audit_task.v1
+task_id: TASK-AUDIT-INTANGIBLES-ROTATION-V1
+target_business_task: "无形资产 (Intangibles) 阶梯赋权与轮换出场时间平衡"
+workflow_stages_covered:
+  - workflow_stage_04_test_generation
+  - workflow_stage_07_test_execution
+roles:
+  producer_role: decision_architecture
+  executor_role: execution
+  reviewer_role: independent_review
+  role_separation_required: true
+
+upstream_reference:
+  sop: "08_Domain_Applications/Antigravity_GM_Engine/docs/97_TEAM_PLAYBOOK_AND_TACTICAL_DESIGN_TASK_SOP.md"
+  audit_standard: "08_Domain_Applications/Antigravity_GM_Engine/docs/99_WORKFLOW_AUDIT_AND_TEST_GATES_STANDARD.md"
+
+third_party_evidence_sources:
+  E1_roster_db:
+    path: "C:\\nba2k22\\saves\\MyLEAGUE0005\\league_state.sqlite"
+    rule: "读取目标赛季最新快照真实球员属性（3PT、外防/横移）与 player_monthly_stats 实测出场时间。"
+  E2_exports_and_ram:
+    exports_pattern: "C:\\nba2k22\\exports\\*intangibles_execution*"
+    live_process: "NBA2K22.exe"
+
+frozen_tests:
+  - id: TEST-INT-01-RANGE-AND-DIVISIBILITY
+    severity: reject
+    description: "所有在队球员 PLAYER+1088 (0x440) 解码后必须满足 Intangibles ∈ [25, 99]（raw ∈ [0, 222] 且为 3 的倍数）。"
+    invalidate_target: workflow_stage_06_execution
+  - id: TEST-INT-02-NO-ARRAY-SLOT-MISCLASSIFICATION
+    severity: blocker
+    description: "严禁直接用 2K 底层数组索引 `roster_slot < 5` 充当首发或 `5..7` 充当主要轮换；高战力真核/真首发（例如处于 slot 8/11/13 的 OG/DiVincenzo/Ewing 或 Brunson）不得被误标为 Deep Bench (<=28) 而低顺位边缘球员反被标成 Starter (82)。"
+    invalidate_target: workflow_stage_05_step_decomposition
+  - id: TEST-INT-03-TIER-MONOTONICITY-AND-DEFENSIVE-GUARDRAIL
+    severity: blocker
+    description: "Core 1..3 >= Starter >= 6th-7th >= Bench >= Deep Bench 单调递减；外防/横移 < 65 的明显防守短板替补不得高于主力档。"
+    invalidate_target: workflow_stage_03_result_modeling
+  - id: TEST-INT-04-RAM-SQLITE-DUAL-SYNC
+    severity: blocker
+    description: "实机内存 PLAYER+1088 与 SQLite 最新快照 player_source_details.raw_struct[1088] 及导出 receipt 必须 100% 一致，且不得因未保存后重采集（如 M02_DEC 中 Brunson 保持 25）而遗留半同步状态。"
+    invalidate_target: workflow_stage_06_execution
+
+executable_command:
+  static: "python 08_Domain_Applications/Antigravity_GM_Engine/scripts/audit_workflow_deliverables.py --task intangibles --season <SEASON>"
+  live: "python 08_Domain_Applications/Antigravity_GM_Engine/scripts/audit_workflow_deliverables.py --task intangibles --season <SEASON> --live"
+
+verdict_contract:
+  allowed_values: [PASS, PASS_WITH_NON_BLOCKING_NOTES, FIX_REQUIRED, REJECT]

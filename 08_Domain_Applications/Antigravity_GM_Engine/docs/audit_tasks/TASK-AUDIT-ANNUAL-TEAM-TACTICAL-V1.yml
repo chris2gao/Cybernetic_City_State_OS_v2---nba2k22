@@ -1,0 +1,68 @@
+schema_version: citystate.domain.audit_task.v1
+task_id: TASK-AUDIT-ANNUAL-TEAM-TACTICAL-V1
+target_business_task: "年度单队战术体系与手册设计及 Phase 2 REA 注入 (Doc 97)"
+workflow_stages_covered:
+  - workflow_stage_04_test_generation
+  - workflow_stage_07_test_execution
+roles:
+  producer_role: decision_architecture
+  executor_role: execution
+  reviewer_role: independent_review
+  role_separation_required: true
+
+upstream_reference:
+  sop: "08_Domain_Applications/Antigravity_GM_Engine/docs/97_TEAM_PLAYBOOK_AND_TACTICAL_DESIGN_TASK_SOP.md"
+  audit_standard: "08_Domain_Applications/Antigravity_GM_Engine/docs/99_WORKFLOW_AUDIT_AND_TEST_GATES_STANDARD.md"
+
+third_party_evidence_sources:
+  E1_roster_db:
+    path: "C:\\nba2k22\\saves\\MyLEAGUE0005\\league_state.sqlite"
+    rule: "必须动态解析目标赛季最新的 monthly_snapshots 记录（例如 2023-2024_M02_DEC），从 raw_struct[0x00:0x50] 解码完整 UTF-16LE 姓名，并结合 raw[0xF9] 位置编码与完整属性评分校验。"
+  E2_play_catalog:
+    path: "08_Domain_Applications/Antigravity_GM_Engine/web_gm/knowledge/plays/native_plays_complete_catalog_v1.json"
+    rule: "独立核算所有战术的 in_ui_playbook_pool、native_category_id、native_crc 与 PlayType 枚举。"
+  E3_phase2_exports_and_ram:
+    exports_pattern: "C:\\nba2k22\\exports\\*tactical_phase2*"
+    live_process: "NBA2K22.exe"
+
+frozen_tests:
+  - id: TEST-TAC-01-MANIFEST-COMPLETENESS
+    severity: blocker
+    description: "目标赛季 docs/tactical_designs_<SEASON>/ 必须精确包含 30 支球队报告，无遗漏、无散落。"
+    invalidate_target: workflow_stage_03_result_modeling
+  - id: TEST-TAC-02-SNAPSHOT-FRESHNESS
+    severity: blocker
+    description: "报告声明的基准 snapshot_id 必须等于 SQLite 中该赛季最新已采集快照（如重构布伦森后的 2023-2024_M02_DEC），禁止停留在过期快照。"
+    invalidate_target: workflow_stage_02_information_collection
+  - id: TEST-TAC-03-STARTER-UNIQUENESS
+    severity: blocker
+    description: "Section 1.1 首发 PG/SG/SF/PF/C 必须对应 5 名互不重复的真实在队球员（严禁出现 SF 与 C 为同一人如 OG Anunoby 重复占槽），且在库完整姓名精确匹配（禁止截断名）。"
+    invalidate_target: workflow_stage_03_result_modeling
+  - id: TEST-TAC-04-REALISTIC-CORE-RANKING
+    severity: warning
+    description: "第一核心/第二核心及首发 5 人必须由真实在队攻防核心构成，不能因缺失内线/全能指标的错误启发式算法把替补或低顺位球员推作第一核心。"
+    invalidate_target: workflow_stage_03_result_modeling
+  - id: TEST-TAC-05-INDEPENDENT-SPACING-RECALC
+    severity: blocker
+    description: "按 E2 战术目录独立重算 Regular+Bench 槽位真实 Cat 14(3PT)+Cat 4(外弹) 占比：Pace & Space / Seven Seconds / Perimeter Centric 必须 >= 35%，且严禁在实测 < 35% 时在 Section 1.3 伪造写为 PASS 达标。"
+    invalidate_target: workflow_stage_03_result_modeling
+  - id: TEST-TAC-06-CROSS-SECTION-PLAYER-CONSISTENCY
+    severity: blocker
+    description: "Section 1 核心与先发、Section 2 个人战术池、Section 4 槽位说明中点名的球员以及 Section 5 PlayType 列表，均须为本队本季在队真实球员，严禁残留往季已离队球员或遗漏当季真实核心。"
+    invalidate_target: workflow_stage_03_result_modeling
+  - id: TEST-TAC-07-PLAYBOOK-AND-PLAYTYPE-VALIDITY
+    severity: reject
+    description: "68 槽 Regular(0..29)+Bench(30..49) 须 in_ui_playbook_pool==true、Slots 36..39 具容灾等价映射、PlayType 严格属于 [0..14] 绝无 15、30 队独占 PlaybookID (0..29) 无重复、ActiveSystem ∈ [0..7]、RunPlayTendency ∈ [65..80]。"
+    invalidate_target: workflow_stage_06_execution
+  - id: TEST-TAC-08-REA-AND-LIVE-MEMORY-CONSISTENCY
+    severity: blocker
+    description: "导出目录 <TEAM>_spec.json 须与报告 Section 4/5 及 COACHDATA/Playbook 实机内存回读一致（不可残留 0 值或被原版覆盖）。"
+    invalidate_target: workflow_stage_06_execution
+
+executable_command:
+  static: "python 08_Domain_Applications/Antigravity_GM_Engine/scripts/audit_workflow_deliverables.py --task tactical --season <SEASON>"
+  live: "python 08_Domain_Applications/Antigravity_GM_Engine/scripts/audit_workflow_deliverables.py --task tactical --season <SEASON> --live"
+
+verdict_contract:
+  allowed_values: [PASS, PASS_WITH_NON_BLOCKING_NOTES, FIX_REQUIRED, REJECT]
+  rule: "存在任何 severity=blocker 失败必须判 FIX_REQUIRED 并退回对应 invalidate_target；存在 severity=reject 必须判 REJECT。"
