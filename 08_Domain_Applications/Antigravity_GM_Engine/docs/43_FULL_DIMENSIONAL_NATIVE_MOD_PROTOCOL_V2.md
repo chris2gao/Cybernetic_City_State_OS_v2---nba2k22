@@ -65,25 +65,27 @@
 | 字段名称 | 偏移 (十进制) | 偏移 (十六进制) | 数据类型 / 位域 | 取值范围 | 业务含义与说明 |
 | :--- | :---: | :---: | :---: | :---: | :--- |
 | **Is Play Initiator** | 362 | `0x16A` | `uint8` | `0` 或 `1` | 战术发起者标志 (`1`=拥有控球发起权，`0`=终结者) |
-| **Play Type Slot 1** | 360 | `0x168` | 低 4 位 (`& 0x0F`) | `0 ~ 15` | 第一主打战术类型 (枚举见下表) |
-| **Play Type Slot 2** | 360 | `0x168` | 高 4 位 (`>> 4`) | `0 ~ 15` | 第二战术类型 |
-| **Play Type Slot 3** | 361 | `0x169` | 低 4 位 (`& 0x0F`) | `0 ~ 15` | 第三战术类型 |
-| **Play Type Slot 4** | 361 | `0x169` | 高 4 位 (`>> 4`) | `0 ~ 15` | 第四战术类型 |
+| **Play Type Slot 1** | 360 | `0x168` | 低 4 位 (`& 0x0F`) | `0 ~ 14` | 第一主打战术类型 (枚举见下表；严禁写 `15`) |
+| **Play Type Slot 2** | 360 | `0x168` | 高 4 位 (`>> 4`) | `0 ~ 14` | 第二战术类型 |
+| **Play Type Slot 3** | 361 | `0x169` | 低 4 位 (`& 0x0F`) | `0 ~ 14` | 第三战术类型 |
+| **Play Type Slot 4** | 361 | `0x169` | 高 4 位 (`>> 4`) | `0 ~ 14` | 第四战术类型 |
 
-**战术类型枚举表 (`Play Types Enum`)**:
+**战术类型枚举表 (`Play Types Enum`，2026-12 实机真值校准)**:
 - `0`: NONE (无)
 - `1`: ISOLATION (单打)
 - `2`: ISOLATION_POINT (控卫单打)
 - `3`: ISOLATION_WING (侧翼单打)
 - `4`: PR_BALL_HANDLER (挡拆持球人)
+- `5`: PR_POINT / `6`: PR_WING (挡拆外线配合)
 - `7`: PR_ROLL_MAN (挡拆下顺人)
 - `8`: POST_UP_LOW (低位背身)
 - `9`: POST_UP_HIGH (高位背身)
+- `10`: GUARD_POST_UP (后卫背身)
 - `11`: CUTTER (空切拉开)
 - `12`: HANDOFF_RECEIVER (手递手接球人)
 - `13`: HANDOFF_PASSER (手递手传球人)
-- `14`: MID_RANGE (中距离战术)
-- `15`: THREE_POINT (三分定点/无球跑位战术)
+- `14`: THREE_POINT (三分定点/外线无球投篮真值 — **实机唯一有效三分枚举**)
+- `15`: **INVALID / FORBIDDEN**（实机 UI 显示为空/无效，**严禁写入**）
 
 ### 维度 4：攻防重点、模拟侧重与防守对位 (POE & Simulated Gameplan Focus)
 目标结构体：比赛策略数据块 `GAMEPLAN`（步长 880 字节 / `0x370`）
@@ -485,11 +487,13 @@ flowchart TD
      - 91 全明星领袖 (如瓦格纳) $\rightarrow val\_raw = 198$
      - 90 核心主力 (如贝恩、格林) $\rightarrow val\_raw = 195$
      - 88 优质新星 (如阿夫迪亚、怀特、托马斯、克拉克斯顿等) $\rightarrow val\_raw = 189$
-   - **防守犯规倾向红线 (Foul Tendency <= 50)**：防守犯规倾向字段（`foul` / `foul_tendency`，Offset 1289）写入前强制执行断言：`val_raw <= 50`。超过 50 强制阻断拒绝写入（例如将申京未调校前的 78 犯规暴力压降至 34，彻底杜绝实机模拟 6 犯下场）。
+   - **防守犯规倾向红线 (Foul Tendency <= 50)**：常规犯规倾向字段（`foul` / `FOUL_TENDENCY`，**Offset 1209 / `0x4B9`**）写入前强制执行断言：`val_raw <= 50`；凶狠犯规（`HARD_FOUL_TENDENCY`，**Offset 1210 / `0x4BA`**）<= 35。（注：`Offset 1208 / 0x4B8` 为 `BLOCK_SHOT_TENDENCY` 盖帽倾向，切勿混淆误压）。
 6. **严格单队顺序批处理与即时 CAS 回读核验 (Sequential Execution & CAS)**：
-   - 必须按球队编号顺序（`00_PHI` 至 `31_CHA` 共 30 队）单文件顺序执行，执行完一队并完全核验成功后，方可进入下一队；
+   - 必须按球队编号顺序（`00_PHI` 至 `31_CHA` 共 30 队，或季后赛 16 强名单）单文件顺序执行，执行完一队并完全核验成功后，方可进入下一队；
    - 每个写操作必须紧随 `ReadProcessMemory` 原生回读断言（`read_val == val_raw`）；
    - 单队执行完成输出分队执行回执至 `receipts/{team}_receipt.json`，全部完成后输出 master 汇总回执。
+7. **独立审核与证据驱动冻结测试门禁 (Workflow Audit Gate - 2026-12 新增)**：
+   - 任何批量生成与实机注入完成后，必须运行 [audit_workflow_deliverables.py](file:///e:/workspace/Cybernetic_City_State_OS_v2%20-%20nba2k22/08_Domain_Applications/Antigravity_GM_Engine/scripts/audit_workflow_deliverables.py) 对照第三方权威证据（最新 SQLite 快照 + 原生字典 + 实机 RAM）执行独立审核（见 [99_WORKFLOW_AUDIT_AND_TEST_GATES_STANDARD.md](file:///e:/workspace/Cybernetic_City_State_OS_v2%20-%20nba2k22/08_Domain_Applications/Antigravity_GM_Engine/docs/99_WORKFLOW_AUDIT_AND_TEST_GATES_STANDARD.md)），只有裁决为 `PASS` 或 `PASS_WITH_NON_BLOCKING_NOTES` 方可归档结案。
 
 ---
 

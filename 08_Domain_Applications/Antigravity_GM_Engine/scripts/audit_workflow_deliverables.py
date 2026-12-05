@@ -287,10 +287,17 @@ def audit_tactical_task(
     exports_dir: Optional[Path],
     findings: List[Dict[str, Any]],
     team_filter: Optional[str] = None,
+    phase: str = "regular",
+    playoff_teams_list: Optional[List[str]] = None,
 ) -> Dict[str, Any]:
     s_under = season_under(season)
-    target_teams = [team_filter.upper()] if team_filter else sorted(ALL_30_TEAMS)
-    summary = {"checked_teams": 0, "duplicate_starter_teams": [], "spacing_mismatch_teams": [], "stale_snapshot_teams": []}
+    if team_filter:
+        target_teams = [team_filter.upper()]
+    elif phase == "playoffs" and playoff_teams_list:
+        target_teams = sorted(playoff_teams_list)
+    else:
+        target_teams = sorted(ALL_30_TEAMS)
+    summary = {"checked_teams": 0, "phase": phase, "duplicate_starter_teams": [], "spacing_mismatch_teams": [], "stale_snapshot_teams": []}
 
     if not reports_dir.exists():
         add_finding(
@@ -321,6 +328,11 @@ def audit_tactical_task(
                     findings, "tactical", "TEST-TAC-01-MANIFEST-COMPLETENESS", "blocker", abbr,
                     f"缺失标准章节: {sec}", "workflow_stage_03_result_modeling"
                 )
+        if phase == "playoffs" and "### 1.0 本季实测上场球员数据表现与轮换效率诊断" not in doc:
+            add_finding(
+                findings, "tactical", "TEST-TAC-01-MANIFEST-COMPLETENESS", "blocker", abbr,
+                "季后赛报告缺失 Step 0《本季实测上场球员数据表现与轮换效率诊断》章节", "workflow_stage_02_information_collection"
+            )
 
         # TEST-TAC-02: Snapshot freshness
         m_snap = re.search(r"数据基准\*\*[:：]\s*`([^`]+)`", doc)
@@ -852,6 +864,7 @@ def main() -> int:
         help="Target task family to audit",
     )
     parser.add_argument("--season", default="2023_2024", help="Season identifier (e.g. 2023_2024)")
+    parser.add_argument("--phase", choices=["regular", "playoffs"], default="regular", help="Season phase (regular=30 teams, playoffs=16 teams)")
     parser.add_argument("--team", default=None, help="Optional single team abbreviation (e.g. NYK)")
     parser.add_argument("--live", action="store_true", help="Include live NBA2K22.exe RAM audit")
     parser.add_argument("--db-path", default=str(DEFAULT_DB_PATH))
@@ -862,7 +875,13 @@ def main() -> int:
 
     db_path = Path(args.db_path)
     exports_root = Path(args.exports_root)
-    reports_dir = Path(args.reports_dir) if args.reports_dir else (ENGINE_ROOT / "docs" / f"tactical_designs_{season_under(args.season)}")
+    default_dir_name = f"tactical_designs_{season_under(args.season)}_playoffs" if args.phase == "playoffs" else f"tactical_designs_{season_under(args.season)}"
+    reports_dir = Path(args.reports_dir) if args.reports_dir else (ENGINE_ROOT / "docs" / default_dir_name)
+
+    playoff_teams_list = None
+    if args.phase == "playoffs" and (reports_dir / "PLAYOFFS_16_TEAMS_MANIFEST.json").exists():
+        mf = json.loads((reports_dir / "PLAYOFFS_16_TEAMS_MANIFEST.json").read_text(encoding="utf-8"))
+        playoff_teams_list = list(mf.get("teams", {}).keys())
 
     if not db_path.exists():
         print(f"[ERROR] Authoritative DB not found: {db_path}")
@@ -886,7 +905,8 @@ def main() -> int:
     if args.task in ("all", "tactical"):
         tac_exp = find_latest_export_dir(exports_root, "season3", "tactical_phase2")
         task_summaries["tactical"] = audit_tactical_task(
-            args.season, rosters, latest_snapshot_id, catalog, reports_dir, tac_exp, findings, args.team
+            args.season, rosters, latest_snapshot_id, catalog, reports_dir, tac_exp, findings, args.team,
+            phase=args.phase, playoff_teams_list=playoff_teams_list
         )
 
     if args.task in ("all", "sim_focus"):

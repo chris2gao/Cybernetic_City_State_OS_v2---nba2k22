@@ -43,14 +43,14 @@ def read_player_name(mem: GameMemory, p_addr: int) -> str:
     return f"{first} {last}".strip()
 
 
-def inject_all_30_teams(commit: bool = False):
+def inject_all_30_teams(commit: bool = False, spec_dir: Path = SPEC_DIR):
     print("=" * 90)
-    print("NBA 2K22 SEASON 3 (2023-2024) 30-TEAM FULL-DIMENSIONAL TACTICAL INJECTOR")
+    print("NBA 2K22 SEASON 3 (2023-2024) FULL-DIMENSIONAL TACTICAL INJECTOR")
     print("=" * 90)
     print(f"[*] 执行模式: {'【正式热写入 COMMIT】' if commit else '【预览模式 DRY-RUN】'}")
-    print(f"[*] 规格来源: {SPEC_DIR}")
+    print(f"[*] 规格来源: {spec_dir}")
 
-    manifest_path = SPEC_DIR / "manifest.json"
+    manifest_path = spec_dir / "manifest.json"
     if not manifest_path.exists():
         raise FileNotFoundError(f"未找到 manifest: {manifest_path}")
 
@@ -100,7 +100,7 @@ def inject_all_30_teams(commit: bool = False):
         tid = item["team_id"]
         pb_enum = item["playbook_enum_id"]
 
-        spec_file = SPEC_DIR / f"{team}_spec.json"
+        spec_file = spec_dir / f"{team}_spec.json"
         spec = json.loads(spec_file.read_text(encoding="utf-8"))
 
         book = next(b for b in loc.playbooks if b["enum_id"] == pb_enum)
@@ -268,7 +268,7 @@ def inject_all_30_teams(commit: bool = False):
     receipt["aggregate_stats"]["total_initiator_written"] = total_init_writes
     receipt["aggregate_stats"]["total_playtypes_written"] = total_pt_writes
 
-    out_receipt_path = SPEC_DIR / "30_TEAMS_SEASON3_TACTICAL_INJECTION_RECEIPT.json"
+    out_receipt_path = spec_dir / "SEASON3_TACTICAL_INJECTION_RECEIPT.json"
     out_receipt_path.write_text(json.dumps(receipt, ensure_ascii=False, indent=2), encoding="utf-8")
 
     print("=" * 90)
@@ -288,7 +288,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--commit", action="store_true", help="Execute real memory write")
     parser.add_argument("--dry-run", action="store_true", help="Preview modifications only")
+    parser.add_argument("--spec-dir", default=str(SPEC_DIR), help="Override spec directory")
     args = parser.parse_args()
 
     commit = args.commit and not args.dry_run
-    inject_all_30_teams(commit=commit)
+    inject_all_30_teams(commit=commit, spec_dir=Path(args.spec_dir))

@@ -2,7 +2,7 @@
 
 > **文档标识**: `MEMORY-ROLE-DATA-ANALYSIS-DECISION-V1`  
 > **机制归属**: City-State OS 离线任务连续性机制 (`01_os/03_mechanisms/context_management/prms/TASK_CONTINUITY.md`)  
-> **更新时间**: 2026-12-01  
+> **更新时间**: 2026-12-04  
 > **核心作用**: 跨会话、跨窗口持久化保留本角色在历次重大任务中沉淀的高价值经验、事故教训、业务裁决与事实资产，确保新窗口无需依赖滚动聊天记录即可瞬间恢复“老兵”记忆。
 
 ---
@@ -263,3 +263,4 @@
   - 确立权威标准：[99_WORKFLOW_AUDIT_AND_TEST_GATES_STANDARD.md](file:///e:/workspace/Cybernetic_City_State_OS_v2%20-%20nba2k22/08_Domain_Applications/Antigravity_GM_Engine/docs/99_WORKFLOW_AUDIT_AND_TEST_GATES_STANDARD.md) 与 5 份配套审核任务包（`docs/audit_tasks/TASK-AUDIT-*.yml`）；
   - 落地第三方证据校验引擎：[audit_workflow_deliverables.py](file:///e:/workspace/Cybernetic_City_State_OS_v2%20-%20nba2k22/08_Domain_Applications/Antigravity_GM_Engine/scripts/audit_workflow_deliverables.py) 与离线单元测试 [test_workflow_audit_gates.py](file:///e:/workspace/Cybernetic_City_State_OS_v2%20-%20nba2k22/08_Domain_Applications/Antigravity_GM_Engine/tests/test_workflow_audit_gates.py)；
   - **严格遵循**：测试只能由最新 SQLite 快照 + 原生目录 + 实机 RAM 等第三方证据推导；任何任务收尾前必须运行对应审核任务且 verdict 达到 `PASS` / `PASS_WITH_NON_BLOCKING_NOTES`，若返回 `FIX_REQUIRED` / `REJECT` 必须触发 `invalidate_upstream` 退回重修，绝不允许带病关闭任务。
+  - **季后赛 16 强深化与上场球员数据研究阶段（2026-12-04 新增）**：每个赛季常规赛结束进入季后赛时，触发季后赛 16 强单队战术优化任务（`docs/tactical_designs_<SEASON>_playoffs/`），并前置强制执行 **Step 0 上场球员实测数据研究阶段**（依据 `player_monthly_stats` 实测 `GP/MPG/PPG/RPG/APG/FG%/3P%` 剔除未上场球员、紧缩 9 人季后赛轮换），同步修订接口文档 [43_FULL_DIMENSIONAL_NATIVE_MOD_PROTOCOL_V2.md](file:///e:/workspace/Cybernetic_City_State_OS_v2%20-%20nba2k22/08_Domain_Applications/Antigravity_GM_Engine/docs/43_FULL_DIMENSIONAL_NATIVE_MOD_PROTOCOL_V2.md) 中 `PlayType 14=3PT (禁15)` 与 `Foul=Offset 1209 (0x4B9)` 真值。

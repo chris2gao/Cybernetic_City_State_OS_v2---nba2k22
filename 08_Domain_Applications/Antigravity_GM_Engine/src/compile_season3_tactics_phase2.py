@@ -257,8 +257,24 @@ def parse_report_to_spec(team: str, report_path: Path, team_id: int, coach_vals:
 
 
 def main():
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--phase", choices=["regular", "playoffs"], default="regular")
+    args = parser.parse_args()
+
+    if args.phase == "playoffs":
+        reports_dir = ROOT / "docs" / "tactical_designs_2023_2024_playoffs"
+        out_dir = Path(r"C:\nba2k22\exports\20261204_season3_playoffs_tactical_phase2")
+        out_dir.mkdir(parents=True, exist_ok=True)
+        mf_path = reports_dir / "PLAYOFFS_16_TEAMS_MANIFEST.json"
+        target_teams = sorted(json.loads(mf_path.read_text(encoding="utf-8"))["teams"].keys())
+    else:
+        reports_dir = REPORTS_DIR
+        out_dir = OUT_DIR
+        target_teams = sorted(EXCLUSIVE_PLAYBOOK_ENUM.keys())
+
     print("=" * 80)
-    print("NBA 2K22 SEASON 3 (2023-2024) 30-TEAM PHASE 2 DETERMINISTIC COMPILER")
+    print(f"NBA 2K22 SEASON 3 (2023-2024) {len(target_teams)}-TEAM PHASE 2 DETERMINISTIC COMPILER ({args.phase.upper()})")
     print("=" * 80)
 
     cat = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
@@ -268,8 +284,8 @@ def main():
     manifest = []
     used_playbooks = set()
 
-    for team in sorted(EXCLUSIVE_PLAYBOOK_ENUM.keys()):
-        rep_path = REPORTS_DIR / f"{team}_2023_2024_TACTICAL_DESIGN_REPORT.md"
+    for team in target_teams:
+        rep_path = reports_dir / f"{team}_2023_2024_TACTICAL_DESIGN_REPORT.md"
         assert rep_path.exists(), f"Missing report for {team} at {rep_path}"
 
         tid = teams[team][0]
@@ -280,7 +296,7 @@ def main():
         assert pb_enum not in used_playbooks, f"Duplicate Playbook enum_id {pb_enum} for team {team}!"
         used_playbooks.add(pb_enum)
 
-        out_spec_path = OUT_DIR / f"{team}_spec.json"
+        out_spec_path = out_dir / f"{team}_spec.json"
         out_spec_path.write_text(json.dumps(spec, ensure_ascii=False, indent=2), encoding="utf-8")
 
         manifest.append({
@@ -295,11 +311,11 @@ def main():
         })
         print(f"[OK] {team:<4} (ID {tid:02d}) -> Playbook {pb_enum:02d} | Plays: {spec['stats']['reg_bench_count']}+{spec['stats']['endgame_count']}+{spec['stats']['favorite_count']} | Players: {spec['stats']['player_count']}")
 
-    assert len(used_playbooks) == 30, f"Expected 30 unique playbooks, got {len(used_playbooks)}"
-    manifest_path = OUT_DIR / "manifest.json"
+    assert len(used_playbooks) == len(target_teams), f"Expected {len(target_teams)} unique playbooks, got {len(used_playbooks)}"
+    manifest_path = out_dir / "manifest.json"
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     print("=" * 80)
-    print(f"SUCCESS: 30 teams compiled to {OUT_DIR}")
+    print(f"SUCCESS: {len(target_teams)} teams compiled to {out_dir}")
     print(f"Manifest written to: {manifest_path}")
     print("=" * 80)
 
