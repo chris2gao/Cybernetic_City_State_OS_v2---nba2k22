@@ -91,17 +91,18 @@ def rating_to_raw(rating: int) -> int:
     return min(255, max(0, int((rating - 25) * 3)))
 
 
-def patch_raw_struct(orig_raw: bytes, spec: Dict[str, Any], draft_year: int) -> bytes:
+def patch_raw_struct(orig_raw: bytes, spec: Dict[str, Any], engine_year: int) -> bytes:
     """对 1,264 字节结构体执行内存级安全装配"""
     raw_ba = bytearray(orig_raw) if (orig_raw and len(orig_raw) >= STRIDE) else bytearray(STRIDE)
     slot_id = spec.get("slot_id", 0)
-    is_official_slot = (slot_id in range(590, 596) and draft_year == 1984)
+    is_official_slot = bool(spec.get("is_official", slot_id in range(590, 596) and engine_year == 1984))
+    is_mudman_purified = bool(spec.get("is_mudman_purified", False))
 
-    # 1. 选秀年份 (权威 0x179 偏移量!)
-    yr_val = draft_year if draft_year else int(spec.get("draft_year", 1984))
+    # 1. 选秀年份 (权威 0x179 偏移量，兼容现代休赛期引擎年份!)
+    yr_val = engine_year if engine_year else int(spec.get("draft_year_engine_slot", spec.get("draft_year", 1984)))
     raw_ba[OFF_DRAFT_YEAR] = (yr_val - 1900) & 0xFF
 
-    if not is_official_slot:
+    if not is_official_slot and not is_mudman_purified:
         # === A. 泥人槽位全量身份与外观指针保护 ===
         # 姓名 (UTF-16LE, 40 字节填充)
         fn_bytes = spec["first_name"].encode("utf-16le").ljust(40, b"\x00")[:40]
@@ -111,10 +112,6 @@ def patch_raw_struct(orig_raw: bytes, spec: Dict[str, Any], draft_year: int) -> 
 
         # 面补 ID (uint16)
         struct.pack_into("<H", raw_ba, OFF_FACE_ID, int(spec["face_id"]))
-
-        # 位置 (3 bits: 0=PG, 1=SG, 2=SF, 3=PF, 4=C)
-        pos_idx = int(spec.get("position", 2)) & 0x07
-        raw_ba[OFF_POSITION] = (raw_ba[OFF_POSITION] & 0xF8) | pos_idx
 
         # 签名动画 ID (uint32 at 0xE8)
         sig_id = spec.get("signature_id")
@@ -135,40 +132,43 @@ def patch_raw_struct(orig_raw: bytes, spec: Dict[str, Any], draft_year: int) -> 
             if len(pers_bytes) == 10:
                 raw_ba[OFF_PERSONALITY:OFF_PERSONALITY + 10] = pers_bytes
 
-        # 泥人技能等级徽章纯净化与目标徽章写入
-        if BADGE_FIELDS_MAP:
-            # 先清零所有 LEVEL 等级徽章 (保留 BOOLEAN 性格位)
-            for b_meta in BADGE_FIELDS_MAP.values():
-                if b_meta.get("kind") == "LEVEL":
-                    off = b_meta["offset"]
-                    w = b_meta["width"]
-                    s = b_meta["start_bit"]
-                    if off < STRIDE:
-                        mask = ((1 << w) - 1) << s
-                        raw_ba[off] &= ~mask
+    # 位置 (3 bits: 0=PG, 1=SG, 2=SF, 3=PF, 4=C) - 允许修正官方球星错误位置(如Ron Harper PG->SG)
+    if "position" in spec and spec["position"] is not None:
+        pos_idx = int(spec["position"]) & 0x07
+        raw_ba[OFF_POSITION] = (raw_ba[OFF_POSITION] & 0xF8) | pos_idx
 
-            # 写入目标等级徽章
-            badges = spec.get("badges", {})
-            for b_name, b_level in badges.items():
-                if b_name == "FastbreakFinisher": b_name = "Downhill"
-                elif b_name == "PogoStick": b_name = "Pogostick"
-                if b_name in BADGE_FIELDS_MAP:
-                    meta = BADGE_FIELDS_MAP[b_name]
-                    off = meta["offset"]
-                    w = meta["width"]
-                    s = meta["start_bit"]
-                    if off < STRIDE:
-                        val = int(b_level) & ((1 << w) - 1)
-                        mask = ((1 << w) - 1) << s
-                        raw_ba[off] = (raw_ba[off] & ~mask) | (val << s)
-    else:
-        # === B. 官方球星：保留原生姓名、原生面补与 0x90 外观指针，注入真实能力倾向 ===
-        pass
+    # 技能等级徽章纯净化与目标徽章写入 (适用于泥人重构、纯净化与官方球星真实化)
+    if BADGE_FIELDS_MAP and ("badges" in spec or not is_official_slot):
+        # 先清零所有 LEVEL 等级徽章 (保留 BOOLEAN 性格位)
+        for b_meta in BADGE_FIELDS_MAP.values():
+            if b_meta.get("kind") == "LEVEL":
+                off = b_meta["offset"]
+                w = b_meta["width"]
+                s = b_meta["start_bit"]
+                if off < STRIDE:
+                    mask = ((1 << w) - 1) << s
+                    raw_ba[off] &= ~mask
+
+        # 写入目标等级徽章
+        badges = spec.get("badges", {})
+        for b_name, b_level in badges.items():
+            if b_name == "FastbreakFinisher": b_name = "Downhill"
+            elif b_name == "ChaseDownArtist": b_name = "ChasedownArtist"
+            elif b_name == "PutbackBoss": b_name = "PutbackArtist"
+            elif b_name == "PogoStick": b_name = "Pogostick"
+            if b_name in BADGE_FIELDS_MAP:
+                meta = BADGE_FIELDS_MAP[b_name]
+                off = meta["offset"]
+                w = meta["width"]
+                s = meta["start_bit"]
+                if off < STRIDE:
+                    val = int(b_level) & ((1 << w) - 1)
+                    mask = ((1 << w) - 1) << s
+                    raw_ba[off] = (raw_ba[off] & ~mask) | (val << s)
 
     # === C. 通用全维攻防数值、战术倾向与战术手册注入 ===
-    # 潜力 (uint8 at 0xEB, 换算值 at 0x441)
+    # 潜力 (权威换算值 at 0x441; 严禁覆写 0xEB 以免破坏 0xE8 SIGNATURE_ID 高位字节)
     pot = int(spec.get("potential", 80))
-    raw_ba[OFF_POTENTIAL] = pot
     raw_ba[OFF_POTENTIAL_RAW] = rating_to_raw(pot)
 
     # 攻防属性写入 (32 项)
@@ -226,14 +226,16 @@ def run_draft_injection_pipeline(
 
     if isinstance(spec_data, dict):
         draft_year = spec_data.get("draft_year", 1984)
+        engine_year = spec_data.get("engine_draft_year_0x179", draft_year)
         prospects = spec_data.get("prospects", [])
     elif isinstance(spec_data, list):
         prospects = spec_data
         draft_year = prospects[0].get("draft_year", 1984) if prospects else 1984
+        engine_year = draft_year
     else:
         raise ValueError("无效的规格书 JSON 根类型")
 
-    print(f"[*] 目标选秀年份: {draft_year} | 待注入新秀数量: {len(prospects)}")
+    print(f"[*] 目标历史选秀年份: {draft_year} | 引擎写入年份(0x179): {engine_year} | 待注入新秀数量: {len(prospects)}")
 
     # 2. 挂接 NBA2K22.exe 进程并动态校准
     mem = GameMemory(process_name="NBA2K22.exe", read_only=not commit)
@@ -267,7 +269,8 @@ def run_draft_injection_pipeline(
         full_name = item.get("full_name", f"{item.get('first_name', '')} {item.get('last_name', '')}")
         face_id = item.get("face_id", 0)
         slot_addr = base_addr + slot_id * STRIDE
-        is_official = (slot_id in range(590, 596) and draft_year == 1984)
+        is_official = bool(item.get("is_official", slot_id in range(590, 596) and draft_year == 1984))
+        is_mudman_purified = bool(item.get("is_mudman_purified", False))
 
         orig_mem = mem.read_bytes(slot_addr, STRIDE)
         if not orig_mem:
@@ -277,9 +280,10 @@ def run_draft_injection_pipeline(
         orig_fn = orig_mem[OFF_FIRST_NAME:OFF_FIRST_NAME + 40].decode("utf-16le", errors="ignore").split("\0")[0]
         orig_ln = orig_mem[OFF_LAST_NAME:OFF_LAST_NAME + 40].decode("utf-16le", errors="ignore").split("\0")[0]
         orig_face = struct.unpack_from("<H", orig_mem, OFF_FACE_ID)[0]
+        orig_f4 = struct.unpack_from("<I", orig_mem, 0xF4)[0]
 
         # 组装全维增强结构体 (含 0x179 修正、属性、倾向、战术手册)
-        new_raw = patch_raw_struct(orig_mem, item, draft_year)
+        new_raw = patch_raw_struct(orig_mem, item, engine_year)
 
         if commit:
             # A. 内存写入
@@ -292,33 +296,36 @@ def run_draft_injection_pipeline(
             rb_face = struct.unpack_from("<H", rb, OFF_FACE_ID)[0]
             rb_yr = 1900 + rb[OFF_DRAFT_YEAR]  # 读自 0x179
             rb_foul = rb[TEND_OFFSETS["foul"]]
+            rb_f4 = struct.unpack_from("<I", rb, 0xF4)[0]
 
-            if is_official:
-                # 官方球星验证：原生面补 + 0x179选秀年份对齐 + 犯规安全锁
-                if rb_face == orig_face and rb_yr == draft_year and rb_foul <= 50:
+            if rb_f4 == 0 or rb_f4 != orig_f4:
+                mismatches.append(f"Slot {slot_id} ({full_name}) 0xF4 唯一ID受损: {hex(rb_f4)} != {hex(orig_f4)}")
+            elif is_official or is_mudman_purified:
+                # 官方球星/纯净化槽位验证：原生面补 + 0x179选秀年份对齐 + 犯规安全锁
+                if rb_face == orig_face and rb_yr == engine_year and rb_foul <= 50:
                     verified_count += 1
                 else:
                     mismatches.append(
-                        f"Slot {slot_id} (官方球星 {full_name}) 回读异常: 面补={rb_face}(期望{orig_face}), 年份={rb_yr}(期望{draft_year}), foul={rb_foul}"
+                        f"Slot {slot_id} ({full_name}) 回读异常: 面补={rb_face}(期望{orig_face}), 年份={rb_yr}(期望{engine_year}), foul={rb_foul}"
                     )
             else:
                 # 泥人重构验证：姓名 + 面补 + 0x179选秀年份对齐 + 犯规安全锁
-                if rb_fn == item["first_name"] and rb_ln == item["last_name"] and rb_face == face_id and rb_yr == draft_year and rb_foul <= 50:
+                if rb_fn == item["first_name"] and rb_ln == item["last_name"] and rb_face == face_id and rb_yr == engine_year and rb_foul <= 50:
                     verified_count += 1
                 else:
                     mismatches.append(
-                        f"Slot {slot_id} (重构新秀 {full_name}) 回读异常: 目标 {full_name}({face_id}, {draft_year}), 回读 {rb_fn} {rb_ln}({rb_face}, {rb_yr})"
+                        f"Slot {slot_id} (重构新秀 {full_name}) 回读异常: 目标 {full_name}({face_id}, {engine_year}), 回读 {rb_fn} {rb_ln}({rb_face}, {rb_yr})"
                     )
 
             # C. SQLite 数据库持久化
             if cur:
-                if is_official:
+                if is_official or is_mudman_purified:
                     cur.execute("""
                         UPDATE player_pool
                         SET draft_year = ?, potential = ?, raw_potential = ?, raw_struct = ?
                         WHERE slot_id = ?
                     """, (
-                        draft_year, item.get("potential", 80), item.get("potential", 80), new_raw, slot_id
+                        engine_year, item.get("potential", 80), item.get("potential", 80), new_raw, slot_id
                     ))
                 else:
                     cur.execute("""
@@ -332,26 +339,25 @@ def run_draft_injection_pipeline(
                         item["first_name"], item["last_name"], full_name, face_id,
                         item.get("position", 2), item.get("position_name", ""),
                         item.get("potential", 80), item.get("potential", 80),
-                        draft_year, item.get("draft_round", 1), item.get("draft_pick", 1),
+                        engine_year, item.get("draft_round", 1), item.get("draft_pick", 1),
                         item.get("overall_pick", 1), new_raw, slot_id
                     ))
 
-            # D. 双槽位同步 (Dual-Mapping Vault Mirror for Official Stars)
-            # 2K22 官方预置新秀具有活动选秀池 (591~595) 与 历史底库常驻母本 (3191~3195) 双槽位。
-            # 终极联盟选秀编辑/球探界面底层直读 3191~3195，双端必须同步写入母本槽位。
-            if is_official and slot_id in range(591, 596):
+            # D. 双槽位同步 (Dual-Mapping Vault Mirror for 1984 Official Stars)
+            # 2K22 1984 官方预置新秀具有活动选秀池 (591~595) 与 历史底库常驻母本 (3191~3195) 双槽位。
+            if is_official and draft_year == 1984 and slot_id in range(591, 596):
                 vault_slot = slot_id + 2600
                 vault_addr = base_addr + vault_slot * STRIDE
                 vault_orig = mem.read_bytes(vault_addr, STRIDE)
                 if vault_orig:
-                    vault_new_raw = patch_raw_struct(vault_orig, item, draft_year)
+                    vault_new_raw = patch_raw_struct(vault_orig, item, engine_year)
                     mem.write_bytes(vault_addr, vault_new_raw)
                     if cur:
                         cur.execute("""
                             UPDATE player_pool
                             SET draft_year = ?, raw_struct = ?
                             WHERE slot_id = ?
-                        """, (draft_year, vault_new_raw, vault_slot))
+                        """, (engine_year, vault_new_raw, vault_slot))
 
         if is_official:
             official_calibrated_count += 1
