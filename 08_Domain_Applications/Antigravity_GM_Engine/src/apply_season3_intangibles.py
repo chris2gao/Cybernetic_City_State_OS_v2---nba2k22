@@ -29,10 +29,20 @@ sys.path.insert(0, str(ROOT / "src"))
 from memory import GameMemory
 from address_calibrator import AddressCalibrator
 
-REPORTS_DIR = ROOT / "docs" / "tactical_designs_2023_2024"
 DB_PATH = Path(r"C:\nba2k22\saves\MyLEAGUE0005\league_state.sqlite")
-OUT_DIR = Path(r"C:\nba2k22\exports\20261128_season3_intangibles_execution")
-OUT_DIR.mkdir(parents=True, exist_ok=True)
+
+
+def get_default_paths(season: str):
+    season_under = season.replace("-", "_")
+    reports_dir = ROOT / "docs" / f"tactical_designs_{season_under}"
+    if season_under == "2023_2024":
+        out_dir = Path(r"C:\nba2k22\exports\20261128_season3_intangibles_execution")
+        sim_focus_dir = Path(r"C:\nba2k22\exports\20261128_season3_sim_focus_execution")
+    else:
+        today_tag = datetime.now().strftime("%Y%m%d")
+        out_dir = Path(rf"C:\nba2k22\exports\{today_tag}_{season_under}_intangibles_execution")
+        sim_focus_dir = Path(rf"C:\nba2k22\exports\{today_tag}_{season_under}_sim_focus_execution")
+    return reports_dir, out_dir, sim_focus_dir
 
 
 def norm_name(s: str) -> str:
@@ -63,12 +73,21 @@ def parse_roles_from_report(report_path: Path):
     }
 
 
-SIM_FOCUS_DIR = Path(r"C:\nba2k22\exports\20261128_season3_sim_focus_execution")
+def execute_intangibles_balance(
+    commit: bool = False,
+    season: str = "2023_2024",
+    out_dir_override: str = None,
+    sim_focus_dir_override: str = None,
+):
+    season_under = season.replace("-", "_")
+    season_dash = season.replace("_", "-")
+    reports_dir, default_out_dir, default_sim_dir = get_default_paths(season_under)
+    out_dir = Path(out_dir_override) if out_dir_override else default_out_dir
+    sim_focus_dir = Path(sim_focus_dir_override) if sim_focus_dir_override else default_sim_dir
+    out_dir.mkdir(parents=True, exist_ok=True)
 
-
-def execute_intangibles_balance(commit: bool = False):
     print("=" * 90)
-    print("NBA 2K22 SEASON 3 (2023-2024) 30-TEAM INTANGIBLES & ROTATION BALANCE INJECTOR")
+    print(f"NBA 2K22 ({season_dash}) 30-TEAM INTANGIBLES & ROTATION BALANCE INJECTOR")
     print("=" * 90)
     print(f"[*] 执行模式: {'【正式热写入 COMMIT】' if commit else '【预览模式 DRY-RUN】'}")
 
@@ -82,7 +101,7 @@ def execute_intangibles_balance(commit: bool = False):
         "timestamp": datetime.now().isoformat(),
         "pid": mem.pid,
         "mode": "COMMIT" if commit else "DRY_RUN",
-        "season": "2023-2024",
+        "season": season_dash,
         "total_teams": len(teams),
         "total_players_modified": 0,
         "teams_summary": [],
@@ -95,7 +114,7 @@ def execute_intangibles_balance(commit: bool = False):
         tname = teams[tid]["name"]
         taddr = teams[tid]["address"]
 
-        rep_path = REPORTS_DIR / f"{tabbr}_2023_2024_TACTICAL_DESIGN_REPORT.md"
+        rep_path = reports_dir / f"{tabbr}_{season_under}_TACTICAL_DESIGN_REPORT.md"
         roles = parse_roles_from_report(rep_path) if rep_path.exists() else {"core1": None, "core2": None, "starters": [], "rotation": []}
         c1_name = roles["core1"]
         c2_name = roles["core2"]
@@ -103,7 +122,7 @@ def execute_intangibles_balance(commit: bool = False):
         rot_norms = {norm_name(r) for r in roles["rotation"]}
 
         # 若 Sim Focus 存在第三核心且不与前二核心重复，作为 C3
-        sim_spec_path = SIM_FOCUS_DIR / f"{tabbr}_sim_focus_spec.json"
+        sim_spec_path = sim_focus_dir / f"{tabbr}_sim_focus_spec.json"
         c3_name = None
         if sim_spec_path.exists():
             sim_spec = json.loads(sim_spec_path.read_text(encoding="utf-8"))
@@ -199,19 +218,19 @@ def execute_intangibles_balance(commit: bool = False):
         receipt["teams_summary"].append(team_summary)
         receipt["total_players_modified"] += team_mods
 
-        out_team = OUT_DIR / f"{tabbr}_intangibles_spec.json"
+        out_team = out_dir / f"{tabbr}_intangibles_spec.json"
         out_team.write_text(json.dumps(team_summary, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # 双写持久化至 SQLite (动态绑定最新 2023-2024 快照并使用 raw_struct 全名匹配)
+    # 双写持久化至 SQLite (动态绑定最新赛季快照并使用 raw_struct 全名匹配)
     if commit and db_updates and DB_PATH.exists():
         conn = sqlite3.connect(DB_PATH)
         cursor = conn.cursor()
         snap_row = cursor.execute("""
             SELECT snapshot_id FROM monthly_snapshots
-            WHERE snapshot_id LIKE '2023-2024%'
+            WHERE snapshot_id LIKE ?
             ORDER BY rowid DESC LIMIT 1
-        """).fetchone()
-        latest_snap = snap_row[0] if snap_row else "2023-2024_M01_NOV"
+        """, (f"{season_dash}%",)).fetchone()
+        latest_snap = snap_row[0] if snap_row else f"{season_dash}_M01_NOV"
         db_synced = 0
         cursor.execute("SELECT team_id, roster_slot, player_name, raw_struct FROM player_source_details WHERE snapshot_id=?", (latest_snap,))
         rows = cursor.fetchall()
@@ -237,7 +256,7 @@ def execute_intangibles_balance(commit: bool = False):
         conn.close()
         print(f"[+] SQLite 数据库 ({latest_snap}) 双写持久化同步成功: {db_synced} 名球员记录更新")
 
-    out_receipt = OUT_DIR / "30_TEAMS_SEASON3_INTANGIBLES_RECEIPT.json"
+    out_receipt = out_dir / "30_TEAMS_SEASON3_INTANGIBLES_RECEIPT.json"
     out_receipt.write_text(json.dumps(receipt, ensure_ascii=False, indent=2), encoding="utf-8")
 
     print("=" * 90)
@@ -252,7 +271,15 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--commit", action="store_true", help="Perform real live memory writes")
     parser.add_argument("--dry-run", action="store_true", help="Preview only")
+    parser.add_argument("--season", default="2023_2024", help="Season identifier (e.g. 2024_2025)")
+    parser.add_argument("--out-dir", default=None, help="Override export directory")
+    parser.add_argument("--sim-focus-dir", default=None, help="Override sim focus directory")
     args = parser.parse_args()
 
     commit = args.commit and not args.dry_run
-    execute_intangibles_balance(commit=commit)
+    execute_intangibles_balance(
+        commit=commit,
+        season=args.season,
+        out_dir_override=args.out_dir,
+        sim_focus_dir_override=args.sim_focus_dir,
+    )

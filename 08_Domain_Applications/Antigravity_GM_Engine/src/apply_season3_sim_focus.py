@@ -27,9 +27,15 @@ sys.path.insert(0, str(ROOT / "src"))
 from memory import GameMemory
 from address_calibrator import AddressCalibrator
 
-REPORTS_DIR = ROOT / "docs" / "tactical_designs_2023_2024"
-OUT_DIR = Path(r"C:\nba2k22\exports\20261128_season3_sim_focus_execution")
-OUT_DIR.mkdir(parents=True, exist_ok=True)
+def get_default_paths(season: str):
+    season_under = season.replace("-", "_")
+    reports_dir = ROOT / "docs" / f"tactical_designs_{season_under}"
+    if season_under == "2023_2024":
+        out_dir = Path(r"C:\nba2k22\exports\20261128_season3_sim_focus_execution")
+    else:
+        today_tag = datetime.now().strftime("%Y%m%d")
+        out_dir = Path(rf"C:\nba2k22\exports\{today_tag}_{season_under}_sim_focus_execution")
+    return reports_dir, out_dir
 
 
 def norm_name(s: str) -> str:
@@ -85,9 +91,15 @@ def parse_sim_focus_from_report(report_path: Path):
     }
 
 
-def execute_sim_focus(commit: bool = False):
+def execute_sim_focus(commit: bool = False, season: str = "2023_2024", out_dir_override: str = None):
+    season_under = season.replace("-", "_")
+    season_dash = season.replace("_", "-")
+    reports_dir, default_out_dir = get_default_paths(season_under)
+    out_dir = Path(out_dir_override) if out_dir_override else default_out_dir
+    out_dir.mkdir(parents=True, exist_ok=True)
+
     print("=" * 90)
-    print("NBA 2K22 SEASON 3 (2023-2024) 30-TEAM SIMULATED GAMEPLAN FOCUS EXECUTOR")
+    print(f"NBA 2K22 ({season_dash}) 30-TEAM SIMULATED GAMEPLAN FOCUS EXECUTOR")
     print("=" * 90)
     print(f"[*] 执行模式: {'【正式热写入 COMMIT】' if commit else '【预览模式 DRY-RUN】'}")
 
@@ -127,7 +139,7 @@ def execute_sim_focus(commit: bool = False):
         "timestamp": datetime.now().isoformat(),
         "pid": mem.pid,
         "mode": "COMMIT" if commit else "DRY_RUN",
-        "season": "2023-2024",
+        "season": season_dash,
         "teams_summary": [],
         "total_gameplans_verified": 0,
         "total_coach_syncs_verified": 0,
@@ -141,7 +153,7 @@ def execute_sim_focus(commit: bool = False):
         taddr = teams[tid]["address"]
         _, gp = gameplan_map[tid]
 
-        rep_path = REPORTS_DIR / f"{tabbr}_2023_2024_TACTICAL_DESIGN_REPORT.md"
+        rep_path = reports_dir / f"{tabbr}_{season_under}_TACTICAL_DESIGN_REPORT.md"
         focus_meta = parse_sim_focus_from_report(rep_path)
 
         # 遍历该队当前名册
@@ -251,7 +263,7 @@ def execute_sim_focus(commit: bool = False):
             "coach_modified": coach_changed,
         }
         all_specs[tabbr] = spec_data
-        out_team_spec = OUT_DIR / f"{tabbr}_sim_focus_spec.json"
+        out_team_spec = out_dir / f"{tabbr}_sim_focus_spec.json"
         out_team_spec.write_text(json.dumps(spec_data, ensure_ascii=False, indent=2), encoding="utf-8")
 
         receipt["teams_summary"].append(spec_data)
@@ -259,7 +271,7 @@ def execute_sim_focus(commit: bool = False):
         if coach_changed:
             receipt["total_coach_syncs_verified"] += 1
 
-    out_receipt = OUT_DIR / "30_TEAMS_SEASON3_SIM_FOCUS_RECEIPT.json"
+    out_receipt = out_dir / "30_TEAMS_SEASON3_SIM_FOCUS_RECEIPT.json"
     out_receipt.write_text(json.dumps(receipt, ensure_ascii=False, indent=2), encoding="utf-8")
 
     print("=" * 90)
@@ -274,7 +286,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--commit", action="store_true", help="Perform real live memory writes")
     parser.add_argument("--dry-run", action="store_true", help="Dry run only")
+    parser.add_argument("--season", default="2023_2024", help="Season identifier (e.g. 2024_2025)")
+    parser.add_argument("--out-dir", default=None, help="Override export directory")
     args = parser.parse_args()
 
     commit = args.commit and not args.dry_run
-    execute_sim_focus(commit=commit)
+    execute_sim_focus(commit=commit, season=args.season, out_dir_override=args.out_dir)

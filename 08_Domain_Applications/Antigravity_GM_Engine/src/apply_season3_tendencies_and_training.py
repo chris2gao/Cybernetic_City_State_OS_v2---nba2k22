@@ -37,10 +37,20 @@ from memory import GameMemory
 from address_calibrator import AddressCalibrator
 import config
 
-SIM_FOCUS_DIR = Path(r"C:\nba2k22\exports\20261128_season3_sim_focus_execution")
-OUT_DIR = Path(r"C:\nba2k22\exports\20261128_season3_tendencies_training_execution")
-OUT_DIR.mkdir(parents=True, exist_ok=True)
 DB_PATH = Path(r"C:\nba2k22\saves\MyLEAGUE0005\league_state.sqlite")
+
+
+def get_default_paths(season: str):
+    season_under = season.replace("-", "_")
+    reports_dir = ROOT / "docs" / f"tactical_designs_{season_under}"
+    if season_under == "2023_2024":
+        sim_focus_dir = Path(r"C:\nba2k22\exports\20261128_season3_sim_focus_execution")
+        out_dir = Path(r"C:\nba2k22\exports\20261128_season3_tendencies_training_execution")
+    else:
+        today_tag = datetime.now().strftime("%Y%m%d")
+        sim_focus_dir = Path(rf"C:\nba2k22\exports\{today_tag}_{season_under}_sim_focus_execution")
+        out_dir = Path(rf"C:\nba2k22\exports\{today_tag}_{season_under}_tendencies_training_execution")
+    return reports_dir, sim_focus_dir, out_dir
 
 
 def norm_name(s: str) -> str:
@@ -98,9 +108,22 @@ def determine_training_template(pos_code: int, bc: int, tp: int, mr: int, idef: 
             return 8  # INSIDE
 
 
-def execute_tendencies_and_training(commit: bool = False):
+def execute_tendencies_and_training(
+    commit: bool = False,
+    season: str = "2023_2024",
+    out_dir_override: str = None,
+    sim_focus_dir_override: str = None,
+):
+    season_under = season.replace("-", "_")
+    season_dash = season.replace("_", "-")
+    season_start_year = int(season_under.split("_")[0])
+    reports_dir, default_sim_dir, default_out_dir = get_default_paths(season_under)
+    sim_focus_dir = Path(sim_focus_dir_override) if sim_focus_dir_override else default_sim_dir
+    out_dir = Path(out_dir_override) if out_dir_override else default_out_dir
+    out_dir.mkdir(parents=True, exist_ok=True)
+
     print("=" * 95)
-    print("NBA 2K22 SEASON 3 (2023-2024) 30-TEAM TENDENCIES & TRAINING ENGINE (DOC 85 & 86)")
+    print(f"NBA 2K22 ({season_dash}) 30-TEAM TENDENCIES & TRAINING ENGINE (DOC 85 & 86)")
     print("=" * 95)
     print(f"[*] 执行模式: {'【正式热写入 COMMIT】' if commit else '【预览模式 DRY-RUN】'}")
 
@@ -140,7 +163,7 @@ def execute_tendencies_and_training(commit: bool = False):
         "timestamp": datetime.now().isoformat(),
         "pid": mem.pid,
         "mode": "COMMIT" if commit else "DRY_RUN",
-        "season": "2023-2024",
+        "season": season_dash,
         "total_teams": len(teams),
         "total_tendencies_players_updated": 0,
         "total_training_players_updated": 0,
@@ -154,8 +177,8 @@ def execute_tendencies_and_training(commit: bool = False):
         tname = teams[tid]["name"]
         taddr = teams[tid]["address"]
 
-        # 读取该队已修正的 Season 3 战术报告中的第一/二核心、首发五虎与轮换替补
-        rep_path = ROOT / "docs" / "tactical_designs_2023_2024" / f"{tabbr}_2023_2024_TACTICAL_DESIGN_REPORT.md"
+        # 读取该队战术报告中的第一/二核心、首发五虎与轮换替补
+        rep_path = reports_dir / f"{tabbr}_{season_under}_TACTICAL_DESIGN_REPORT.md"
         c1_name, c2_name, c3_name = None, None, None
         starter_norms, rot_norms = set(), set()
         if rep_path.exists():
@@ -169,7 +192,7 @@ def execute_tendencies_and_training(commit: bool = False):
             if rot_m:
                 rot_norms = {norm_name(p.strip()) for p in rot_m.group(1).split(",") if len(p.strip()) > 2}
 
-        sim_spec_path = SIM_FOCUS_DIR / f"{tabbr}_sim_focus_spec.json"
+        sim_spec_path = sim_focus_dir / f"{tabbr}_sim_focus_spec.json"
         if sim_spec_path.exists():
             sim_spec = json.loads(sim_spec_path.read_text(encoding="utf-8"))
             for opt in sim_spec.get("scoring_options", []):
@@ -212,7 +235,7 @@ def execute_tendencies_and_training(commit: bool = False):
             raw_dob = mem.read_bytes(p_addr, 0x100)
             try:
                 birth = date(int.from_bytes(raw_dob[0x6E:0x70], "little") & 0xFFF, raw_dob[0x6F] >> 4, raw_dob[0x70] & 31)
-                age = 2023 - birth.year
+                age = season_start_year - birth.year
             except:
                 age = 26  # 默认基准成熟年龄
 
@@ -400,19 +423,19 @@ def execute_tendencies_and_training(commit: bool = False):
         receipt["total_tendencies_players_updated"] += team_tend_updates
         receipt["total_training_players_updated"] += team_train_updates
 
-        out_team = OUT_DIR / f"{tabbr}_tendencies_training_spec.json"
+        out_team = out_dir / f"{tabbr}_tendencies_training_spec.json"
         out_team.write_text(json.dumps(team_summary, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # 双写持久化至 SQLite 数据库 (player_source_details raw_struct 1112..1210, 动态绑定最新 2023-2024 快照)
+    # 双写持久化至 SQLite 数据库 (player_source_details raw_struct 1112..1210, 动态绑定最新赛季快照)
     if commit and db_updates and DB_PATH.exists():
         conn = sqlite3.connect(DB_PATH)
         cursor = conn.cursor()
         snap_row = cursor.execute("""
             SELECT snapshot_id FROM monthly_snapshots
-            WHERE snapshot_id LIKE '2023-2024%'
+            WHERE snapshot_id LIKE ?
             ORDER BY rowid DESC LIMIT 1
-        """).fetchone()
-        latest_snap = snap_row[0] if snap_row else "2023-2024_M01_NOV"
+        """, (f"{season_dash}%",)).fetchone()
+        latest_snap = snap_row[0] if snap_row else f"{season_dash}_M01_NOV"
         db_synced = 0
         cursor.execute("SELECT team_id, roster_slot, player_name, raw_struct FROM player_source_details WHERE snapshot_id=?", (latest_snap,))
         rows = cursor.fetchall()
@@ -438,7 +461,7 @@ def execute_tendencies_and_training(commit: bool = False):
         conn.close()
         print(f"[+] SQLite 数据库 ({latest_snap}) 双写持久化同步成功: {db_synced} 名球员倾向记录更新")
 
-    out_receipt = OUT_DIR / "30_TEAMS_SEASON3_TENDENCIES_TRAINING_RECEIPT.json"
+    out_receipt = out_dir / "30_TEAMS_SEASON3_TENDENCIES_TRAINING_RECEIPT.json"
     out_receipt.write_text(json.dumps(receipt, ensure_ascii=False, indent=2), encoding="utf-8")
 
     print("=" * 95)
@@ -454,7 +477,15 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--commit", action="store_true", help="Perform real live memory writes")
     parser.add_argument("--dry-run", action="store_true", help="Preview only")
+    parser.add_argument("--season", default="2023_2024", help="Season identifier (e.g. 2024_2025)")
+    parser.add_argument("--out-dir", default=None, help="Override export directory")
+    parser.add_argument("--sim-focus-dir", default=None, help="Override sim focus directory")
     args = parser.parse_args()
 
     commit = args.commit and not args.dry_run
-    execute_tendencies_and_training(commit=commit)
+    execute_tendencies_and_training(
+        commit=commit,
+        season=args.season,
+        out_dir_override=args.out_dir,
+        sim_focus_dir_override=args.sim_focus_dir,
+    )
