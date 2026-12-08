@@ -78,18 +78,19 @@ def parse_range_or_int(s: str):
     return int(m2.group(1)) if m2 else None
 
 
-def load_db_coaching_and_teams():
+def load_db_coaching_and_teams(season: str = "2023_2024"):
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
     cursor.execute("SELECT team_id, abbreviation, name FROM teams")
     teams = {r[1]: (r[0], r[2]) for r in cursor.fetchall()}
 
+    season_dash = season.replace("_", "-")
     snap_row = cursor.execute("""
         SELECT snapshot_id FROM monthly_snapshots
-        WHERE snapshot_id LIKE '2023-2024%'
+        WHERE snapshot_id LIKE ?
         ORDER BY rowid DESC LIMIT 1
-    """).fetchone()
-    latest_snap = snap_row[0] if snap_row else "2023-2024_M01_NOV"
+    """, (f"{season_dash}%",)).fetchone()
+    latest_snap = snap_row[0] if snap_row else f"{season_dash}_M01_NOV"
     cursor.execute("SELECT team_id, observation_json FROM coaching_team_observations WHERE snapshot_id=?", (latest_snap,))
     coach_obs = {}
     for tid, obs in cursor.fetchall():
@@ -259,33 +260,39 @@ def parse_report_to_spec(team: str, report_path: Path, team_id: int, coach_vals:
 def main():
     import argparse
     parser = argparse.ArgumentParser()
+    parser.add_argument("--season", default="2023_2024")
     parser.add_argument("--phase", choices=["regular", "playoffs"], default="regular")
+    parser.add_argument("--out-dir", default=None)
     args = parser.parse_args()
 
+    s_under = args.season.replace("-", "_")
+    s_dash = args.season.replace("_", "-")
+
     if args.phase == "playoffs":
-        reports_dir = ROOT / "docs" / "tactical_designs_2023_2024_playoffs"
-        out_dir = Path(r"C:\nba2k22\exports\20261204_season3_playoffs_tactical_phase2")
+        reports_dir = ROOT / "docs" / f"tactical_designs_{s_under}_playoffs"
+        out_dir = Path(args.out_dir) if args.out_dir else Path(r"C:\nba2k22\exports\20261204_season3_playoffs_tactical_phase2")
         out_dir.mkdir(parents=True, exist_ok=True)
         mf_path = reports_dir / "PLAYOFFS_16_TEAMS_MANIFEST.json"
         target_teams = sorted(json.loads(mf_path.read_text(encoding="utf-8"))["teams"].keys())
     else:
-        reports_dir = REPORTS_DIR
-        out_dir = OUT_DIR
+        reports_dir = ROOT / "docs" / f"tactical_designs_{s_under}"
+        out_dir = Path(args.out_dir) if args.out_dir else (OUT_DIR if s_under == "2023_2024" else Path(rf"C:\nba2k22\exports\20261208_{s_under}_30_teams_tactical_phase2"))
+        out_dir.mkdir(parents=True, exist_ok=True)
         target_teams = sorted(EXCLUSIVE_PLAYBOOK_ENUM.keys())
 
     print("=" * 80)
-    print(f"NBA 2K22 SEASON 3 (2023-2024) {len(target_teams)}-TEAM PHASE 2 DETERMINISTIC COMPILER ({args.phase.upper()})")
+    print(f"NBA 2K22 SEASON ({s_dash}) {len(target_teams)}-TEAM PHASE 2 DETERMINISTIC COMPILER ({args.phase.upper()})")
     print("=" * 80)
 
     cat = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
     by_name = {p["name"]: p for p in cat["plays"]}
-    teams, coach_obs = load_db_coaching_and_teams()
+    teams, coach_obs = load_db_coaching_and_teams(s_under)
 
     manifest = []
     used_playbooks = set()
 
     for team in target_teams:
-        rep_path = reports_dir / f"{team}_2023_2024_TACTICAL_DESIGN_REPORT.md"
+        rep_path = reports_dir / f"{team}_{s_under}_TACTICAL_DESIGN_REPORT.md"
         assert rep_path.exists(), f"Missing report for {team} at {rep_path}"
 
         tid = teams[team][0]

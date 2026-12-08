@@ -149,18 +149,19 @@ def calc_position_aware_value(attrs: dict, pos: str, stats: dict) -> float:
     return round(base + stat_bonus + stam_adj, 2)
 
 
-def load_latest_season3_data():
+def load_latest_season3_data(season: str = "2023_2024"):
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
 
+    season_dash = season.replace("_", "-")
     snap_row = cursor.execute("""
         SELECT snapshot_id, season_year
         FROM monthly_snapshots
-        WHERE snapshot_id LIKE '2023-2024%'
+        WHERE snapshot_id LIKE ?
         ORDER BY rowid DESC LIMIT 1
-    """).fetchone()
+    """, (f"{season_dash}%",)).fetchone()
     if not snap_row:
-        raise RuntimeError("No 2023-2024 snapshot found in SQLite")
+        raise RuntimeError(f"No {season_dash} snapshot found in SQLite")
     snapshot_id = snap_row[0]
 
     cursor.execute("SELECT team_id, abbreviation, name FROM teams")
@@ -341,8 +342,10 @@ def enforce_spacing_and_clean_slots(reg_plays: list, bench_plays: list, system: 
     return reg_final, bench_final
 
 
-def build_team_season3_report(abbr: str, snapshot_id: str, s3_players: list, s2_playbook: dict, catalog: dict) -> str:
+def build_team_season3_report(abbr: str, snapshot_id: str, s3_players: list, s2_playbook: dict, catalog: dict, season: str = "2023_2024") -> str:
     pb_id, pb_name, zh_name, default_system, default_style = TEAMS_CONFIG[abbr]
+    s_dash = season.replace("_", "-")
+    s_short = f"{s_dash[:4]}-{s_dash[7:9]}"
 
     lineup, starters, remaining = select_unique_starting_five(s3_players)
     starters_by_val = sorted(starters, key=lambda x: x["val_score"], reverse=True)
@@ -415,12 +418,12 @@ def build_team_season3_report(abbr: str, snapshot_id: str, s3_players: list, s2_
     fav_rows = "\n".join([f"{idx + 1}. `{s[1]}`（{s[2]}）" for idx, s in enumerate(fav_plays[:8])])
     players_table_md = "\n".join(player_rows)
 
-    doc = f"""# {zh_name} ({abbr}) 2023-24 赛季攻防战术体系与手册设计报告
+    doc = f"""# {zh_name} ({abbr}) {s_short} 赛季攻防战术体系与手册设计报告
 
 > **文档标识 (Document ID)**: `SOP-ANNUAL-TEAM-TACTICAL-DESIGN-V1 (2026-12 Workflow 审计修正版)`  
 > **数据基准**: `{snapshot_id}`（最新全量采集快照）  
 > **PlaybookID 独占绑定**: `{pb_id}` (`{pb_name}`, 严格 1 对 1 独占绑定，Preflight CAS 校验 100% 通过)  
-> **全联盟权威地位**: 本报告为该队 2023-2024 赛季第一权威战术信息源，直接用于指导全维度球队研究任务。  
+> **全联盟权威地位**: 本报告为该队 {s_dash} 赛季第一权威战术信息源，直接用于指导全维度球队研究任务。  
 
 ---
 
@@ -559,13 +562,21 @@ def build_team_season3_report(abbr: str, snapshot_id: str, s3_players: list, s2_
     return doc
 
 
-def run_build_all_30():
+def run_build_all_30(season: str = "2023_2024"):
+    s_under = season.replace("-", "_")
+    s_dash = season.replace("_", "-")
+    start_yr = int(s_under[:4])
+    prev_under = f"{start_yr - 1}_{start_yr}"
+    prev_dir = ROOT / "docs" / f"tactical_designs_{prev_under}"
+    out_dir = ROOT / "docs" / f"tactical_designs_{s_under}"
+    out_dir.mkdir(parents=True, exist_ok=True)
+
     print("=" * 80)
-    print("STARTING SEASON 3 (2023-2024) 30-TEAM TACTICAL DESIGN REPORT GENERATION (V2)")
+    print(f"STARTING SEASON ({s_dash}) 30-TEAM TACTICAL DESIGN REPORT GENERATION (V2)")
     print("=" * 80)
 
     catalog = load_catalog()
-    snapshot_id, teams_meta, rosters = load_latest_season3_data()
+    snapshot_id, teams_meta, rosters = load_latest_season3_data(s_under)
     print(f"[+] Authoritative Snapshot: {snapshot_id} ({len(teams_meta)} teams)")
 
     success_count = 0
@@ -574,19 +585,25 @@ def run_build_all_30():
         if tid is None:
             continue
         s3_players = rosters.get(tid, [])
-        s2_report_path = S2_REPORTS_DIR / f"{abbr}_2022_2023_TACTICAL_DESIGN_REPORT.md"
-        s2_playbook = parse_season2_report(s2_report_path, catalog)
+        prev_report_path = prev_dir / f"{abbr}_{prev_under}_TACTICAL_DESIGN_REPORT.md"
+        if not prev_report_path.exists():
+            prev_report_path = S2_REPORTS_DIR / f"{abbr}_2022_2023_TACTICAL_DESIGN_REPORT.md"
+        s2_playbook = parse_season2_report(prev_report_path, catalog)
 
-        doc = build_team_season3_report(abbr, snapshot_id, s3_players, s2_playbook, catalog)
-        out_path = S3_REPORTS_DIR / f"{abbr}_2023_2024_TACTICAL_DESIGN_REPORT.md"
+        doc = build_team_season3_report(abbr, snapshot_id, s3_players, s2_playbook, catalog, season=s_under)
+        out_path = out_dir / f"{abbr}_{s_under}_TACTICAL_DESIGN_REPORT.md"
         out_path.write_text(doc, encoding="utf-8")
         success_count += 1
         print(f"[{success_count:02d}/30] Generated: {out_path.name}")
 
     print("=" * 80)
-    print(f"ALL 30 TEAMS COMPLETED ({success_count}/30) -> {S3_REPORTS_DIR}")
+    print(f"ALL 30 TEAMS COMPLETED ({success_count}/30) -> {out_dir}")
     print("=" * 80)
 
 
 if __name__ == "__main__":
-    run_build_all_30()
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--season", default="2023_2024", help="Target season (e.g. 2024_2025)")
+    args = parser.parse_args()
+    run_build_all_30(season=args.season)
