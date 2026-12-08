@@ -58,6 +58,11 @@
 - 数据包必须同时提交至**实时运行内存 (`NBA2K22.exe` RAM)** 与 **存档数据库 (`player_pool.sqlite`)**，SQLite 必须同步更新 `first_name`, `last_name`, `cyberface_id`, `draft_year`, `raw_struct`；
 - 覆写泥人前，必须先将 `0x4BB ~ 0x4E2` 范围内的 80 个技能等级徽章（`kind: LEVEL`）全部按位清零。
 
+### 6. 巅峰年龄 (`0x72`) + 一对一动作原型 + 动态槽位 (`0xF4`) 闭环准则
+- 自第 2 赛季起，若游戏将新秀动态分配至空闲槽位，按规格书中的真实 `slot_id` 定向写入，并遵循 `engine_draft_year_0x179` 保护选秀池年份；严禁覆写 `0xEB`（潜力统一写入 `0x441`）；
+- 缺失球星必须挂载**一对一真实球星动作原型**（`0xE8` + 159B `0x380~0x41E` + 10B `0x4BB~0x4C4`）；
+- 全员 60 个槽位必须按 Doc 95 标准写入 **`0x72` 巅峰年龄 (`PEAKSTART` / `PEAKEND`)**（保留低 4 位 `0x000F`），并在 CAS 阶段回读断言 `rb_ps == peak_start`、`rb_pe == peak_end` 与 `rb_f4 != 0`。
+
 ---
 
 ## 三、 标准化执行流水线 (4-Step Standard Pipeline)

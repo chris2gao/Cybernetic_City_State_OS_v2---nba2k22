@@ -264,3 +264,12 @@
   - 落地第三方证据校验引擎：[audit_workflow_deliverables.py](file:///e:/workspace/Cybernetic_City_State_OS_v2%20-%20nba2k22/08_Domain_Applications/Antigravity_GM_Engine/scripts/audit_workflow_deliverables.py) 与离线单元测试 [test_workflow_audit_gates.py](file:///e:/workspace/Cybernetic_City_State_OS_v2%20-%20nba2k22/08_Domain_Applications/Antigravity_GM_Engine/tests/test_workflow_audit_gates.py)；
   - **严格遵循**：测试只能由最新 SQLite 快照 + 原生目录 + 实机 RAM 等第三方证据推导；任何任务收尾前必须运行对应审核任务且 verdict 达到 `PASS` / `PASS_WITH_NON_BLOCKING_NOTES`，若返回 `FIX_REQUIRED` / `REJECT` 必须触发 `invalidate_upstream` 退回重修，绝不允许带病关闭任务。
   - **季后赛 16 强深化与上场球员数据研究阶段（2026-12-04 新增）**：每个赛季常规赛结束进入季后赛时，触发季后赛 16 强单队战术优化任务（`docs/tactical_designs_<SEASON>_playoffs/`），并前置强制执行 **Step 0 上场球员实测数据研究阶段**（依据 `player_monthly_stats` 实测 `GP/MPG/PPG/RPG/APG/FG%/3P%` 剔除未上场球员、紧缩 9 人季后赛轮换），同步修订接口文档 [43_FULL_DIMENSIONAL_NATIVE_MOD_PROTOCOL_V2.md](file:///e:/workspace/Cybernetic_City_State_OS_v2%20-%20nba2k22/08_Domain_Applications/Antigravity_GM_Engine/docs/43_FULL_DIMENSIONAL_NATIVE_MOD_PROTOCOL_V2.md) 中 `PlayType 14=3PT (禁15)` 与 `Foul=Offset 1209 (0x4B9)` 真值。
+
+
+---
+
+## 记忆单元 16：历史选秀名单五维闭环规范（能力 + 徽章 + 一对一动作 + 巅峰年龄 `0x72` + 动态 `0xF4` 寻址，2026-12-07 固化）
+
+- **1986 届实机发现与共识规范升级**：
+  1. **动态空闲槽位寻址**：自第 2/3 赛季起（如 1986 届），2K22 不再把新秀固定放在 `Slot 590~649`，而是按全池空闲槽位分散分配，以 `0x179 == engine_draft_year_0x179`（2024）、`CURRENT_TEAM == 0` 及 `0xF4` 低 16 位连续序列（`0x86BC~0x86F7`）锁定；严禁向 `0xEB` 写入潜力（会破坏 `0xE8` `SIGNATURE_ID`），潜力仅写入 `0x441`；
+  2. **五维全量交付铁律**：每次历史选秀真实化任务必须同步完成：(a) 新秀期能力与潜力 (`0x441`)；(b) 99 维倾向、`foul <= 45` 安全锁与战术手册；(c) 80 项技能等级徽章按位纯净化与写入；(d) **缺失传奇一对一 NBA 球星动作原型**挂载（`0xE8` + 159B `0x380~0x41E` + 10B `0x4BB~0x4C4`）；(e) **依据 Doc 95 逐人标定 `0x72` 巅峰年龄 (`PEAKSTART` / `PEAKEND`)**（原子位域保留低 4 位 `0x000F`，泥人亦至少保障 `24..30`），确保球员成长至巅峰期时能够兑现历史应有的能力、徽章与动作表现。

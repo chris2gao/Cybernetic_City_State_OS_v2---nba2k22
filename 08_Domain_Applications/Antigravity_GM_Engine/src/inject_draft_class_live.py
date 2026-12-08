@@ -35,6 +35,7 @@ STRIDE = 0x4F0  # 1,264 字节步长
 OFF_LAST_NAME = 0x000     # 40 字节 UTF-16LE
 OFF_FIRST_NAME = 0x028    # 40 字节 UTF-16LE
 OFF_FACE_ID = 0x06C       # uint16 (2 字节小端)
+OFF_PEAK_AGE = 0x072      # uint16 (bits 4..9 = PEAKSTART, bits 10..15 = PEAKEND, bits 0..3 保留)
 OFF_APPEARANCE = 0x090    # uint64 (8 字节外观指针，严禁篡改)
 OFF_SIGNATURE_ID = 0x0E8  # uint32 (4 字节小端，签名动画)
 OFF_POTENTIAL = 0x0EB     # uint8 (人类评分 25~99)
@@ -171,6 +172,16 @@ def patch_raw_struct(orig_raw: bytes, spec: Dict[str, Any], engine_year: int) ->
     pot = int(spec.get("potential", 80))
     raw_ba[OFF_POTENTIAL_RAW] = rating_to_raw(pot)
 
+    # 巅峰年龄区间 (uint16 bitfield at 0x72: bits 0..3 保留, bits 4..9 = PEAKSTART, bits 10..15 = PEAKEND)
+    ps = spec.get("peak_start")
+    pe = spec.get("peak_end")
+    if ps is not None and pe is not None:
+        ps_i = max(18, min(40, int(ps)))
+        pe_i = max(ps_i + 4, min(45, int(pe)))
+        old_u16 = struct.unpack_from("<H", raw_ba, OFF_PEAK_AGE)[0]
+        new_u16 = (old_u16 & 0x000F) | ((ps_i & 0x3F) << 4) | ((pe_i & 0x3F) << 10)
+        struct.pack_into("<H", raw_ba, OFF_PEAK_AGE, new_u16)
+
     # 攻防属性写入 (32 项)
     attrs = spec.get("attributes", {})
     for attr_name, offset in ATTR_OFFSETS.items():
@@ -297,9 +308,17 @@ def run_draft_injection_pipeline(
             rb_yr = 1900 + rb[OFF_DRAFT_YEAR]  # 读自 0x179
             rb_foul = rb[TEND_OFFSETS["foul"]]
             rb_f4 = struct.unpack_from("<I", rb, 0xF4)[0]
+            rb_u16 = struct.unpack_from("<H", rb, OFF_PEAK_AGE)[0]
+            rb_ps = (rb_u16 >> 4) & 0x3F
+            rb_pe = (rb_u16 >> 10) & 0x3F
+            exp_ps = item.get("peak_start")
+            exp_pe = item.get("peak_end")
+            peak_ok = True if (exp_ps is None or exp_pe is None) else (rb_ps == int(exp_ps) and rb_pe == int(exp_pe))
 
             if rb_f4 == 0 or rb_f4 != orig_f4:
                 mismatches.append(f"Slot {slot_id} ({full_name}) 0xF4 唯一ID受损: {hex(rb_f4)} != {hex(orig_f4)}")
+            elif not peak_ok:
+                mismatches.append(f"Slot {slot_id} ({full_name}) 巅峰年龄回读异常: {rb_ps}..{rb_pe} (期望 {exp_ps}..{exp_pe})")
             elif is_official or is_mudman_purified:
                 # 官方球星/纯净化槽位验证：原生面补 + 0x179选秀年份对齐 + 犯规安全锁
                 if rb_face == orig_face and rb_yr == engine_year and rb_foul <= 50:
