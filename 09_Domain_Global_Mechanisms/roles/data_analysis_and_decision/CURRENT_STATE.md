@@ -163,13 +163,13 @@
        3. **99 项倾向与训练 (`src/apply_season3_tendencies_and_training.py`)**: 303 名球员倾向热写并双写同步 301 条至 SQLite、68 名球员训练计划更新（索引 722 个原生训练槽位，30 队 `0x54` 背靠背休息锁全量加固），导出至 `C:\nba2k22\exports\20261208_2024_2025_tendencies_training_execution\`。
        4. **全任务联合实机审核**: `audit_workflow_deliverables.py --task all --season 2024_2025 --live` → **`PASS_WITH_NON_BLOCKING_NOTES` (`reject=0, blocker=0, warning=59`)**（回执：`C:\nba2k22\exports\20261208_2024_2025_all_tasks_audit\SEASON4_ALL_TASKS_LIVE_AUDIT_RECEIPT.json`）。
 
-16. **1984 年官方历史选秀名单（25 名现役球员）1986-87 赛季真实化徽章与成长限制解除（2026-12-11）**
-   - **世界线基线**: 最新快照 `2024-2025_M02_DEC` 与实机 `NBA2K22.exe` (PID `1956`) 中，通过 `0x179 == 84` 精准定位 **25 名** 1984 届现役球员（自由池 0 名）。
-   - **成长限制根因与修复 (`src/fix_1984_draft_badges_and_growth.py --commit`)**:
-     1. **解除 `Potential` (`0x441`) 触顶锁死**：修正如 `Olajuwon (90→97)`、`Barkley (93→95)`、`Robertson (86→89)`、`Willis (84→87)`、`Thorpe (84→86)`、`Perkins (85→86)` 等被低估潜力上限；
-     2. **修复 `PeakStart/PeakEnd` (`0x72`) 早衰截断**：修正 `Barkley (24-30→24-33)`、`Vern Fleming (25-28→24-31)`、`Greg Wiltjer (22-25→24-30)`、`Kelly McKinley (23-26→24-30)`、`Leon Wood (26-30→24-30)`；
+16. **1984 年起官方历史选秀名单（1984/1985/1986 届共 156 名现役球员）1986-87 赛季真实化徽章与成长限制解除（2026-12-11）**
+   - **世界线基线**: 最新快照 `2024-2025_M02_DEC` 与实机 `NBA2K22.exe` (PID `1956`) 中，通过 `0x179` 精准定位自 1984 年选秀起进入联盟的 **156 名** 现役球员：1984 届 `0x179=84`（25 名）、1985 届 `0x179 in {85, 123}`（71 名）、1986 届 `0x179=124`（60 名）。
+   - **成长限制根因与修复 (`src/fix_1984_draft_badges_and_growth.py` + `src/fix_1985_1986_draft_badges_and_growth.py`)**:
+     1. **解除 `Potential` (`0x441`) 触顶锁死**：修正如 `Olajuwon (90→97)`、`Karl Malone (92→98)`、`Chris Mullin (92→93)`、`Joe Dumars (87→92)`、`Arvydas Sabonis (89→95)`、`Barkley (93→95)`、`Detlef Schrempf (81→89)`、`Xavier McDaniel (80→88)` 等被低估潜力上限；
+     2. **修复 `PeakStart/PeakEnd` (`0x72`) 早衰截断**：修正 `Barkley (24-30→24-33)`、`Vern Fleming (25-28→24-31)` 及大批 `21-24` / `22-25` / `23-26` / `24-27` 早衰截断（`Zack Strong`、`Rob Tinsley`、`James Bradley`、`Helmut Kramer`、`Greg Wiltjer` 等）；
      3. **补全 `HighWorkEthic / PositivelyMotivated` 并清除误设 `LaidBack / NegativelyMotivated`**；
-     4. **1986-87 赛季真实化技能徽章校准**：清除错配（如 `Olajuwon` 误挂 `GiantSlayer`），为全部 25 名球员按 1986-87 实测与历史风格补全徽章（如 `Olajuwon 16→36`、`Barkley 21→28`、`Robertson 10→22`、`Thorpe 8→19`、`Willis 12→18`、`Perkins 4→17`），100% CAS 回读并双写同步 25 条至 `2024-2025_M02_DEC`（保持 SQLite `0x441` 掩码=1）。回执：`C:\nba2k22\exports\20261211_1984_draft_1986_badges_fix\1984_DRAFT_1986_BADGES_AND_GROWTH_RECEIPT.json`。
+     4. **1986-87 赛季真实化技能徽章校准**：为 1984 届 25 名与 1985/1986 届 131 名（50 名历史球星专属配置 + 81 名实机属性/1986-87 实测数据合成）完成徽章校准，100% CAS 回读并双写同步全部 156 条至 `2024-2025_M02_DEC`（保持 SQLite `0x441` 掩码=1）。回执：`C:\nba2k22\exports\20261211_1984_draft_1986_badges_fix\1984_DRAFT_1986_BADGES_AND_GROWTH_RECEIPT.json` 与 `C:\nba2k22\exports\20261211_1985_1986_draft_1986_badges_fix\1985_1986_DRAFT_BADGES_AND_GROWTH_RECEIPT.json`。
 
 ---
 
