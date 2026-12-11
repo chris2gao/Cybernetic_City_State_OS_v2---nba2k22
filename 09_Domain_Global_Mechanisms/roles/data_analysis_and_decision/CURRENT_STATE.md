@@ -2,7 +2,7 @@
 
 > **文档标识**: `STATE-ROLE-DATA-ANALYSIS-DECISION-CURRENT`  
 > **所属角色**: `data_analysis_and_decision` (数据分析与决策角色)  
-> **更新时间**: 2026-12-08  
+> **更新时间**: 2026-12-11  
 > **当前状态**: `WORKBENCH_ACTIVE_SYNCHRONIZED`  
 > **核心作用**: 实时记录当前工作台活动基线、已发布交付物账本、未决事项与新窗口交接步骤。
 
@@ -163,6 +163,14 @@
        3. **99 项倾向与训练 (`src/apply_season3_tendencies_and_training.py`)**: 303 名球员倾向热写并双写同步 301 条至 SQLite、68 名球员训练计划更新（索引 722 个原生训练槽位，30 队 `0x54` 背靠背休息锁全量加固），导出至 `C:\nba2k22\exports\20261208_2024_2025_tendencies_training_execution\`。
        4. **全任务联合实机审核**: `audit_workflow_deliverables.py --task all --season 2024_2025 --live` → **`PASS_WITH_NON_BLOCKING_NOTES` (`reject=0, blocker=0, warning=59`)**（回执：`C:\nba2k22\exports\20261208_2024_2025_all_tasks_audit\SEASON4_ALL_TASKS_LIVE_AUDIT_RECEIPT.json`）。
 
+16. **1984 年官方历史选秀名单（25 名现役球员）1986-87 赛季真实化徽章与成长限制解除（2026-12-11）**
+   - **世界线基线**: 最新快照 `2024-2025_M02_DEC` 与实机 `NBA2K22.exe` (PID `1956`) 中，通过 `0x179 == 84` 精准定位 **25 名** 1984 届现役球员（自由池 0 名）。
+   - **成长限制根因与修复 (`src/fix_1984_draft_badges_and_growth.py --commit`)**:
+     1. **解除 `Potential` (`0x441`) 触顶锁死**：修正如 `Olajuwon (90→97)`、`Barkley (93→95)`、`Robertson (86→89)`、`Willis (84→87)`、`Thorpe (84→86)`、`Perkins (85→86)` 等被低估潜力上限；
+     2. **修复 `PeakStart/PeakEnd` (`0x72`) 早衰截断**：修正 `Barkley (24-30→24-33)`、`Vern Fleming (25-28→24-31)`、`Greg Wiltjer (22-25→24-30)`、`Kelly McKinley (23-26→24-30)`、`Leon Wood (26-30→24-30)`；
+     3. **补全 `HighWorkEthic / PositivelyMotivated` 并清除误设 `LaidBack / NegativelyMotivated`**；
+     4. **1986-87 赛季真实化技能徽章校准**：清除错配（如 `Olajuwon` 误挂 `GiantSlayer`），为全部 25 名球员按 1986-87 实测与历史风格补全徽章（如 `Olajuwon 16→36`、`Barkley 21→28`、`Robertson 10→22`、`Thorpe 8→19`、`Willis 12→18`、`Perkins 4→17`），100% CAS 回读并双写同步 25 条至 `2024-2025_M02_DEC`（保持 SQLite `0x441` 掩码=1）。回执：`C:\nba2k22\exports\20261211_1984_draft_1986_badges_fix\1984_DRAFT_1986_BADGES_AND_GROWTH_RECEIPT.json`。
+
 ---
 
 ## 四、 待办事项与后续工作流 (Open Items)
@@ -171,7 +179,7 @@
    - 最新全量采集快照为 `2023-2024_M02_DEC`（含人类重构后的尼克斯 `Jalen Brunson` 真实信息与能力 `3PT=88, BC=93, Layup=94, PerDef=76`）；
    - 已修复 `src/build_season3_tactical_designs.py`、`src/compile_season3_tactics_phase2.py`、`src/apply_season3_sim_focus.py`、`src/apply_season3_intangibles.py` 与 `src/apply_season3_tendencies_and_training.py`（动态绑定最新快照、位置感知战力选拔与首发 5 人去重、真实三分空间核算与非 UI 隐藏战术清理、修正 `0x4B9` 犯规偏移与非数组下标核心匹配、以及 `GAMEPLAN` UID 严格去重）；
    - 重跑 30 队报告生成、Phase 2 编译热注入与三大实机微调引擎，经 `scripts/audit_workflow_deliverables.py --task all --season 2023_2024 --live` 实测验收（回执 `C:\nba2k22\exports\20261201_season3_workflow_audit\WORKFLOW_AUDIT_RECEIPT_AFTER_FIX.json`）：**`PASS_WITH_NON_BLOCKING_NOTES`（`reject=0, blocker=0, warning=54`）**；
-   - **后续动作**：人类在游戏内保存当前存档 **`MyLEAGUE0005`** 固化本次 Season 4 (`2024-2025_M01_TRADE`) 全量战术、模拟侧重、无形资产与 99 项倾向/训练热注入状态，随后按新赛季常规赛节奏推进。
+   - **后续动作**：人类在游戏内保存当前存档 **`MyLEAGUE0005`** 固化本次 Season 4 (`2024-2025_M02_DEC`) 全量战术、微调与 1984 届 25 名球员 1986-87 真实化徽章及成长限制解除状态。
 2. **球队研究与全维微调标准流转持续守则**：
    - **全任务规范动态赛季绑定铁则**：所有下游任务规范与审核包继续严格遵循“以当前任务开始的实际所属赛季的最新快照为准”；
    - **Workflow 闭环红线**：所有领域任务完结前必须运行 `scripts/audit_workflow_deliverables.py`，未获 `PASS` / `PASS_WITH_NON_BLOCKING_NOTES` 严禁置为 `closed`。
