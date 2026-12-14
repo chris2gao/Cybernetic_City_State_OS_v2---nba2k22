@@ -69,6 +69,12 @@
 4. **缺失传奇一对一 NBA 球星动作原型挂载**：严禁仅按位置复用粗糙通用模板，必须从现役/历史球星池为每一位缺失传奇单独提取并挂载最契合其球风的 `SIGNATURE_ID` (`0xE8`)、159 字节动作包 (`0x380~0x41E`) 与 10 字节性格位域 (`0x4BB~0x4C4`)；
 5. **巅峰年龄区间 (`0x72` `PEAKSTART` / `PEAKEND`) 逐人校准**：严格依据 [95_PLAYER_PEAK_AGE_CALIBRATION_STANDARD_AND_SOP.md](file:///e:/workspace/Cybernetic_City_State_OS_v2%20-%20nba2k22/08_Domain_Applications/Antigravity_GM_Engine/docs/95_PLAYER_PEAK_AGE_CALIBRATION_STANDARD_AND_SOP.md)（Doc 95），采用原子位域掩码 `new_u16 = (old_u16 & 0x000F) | ((ps & 0x3F) << 4) | ((pe & 0x3F) << 10)` 写入 `0x72`，确保 `21 <= PEAKSTART < PEAKEND <= 42` 且 `PEAKEND - PEAKSTART >= 4`，彻底消除 `22..25` 早衰坏档（泥人亦至少保障 `24..30`）。
 
+### 10. 对齐最新全维规范（Doc 85/86/97/99）的四大防错补充铁律
+1. **防徽章与性格错配红线**：严禁给中锋/大前锋（`position in (3, 4)`）挂载 `GiantSlayer`（巨人杀手），写入前必须校验剔除；严禁给非核心角色新秀滥挂 `AlphaDog` 性格位。
+2. **真核新秀球权防压制铁律**：届别真核（如大卫·罗宾逊、皮蓬、雷吉·米勒、凯文·约翰逊等未来一阵/全明星基石）必须保障清晰的 `Shot` / `Touches` / `is_play_initiator` / `play_types` 梯度，防止进队后被角色球员压制战术地位。
+3. **同名克隆隔离与实机 `0x441` 真值读取**：全池常驻多个历史克隆（如皮蓬/格兰特存在 8+ 个槽位），必须严格以 `0x179 == engine_draft_year_0x179`、`CURRENT_TEAM == 0` 且 `0xF4` 属于当届连续序列锁定唯一活动槽位；且因 SQLite 采集隐私掩码会隐藏 `0x441`，**评估原版潜力必须直读实机 RAM `0x441`**。
+4. **第三方回读审核门禁**：交付回执必须包含 `0x179`、`0x72` 巅峰年龄、`0xF4 != 0`、`foul <= 45`、中锋无 `GiantSlayer` 及 80 项徽章字典 100% 匹配的全量断言。
+
 ---
 
 ## 二、 槽位定位对照速查表 (1984 届标杆案例)
