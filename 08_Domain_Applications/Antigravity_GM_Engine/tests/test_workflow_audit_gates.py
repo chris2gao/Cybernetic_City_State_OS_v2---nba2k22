@@ -141,6 +141,29 @@ class WorkflowAuditGatesTests(unittest.TestCase):
             self.assertIn("TEST-OD-01-IMMUTABLE-ANCHORS-INTACT", ids)
             self.assertEqual(awd.compute_verdict(findings), "REJECT")
 
+    def test_rejects_core_scorer_pure_defensive_training_and_low_touches(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            exp_dir = Path(tmp)
+            spec = {
+                "players": [
+                    {
+                        "name": "Michael Jordan",
+                        "role_tier": "C1",
+                        "age": 23,
+                        "shot_tendency": 60,
+                        "touches": 50,
+                        "training": {"target_type": 3, "target_intensity": 3, "is_overriden": 1},
+                    }
+                ]
+            }
+            (exp_dir / "CHI_tendencies_training_spec.json").write_text(json.dumps(spec), encoding="utf-8")
+            findings = []
+            awd.audit_tendencies_training_task({}, exp_dir, findings, team_filter="CHI")
+            ids = {f["test_id"] for f in findings}
+            self.assertIn("TEST-TT-05-CORE-SCORER-NOT-PURE-DEFENSIVE-TRAINING", ids)
+            self.assertIn("TEST-SIM-05-CORE-TOUCHES-FLOOR", ids)
+            self.assertEqual(awd.compute_verdict(findings), "FIX_REQUIRED")
+
 
 if __name__ == "__main__":
     unittest.main()

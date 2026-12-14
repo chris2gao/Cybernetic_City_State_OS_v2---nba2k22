@@ -195,7 +195,7 @@ def execute_intangibles_balance(
                     rb_raw = mem.read_bytes(p["addr"] + 1088, 1)[0]
                     assert rb_raw == target_raw, f"[{tabbr}] {pname} Intangibles CAS fail!"
                 team_mods += 1
-                db_updates.append((target_raw, pname))
+                db_updates.append((target_raw, tid, pname))
 
             team_player_records.append({
                 "name": pname,
@@ -234,10 +234,10 @@ def execute_intangibles_balance(
         db_synced = 0
         cursor.execute("SELECT team_id, roster_slot, player_name, raw_struct FROM player_source_details WHERE snapshot_id=?", (latest_snap,))
         rows = cursor.fetchall()
-        for target_raw, target_name in db_updates:
+        for target_raw, target_tid, target_name in db_updates:
             t_norm = norm_name(target_name)
             for db_tid, slot, db_pname, r_struct in rows:
-                if not r_struct or len(r_struct) <= 1088:
+                if db_tid != target_tid or not r_struct or len(r_struct) <= 1088:
                     continue
                 last = r_struct[0x00:0x28].decode("utf-16le", errors="ignore").split("\x00")[0].strip()
                 first = r_struct[0x28:0x50].decode("utf-16le", errors="ignore").split("\x00")[0].strip()

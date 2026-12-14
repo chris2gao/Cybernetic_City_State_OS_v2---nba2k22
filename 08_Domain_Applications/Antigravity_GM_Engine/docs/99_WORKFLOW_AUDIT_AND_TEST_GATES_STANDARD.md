@@ -67,3 +67,10 @@ python 08_Domain_Applications/Antigravity_GM_Engine/scripts/audit_workflow_deliv
 | **`0`** | `PASS_WITH_NON_BLOCKING_NOTES` | 0 阻断项，仅有建议性说明；可完成，备注随回执保留 |
 | **`2`** | `FIX_REQUIRED` | 检测到实证缺陷（如首发重复、快照过旧、空间虚标、漏写 0 值）；**严禁完结**，自动生成 `upstream_invalidation` 清单退回对应上游阶段修复 |
 | **`3`** | `REJECT` | 严重越界或底层锚点损坏（如 `0xF4 == 0`、`PlaybookID` 碰撞、PlayType 15 越界）；立即阻断执行与存盘 |
+
+---
+
+## 5. 2026-12-13 新增核心防退化阻塞门禁
+- **`TEST-TT-05-CORE-SCORER-NOT-PURE-DEFENSIVE-TRAINING` (`blocker`)**：严禁 `C1/C2` 核心得分手被分配为纯防守训练模板 (`DEFENSIVE=3`)；
+- **`TEST-SIM-05-CORE-TOUCHES-FLOOR` (`blocker`)**：严禁 `C1` 核心出现 `Touches < 85` 或 `Shot < 75` 的球权倒挂；
+- **跨队同名球员 `team_id` 精确同步约束**：`apply_season3_intangibles.py` 与 `audit_workflow_deliverables.py` 双写校验必须按 `(team_id, player_name)` 精确匹配，杜绝同名跨队覆盖。

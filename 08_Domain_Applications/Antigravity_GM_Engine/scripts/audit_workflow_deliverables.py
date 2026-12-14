@@ -670,6 +670,19 @@ def audit_tendencies_training_task(
             for sp_p in spec.get("players", []):
                 tr = sp_p.get("training")
                 age = sp_p.get("age")
+                role_tier = sp_p.get("role_tier")
+                if role_tier in ("C1", "C2") and tr and tr.get("target_type") == 3:
+                    add_finding(
+                        findings, "tendencies_training", "TEST-TT-05-CORE-SCORER-NOT-PURE-DEFENSIVE-TRAINING", "blocker", abbr,
+                        f"{sp_p['name']} ({role_tier}) 核心得分手被错误分配为纯防守训练 (DEFENSIVE=3)",
+                        "workflow_stage_05_step_decomposition",
+                    )
+                if role_tier == "C1" and (sp_p.get("touches", 0) < 85 or sp_p.get("shot_tendency", 0) < 75):
+                    add_finding(
+                        findings, "tendencies_training", "TEST-SIM-05-CORE-TOUCHES-FLOOR", "blocker", abbr,
+                        f"{sp_p['name']} (C1) 触球/投篮倾向过低 (Shot={sp_p.get('shot_tendency')}, Touches={sp_p.get('touches')})",
+                        "workflow_stage_05_step_decomposition",
+                    )
                 if tr and age is not None:
                     expected_int = 3 if age <= 25 else 2
                     if tr.get("target_intensity") != expected_int or tr.get("is_overriden") != 1:

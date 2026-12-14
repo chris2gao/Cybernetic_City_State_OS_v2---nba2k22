@@ -71,7 +71,10 @@ def parse_sim_focus_from_report(report_path: Path):
     }
 
     # 从 Section 1.2 调整 POE
-    if "Post Centric" in doc or "Low Post" in doc or "Post Up" in doc:
+    if "Triangle" in doc:
+        poe["poe_offense"] = 2         # Play Through Star
+        poe["poe_offense_tempo"] = 8   # Neutral Tempo
+    elif "Post Centric" in doc or "Low Post" in doc or "Post Up" in doc:
         poe["poe_offense"] = 3
     elif "Isolation" in doc or "Perimeter Centric" in doc:
         poe["poe_offense"] = 1

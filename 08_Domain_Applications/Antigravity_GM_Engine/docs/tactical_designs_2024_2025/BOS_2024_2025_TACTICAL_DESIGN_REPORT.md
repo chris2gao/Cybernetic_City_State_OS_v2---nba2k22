@@ -1,7 +1,7 @@
 # 波士顿凯尔特人 (BOS) 2024-25 赛季攻防战术体系与手册设计报告
 
 > **文档标识 (Document ID)**: `SOP-ANNUAL-TEAM-TACTICAL-DESIGN-V1 (2026-12 Workflow 审计修正版)`  
-> **数据基准**: `2024-2025_M01_TRADE`（最新全量采集快照）  
+> **数据基准**: `2024-2025_M04_FEB`（最新全量采集快照）  
 > **PlaybookID 独占绑定**: `4` (`Celtics Playbook`, 严格 1 对 1 独占绑定，Preflight CAS 校验 100% 通过)  
 > **全联盟权威地位**: 本报告为该队 2024-2025 赛季第一权威战术信息源，直接用于指导全维度球队研究任务。  
 
@@ -9,21 +9,21 @@
 
 ## 1. 球队风格诊断与建队思路
 
-### 1.1 现役核心轮换盘点（基于 2024-2025_M01_TRADE 真实采集）
+### 1.1 现役核心轮换盘点（基于 2024-2025_M04_FEB 真实采集）
 * **第一核心与进攻发动机**：**Jayson Tatum**（战力评分 `98`，场上主力核心），具备顶级的战术牵引力与攻坚能力。
-* **第二核心与二号终结点**：**Jaylen Brown**（战力评分 `96`），提供稳定的第二进攻发起与核心终结火力。
+* **第二核心与二号终结点**：**Jaylen Brown**（战力评分 `98`），提供稳定的第二进攻发起与核心终结火力。
 * **主力首发框架 (Starting 5)**：
   - 首发 PG: **Jrue Holiday**
   - 首发 SG: **Jaylen Brown**
   - 首发 SF: **Jayson Tatum**
   - 首发 PF: **Desmond Hardin**
   - 首发 C: **Kristaps Porzingis**
-* **主要轮换席深度 (Key Rotation)**：包含 Sam Vincent, Derrick White, Xavier Tillman, Payton Pritchard, Nerlens Noel 等核心功能球员。
+* **主要轮换席深度 (Key Rotation)**：包含 Sam Vincent, Xavier Tillman, Derrick White, Nerlens Noel, Otto Porter 等核心功能球员。
 
 ### 1.2 建队思路定调
-* **主建队路线**：**【双探花+波神+霍勒迪五外无限错位防反流】**。
+* **主建队路线**：**【Jayson Tatum 外线持球单挑与挡拆点名 + 五外射手空间体系】**。
 * **教练战术体系建议**：
-  - **PreferredSystem / ActiveSystem**：`Pace & Space`
+  - **PreferredSystem / ActiveSystem**：`Perimeter Centric`
   - **进攻重点 POE 1–3**：`Pick & Roll Offense (挡拆进攻)` → `Space The Floor (拉开空间投射)` → `Play Through Star (围绕巨头核心发起)`
   - **Freelance 1–4 优先级**：`21 (PACE)` / `5 (FOUR_OUT)` → `16 (WARRIORS)` → `18 (FLOW)` → `24 (SEVEN_SECONDS)`
   - **教练节奏与战术倾向**：`RunPlayTendency: 75`（战术纪律严明且防僵化），`Tempo: 55–60`。
@@ -99,34 +99,34 @@
 ### 4.1 常规主力槽（Regular Slots 0–29，共 28 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 0 | `FIST 14 STS DOWN` | 挡拆战术选项 | Jayson Tatum/Kristaps Porzingis 主力体系联动执行 |
-| 1 | `FIST 5 SHORT 4 CNR` | 挡拆战术选项 | Jayson Tatum/Kristaps Porzingis 主力体系联动执行 |
-| 2 | `FIST 5OUT 4` | 挡拆战术选项 | Jayson Tatum/Kristaps Porzingis 主力体系联动执行 |
-| 3 | `FIST 14 SERIES 6` | 挡拆战术选项 | Jayson Tatum/Kristaps Porzingis 主力体系联动执行 |
-| 4 | `FIST 14 POP CNR` | 挡拆外弹三分 | Jayson Tatum/Kristaps Porzingis 主力体系联动执行 |
-| 5 | `FIST 14 HORNS FLAT` | 挡拆外弹三分 | Jayson Tatum/Kristaps Porzingis 主力体系联动执行 |
-| 6 | `FIST 14 SIDE STS` | 挡拆外弹三分 | Jayson Tatum/Kristaps Porzingis 主力体系联动执行 |
-| 7 | `FIST 15 5OUT SPREAD` | 挡拆外弹三分 | Jayson Tatum/Kristaps Porzingis 主力体系联动执行 |
-| 8 | `FIST 15 POP` | 挡拆外弹三分 | Jayson Tatum/Kristaps Porzingis 主力体系联动执行 |
-| 9 | `FIST 15 SLIP` | 挡拆战术 | Jayson Tatum/Kristaps Porzingis 主力体系联动执行 |
-| 10 | `CUT 15 SLIP` | 挡拆战术 | Jayson Tatum/Jaylen Brown 核心持球与空间终结配合 |
-| 11 | `FIST 15 DOWN SPREAD` | 挡拆战术 | Jayson Tatum/Jaylen Brown 核心持球与空间终结配合 |
-| 12 | `FIST 15 GIVE HORNS` | 挡拆战术 | Jayson Tatum/Jaylen Brown 核心持球与空间终结配合 |
-| 13 | `QUICK 12 STS` | 三分 | Jayson Tatum/Jaylen Brown 核心持球与空间终结配合 |
-| 14 | `QUICK 12 HAMMER` | 三分 | Jayson Tatum/Jaylen Brown 核心持球与空间终结配合 |
-| 15 | `QUICK 12 FLARE` | 三分 | Jayson Tatum/Jaylen Brown 核心持球与空间终结配合 |
-| 16 | `QUICK 12 ELEVATOR` | 三分 | Jayson Tatum/Jaylen Brown 核心持球与空间终结配合 |
-| 17 | `FLOPPY` | 三分 | Jayson Tatum/Jaylen Brown 核心持球与空间终结配合 |
-| 18 | `QUICK 14 HAMMER` | 三分 | Jayson Tatum/Jaylen Brown 核心持球与空间终结配合 |
-| 19 | `GIVE 23 PISTOL` | 手递手 | Jayson Tatum/Jaylen Brown 核心持球与空间终结配合 |
-| 20 | `GIVE 42 HORNS FIST` | 手递手 | Jaylen Brown 与外线射手群阵地战术 |
-| 21 | `GIVE 12 FLIP` | 手递手 | Jaylen Brown 与外线射手群阵地战术 |
-| 22 | `CUT 15 HORNS ALLEY` | 切入 | Jaylen Brown 与外线射手群阵地战术 |
-| 23 | `CUT 2 ALLEY` | 切入 | Jaylen Brown 与外线射手群阵地战术 |
-| 24 | `CUT 15 RETURN ALLEY` | 切入 | Jaylen Brown 与外线射手群阵地战术 |
-| 25 | `ISO 5OUT 3` | 单打 | Jaylen Brown 与外线射手群阵地战术 |
-| 26 | `ISO 1 GO SIDE` | 单打 | Jaylen Brown 与外线射手群阵地战术 |
-| 27 | `PUNCH 13 BOX RIP` | 后卫背身单打 | Jaylen Brown 与外线射手群阵地战术 |
+| 0 | `'06 ISO 2 SIDE` | 单打 | Jayson Tatum/Kristaps Porzingis 主力体系联动执行 |
+| 1 | `'08 ISO 3 FIST` | 单打 | Jayson Tatum/Kristaps Porzingis 主力体系联动执行 |
+| 2 | `FIST 14 STS DOWN` | 挡拆战术选项 | Jayson Tatum/Kristaps Porzingis 主力体系联动执行 |
+| 3 | `FIST 5 SHORT 4 CNR` | 挡拆战术选项 | Jayson Tatum/Kristaps Porzingis 主力体系联动执行 |
+| 4 | `FIST 5OUT 4` | 挡拆战术选项 | Jayson Tatum/Kristaps Porzingis 主力体系联动执行 |
+| 5 | `FIST 14 SERIES 6` | 挡拆战术选项 | Jayson Tatum/Kristaps Porzingis 主力体系联动执行 |
+| 6 | `FIST 14 POP CNR` | 挡拆外弹三分 | Jayson Tatum/Kristaps Porzingis 主力体系联动执行 |
+| 7 | `FIST 14 HORNS FLAT` | 挡拆外弹三分 | Jayson Tatum/Kristaps Porzingis 主力体系联动执行 |
+| 8 | `FIST 14 SIDE STS` | 挡拆外弹三分 | Jayson Tatum/Kristaps Porzingis 主力体系联动执行 |
+| 9 | `FIST 15 5OUT SPREAD` | 挡拆外弹三分 | Jayson Tatum/Kristaps Porzingis 主力体系联动执行 |
+| 10 | `FIST 15 POP` | 挡拆外弹三分 | Jayson Tatum/Jaylen Brown 核心持球与空间终结配合 |
+| 11 | `FIST 15 SLIP` | 挡拆战术 | Jayson Tatum/Jaylen Brown 核心持球与空间终结配合 |
+| 12 | `CUT 15 SLIP` | 挡拆战术 | Jayson Tatum/Jaylen Brown 核心持球与空间终结配合 |
+| 13 | `FIST 15 DOWN SPREAD` | 挡拆战术 | Jayson Tatum/Jaylen Brown 核心持球与空间终结配合 |
+| 14 | `FIST 15 GIVE HORNS` | 挡拆战术 | Jayson Tatum/Jaylen Brown 核心持球与空间终结配合 |
+| 15 | `QUICK 12 STS` | 三分 | Jayson Tatum/Jaylen Brown 核心持球与空间终结配合 |
+| 16 | `QUICK 12 HAMMER` | 三分 | Jayson Tatum/Jaylen Brown 核心持球与空间终结配合 |
+| 17 | `QUICK 12 FLARE` | 三分 | Jayson Tatum/Jaylen Brown 核心持球与空间终结配合 |
+| 18 | `QUICK 12 ELEVATOR` | 三分 | Jayson Tatum/Jaylen Brown 核心持球与空间终结配合 |
+| 19 | `FLOPPY` | 三分 | Jayson Tatum/Jaylen Brown 核心持球与空间终结配合 |
+| 20 | `QUICK 14 HAMMER` | 三分 | Jaylen Brown 与外线射手群阵地战术 |
+| 21 | `GIVE 23 PISTOL` | 手递手 | Jaylen Brown 与外线射手群阵地战术 |
+| 22 | `GIVE 42 HORNS FIST` | 手递手 | Jaylen Brown 与外线射手群阵地战术 |
+| 23 | `GIVE 12 FLIP` | 手递手 | Jaylen Brown 与外线射手群阵地战术 |
+| 24 | `CUT 15 HORNS ALLEY` | 切入 | Jaylen Brown 与外线射手群阵地战术 |
+| 25 | `CUT 2 ALLEY` | 切入 | Jaylen Brown 与外线射手群阵地战术 |
+| 26 | `CUT 15 RETURN ALLEY` | 切入 | Jaylen Brown 与外线射手群阵地战术 |
+| 27 | `ISO 5OUT 3` | 单打 | Jaylen Brown 与外线射手群阵地战术 |
 | 28–29 | *(Empty)* | *(None)* | 保留空槽保持清爽 |
 
 ### 4.2 替补与衔接段槽（Bench Slots 30–49，共 10 槽占用）
@@ -177,13 +177,13 @@
 | **Jrue Holiday** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
 | **Jaylen Brown** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
 | **Jayson Tatum** | SF | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
-| **Desmond Hardin** | PF | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
-| **Kristaps Porzingis** | C | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
+| **Desmond Hardin** | PF | `8 (Post Low)` | `9 (Post High)` | `13 (Handoff Pass)` | `4 (P&R Handler)` | `True` | `88`（主力轮换战术纪律） |
+| **Kristaps Porzingis** | C | `8 (Post Low)` | `14 (3 PT)` | `13 (Handoff Pass)` | `4 (P&R Handler)` | `True` | `88`（主力轮换战术纪律） |
 | **Sam Vincent** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Derrick White** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
 | **Xavier Tillman** | C | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
-| **Payton Pritchard** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Nerlens Noel** | C | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
+| **Derrick White** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
+| **Nerlens Noel** | C | `8 (Post Low)` | `9 (Post High)` | `13 (Handoff Pass)` | `4 (P&R Handler)` | `True` | `88`（主力轮换战术纪律） |
+| **Otto Porter** | SF | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
 
 ---
 

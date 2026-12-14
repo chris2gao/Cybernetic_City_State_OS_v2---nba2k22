@@ -1,7 +1,7 @@
 # 奥兰多魔术 (ORL) 2024-25 赛季攻防战术体系与手册设计报告
 
 > **文档标识 (Document ID)**: `SOP-ANNUAL-TEAM-TACTICAL-DESIGN-V1 (2026-12 Workflow 审计修正版)`  
-> **数据基准**: `2024-2025_M01_TRADE`（最新全量采集快照）  
+> **数据基准**: `2024-2025_M04_FEB`（最新全量采集快照）  
 > **PlaybookID 独占绑定**: `14` (`Magic Playbook`, 严格 1 对 1 独占绑定，Preflight CAS 校验 100% 通过)  
 > **全联盟权威地位**: 本报告为该队 2024-2025 赛季第一权威战术信息源，直接用于指导全维度球队研究任务。  
 
@@ -9,16 +9,16 @@
 
 ## 1. 球队风格诊断与建队思路
 
-### 1.1 现役核心轮换盘点（基于 2024-2025_M01_TRADE 真实采集）
-* **第一核心与进攻发动机**：**Jalen Suggs**（战力评分 `90`，场上主力核心），具备顶级的战术牵引力与攻坚能力。
-* **第二核心与二号终结点**：**Franz Wagner**（战力评分 `81`），提供稳定的第二进攻发起与核心终结火力。
+### 1.1 现役核心轮换盘点（基于 2024-2025_M04_FEB 真实采集）
+* **第一核心与进攻发动机**：**Jalen Suggs**（战力评分 `98`，场上主力核心），具备顶级的战术牵引力与攻坚能力。
+* **第二核心与二号终结点**：**Arvydas Sabonis**（战力评分 `98`），提供稳定的第二进攻发起与核心终结火力。
 * **主力首发框架 (Starting 5)**：
   - 首发 PG: **Jalen Suggs**
   - 首发 SG: **Barry Stevens**
   - 首发 SF: **Franz Wagner**
   - 首发 PF: **Jonathan Isaac**
-  - 首发 C: **Wendell Carter Jr.**
-* **主要轮换席深度 (Key Rotation)**：包含 Cole Anthony, Ralph Lewis, Goga Bitadze, Kentavious Caldwell-Pope, Moritz Wagner 等核心功能球员。
+  - 首发 C: **Arvydas Sabonis**
+* **主要轮换席深度 (Key Rotation)**：包含 Anthony Watson, Cole Anthony, Ralph Lewis, Wendell Carter Jr., Goga Bitadze 等核心功能球员。
 
 ### 1.2 建队思路定调
 * **主建队路线**：**【高大化锋线撕咬 + 班凯罗/瓦格纳突分手递手流】**。
@@ -47,12 +47,12 @@
    - `FIST 5 SHORT 4 CNR` *(挡拆选项)*：破包夹短顺下分球，精准找底角大空位射手。
    - `ISO 1 GO SIDE` *(单打)*：转换推进或错位防守时的强行一对一撕裂。
    - `PUNCH 13 BOX RIP` *(背身/错位)*：牛角背掩护接球背身硬吃对方防守弱环。
-2. **Franz Wagner（核心专属战术池，4 个）**：
+2. **Arvydas Sabonis（核心专属战术池，4 个）**：
    - `QUICK 12 STS` *(三分)*：连环无球掩护兜出，专打二号位高效接球投篮。
    - `QUICK 12 HAMMER` *(三分)*：弱侧底角锤子战术，强侧突分后定点致命三分。
    - `FIST 15 SLIP` *(挡拆)*：假掩护直接滑切空接顺下，高效破除对手无限换防。
    - `GIVE 23 PISTOL` *(手递手)*：边线手枪战术推进，手递手接球直接攻筐或追身中投。
-3. **Cole Anthony（第六人核心替补战术池，3 个，装配入 Bench 槽）**：
+3. **Anthony Watson（第六人核心替补战术池，3 个，装配入 Bench 槽）**：
    - `FIST 15` *(基础挡拆选项)*：替补席清晰高效的双人挡拆。
    - `QUICK 13 FLARE` *(三分)*：外弹掩护接球跳投三分。
    - `PUNCH 24` *(背身单打)*：腰位错位单挑惩罚替补防守短板。
@@ -99,51 +99,51 @@
 ### 4.1 常规主力槽（Regular Slots 0–29，共 28 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 0 | `FIST 5 SHORT 4 CNR` | 挡拆战术选项 | Jalen Suggs/Wendell Carter Jr. 主力体系联动执行 |
-| 1 | `FIST 5 SHORT` | 挡拆战术选项 | Jalen Suggs/Wendell Carter Jr. 主力体系联动执行 |
-| 2 | `FIST 5OUT 4` | 挡拆战术选项 | Jalen Suggs/Wendell Carter Jr. 主力体系联动执行 |
-| 3 | `FIST "1-4" SHORT` | 挡拆战术选项 | Jalen Suggs/Wendell Carter Jr. 主力体系联动执行 |
-| 4 | `FIST 14 STS DOWN` | 挡拆战术选项 | Jalen Suggs/Wendell Carter Jr. 主力体系联动执行 |
-| 5 | `FIST 15 POP` | 挡拆外弹三分 | Jalen Suggs/Wendell Carter Jr. 主力体系联动执行 |
-| 6 | `FIST 14 POP CNR` | 挡拆外弹三分 | Jalen Suggs/Wendell Carter Jr. 主力体系联动执行 |
-| 7 | `FIST 14 HORNS FLAT` | 挡拆外弹三分 | Jalen Suggs/Wendell Carter Jr. 主力体系联动执行 |
-| 8 | `FIST 12 POP` | 挡拆外弹三分 | Jalen Suggs/Wendell Carter Jr. 主力体系联动执行 |
-| 9 | `FIST 14 SIDE STS` | 挡拆外弹三分 | Jalen Suggs/Wendell Carter Jr. 主力体系联动执行 |
-| 10 | `FIST 14 POP` | 挡拆外弹中投 | Jalen Suggs/Franz Wagner 核心持球与空间终结配合 |
-| 11 | `FIST 15 SLIP` | 挡拆战术 | Jalen Suggs/Franz Wagner 核心持球与空间终结配合 |
-| 12 | `CUT 15 SLIP` | 挡拆战术 | Jalen Suggs/Franz Wagner 核心持球与空间终结配合 |
-| 13 | `FIST 12 PISTOL` | 挡拆战术 | Jalen Suggs/Franz Wagner 核心持球与空间终结配合 |
-| 14 | `FIST 5OUT` | 挡拆战术 | Jalen Suggs/Franz Wagner 核心持球与空间终结配合 |
-| 15 | `GIVE 52` | 手递手 | Jalen Suggs/Franz Wagner 核心持球与空间终结配合 |
-| 16 | `GIVE 53` | 手递手 | Jalen Suggs/Franz Wagner 核心持球与空间终结配合 |
-| 17 | `GIVE 52 5OUT` | 手递手 | Jalen Suggs/Franz Wagner 核心持球与空间终结配合 |
-| 18 | `GIVE 42 HORNS FIST` | 手递手 | Jalen Suggs/Franz Wagner 核心持球与空间终结配合 |
-| 19 | `FLOPPY` | 三分 | Jalen Suggs/Franz Wagner 核心持球与空间终结配合 |
-| 20 | `QUICK 12 HAMMER` | 三分 | Franz Wagner 与外线射手群阵地战术 |
-| 21 | `QUICK 12 FLARE` | 三分 | Franz Wagner 与外线射手群阵地战术 |
-| 22 | `QUICK 12 STS` | 三分 | Franz Wagner 与外线射手群阵地战术 |
-| 23 | `QUICK 3 RIP 5OUT` | 三分 | Franz Wagner 与外线射手群阵地战术 |
-| 24 | `CUT 15 HORNS ALLEY` | 切入 | Franz Wagner 与外线射手群阵地战术 |
-| 25 | `CUT 14 ALLEY` | 切入 | Franz Wagner 与外线射手群阵地战术 |
-| 26 | `HIGH 15 CLEAR` | 高位背身单打 | Franz Wagner 与外线射手群阵地战术 |
-| 27 | `PUNCH 13 BOX RIP` | 后卫背身单打 | Franz Wagner 与外线射手群阵地战术 |
+| 0 | `FIST 5 SHORT 4 CNR` | 挡拆战术选项 | Jalen Suggs/Arvydas Sabonis 主力体系联动执行 |
+| 1 | `FIST 5 SHORT` | 挡拆战术选项 | Jalen Suggs/Arvydas Sabonis 主力体系联动执行 |
+| 2 | `FIST 5OUT 4` | 挡拆战术选项 | Jalen Suggs/Arvydas Sabonis 主力体系联动执行 |
+| 3 | `FIST "1-4" SHORT` | 挡拆战术选项 | Jalen Suggs/Arvydas Sabonis 主力体系联动执行 |
+| 4 | `FIST 14 STS DOWN` | 挡拆战术选项 | Jalen Suggs/Arvydas Sabonis 主力体系联动执行 |
+| 5 | `FIST 15 POP` | 挡拆外弹三分 | Jalen Suggs/Arvydas Sabonis 主力体系联动执行 |
+| 6 | `FIST 14 POP CNR` | 挡拆外弹三分 | Jalen Suggs/Arvydas Sabonis 主力体系联动执行 |
+| 7 | `FIST 14 HORNS FLAT` | 挡拆外弹三分 | Jalen Suggs/Arvydas Sabonis 主力体系联动执行 |
+| 8 | `FIST 12 POP` | 挡拆外弹三分 | Jalen Suggs/Arvydas Sabonis 主力体系联动执行 |
+| 9 | `FIST 14 SIDE STS` | 挡拆外弹三分 | Jalen Suggs/Arvydas Sabonis 主力体系联动执行 |
+| 10 | `FIST 14 POP` | 挡拆外弹中投 | Jalen Suggs/Arvydas Sabonis 核心持球与空间终结配合 |
+| 11 | `FIST 15 SLIP` | 挡拆战术 | Jalen Suggs/Arvydas Sabonis 核心持球与空间终结配合 |
+| 12 | `CUT 15 SLIP` | 挡拆战术 | Jalen Suggs/Arvydas Sabonis 核心持球与空间终结配合 |
+| 13 | `FIST 12 PISTOL` | 挡拆战术 | Jalen Suggs/Arvydas Sabonis 核心持球与空间终结配合 |
+| 14 | `FIST 5OUT` | 挡拆战术 | Jalen Suggs/Arvydas Sabonis 核心持球与空间终结配合 |
+| 15 | `GIVE 52` | 手递手 | Jalen Suggs/Arvydas Sabonis 核心持球与空间终结配合 |
+| 16 | `GIVE 53` | 手递手 | Jalen Suggs/Arvydas Sabonis 核心持球与空间终结配合 |
+| 17 | `GIVE 52 5OUT` | 手递手 | Jalen Suggs/Arvydas Sabonis 核心持球与空间终结配合 |
+| 18 | `GIVE 42 HORNS FIST` | 手递手 | Jalen Suggs/Arvydas Sabonis 核心持球与空间终结配合 |
+| 19 | `FLOPPY` | 三分 | Jalen Suggs/Arvydas Sabonis 核心持球与空间终结配合 |
+| 20 | `QUICK 12 HAMMER` | 三分 | Arvydas Sabonis 与外线射手群阵地战术 |
+| 21 | `QUICK 12 FLARE` | 三分 | Arvydas Sabonis 与外线射手群阵地战术 |
+| 22 | `QUICK 12 STS` | 三分 | Arvydas Sabonis 与外线射手群阵地战术 |
+| 23 | `QUICK 3 RIP 5OUT` | 三分 | Arvydas Sabonis 与外线射手群阵地战术 |
+| 24 | `CUT 15 HORNS ALLEY` | 切入 | Arvydas Sabonis 与外线射手群阵地战术 |
+| 25 | `CUT 14 ALLEY` | 切入 | Arvydas Sabonis 与外线射手群阵地战术 |
+| 26 | `HIGH 15 CLEAR` | 高位背身单打 | Arvydas Sabonis 与外线射手群阵地战术 |
+| 27 | `PUNCH 13 BOX RIP` | 后卫背身单打 | Arvydas Sabonis 与外线射手群阵地战术 |
 | 28–29 | *(Empty)* | *(None)* | 保留空槽保持清爽 |
 
 ### 4.2 替补与衔接段槽（Bench Slots 30–49，共 12 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 30 | `GIVE 52 FLOPPY` | 手递手 | Cole Anthony 领衔替补阵容衔接段战术 |
-| 31 | `GIVE 35 ELBOW PITCH` | 手递手 | Cole Anthony 领衔替补阵容衔接段战术 |
-| 32 | `GIVE 51 5OUT` | 手递手 | Cole Anthony 领衔替补阵容衔接段战术 |
-| 33 | `FIST 15` | 挡拆战术选项 | Cole Anthony 领衔替补阵容衔接段战术 |
-| 34 | `FIST 14 SERIES 6` | 挡拆战术选项 | Cole Anthony 领衔替补阵容衔接段战术 |
-| 35 | `FIST 15 DOWN SPREAD` | 挡拆战术 | Cole Anthony 领衔替补阵容衔接段战术 |
+| 30 | `GIVE 52 FLOPPY` | 手递手 | Anthony Watson 领衔替补阵容衔接段战术 |
+| 31 | `GIVE 35 ELBOW PITCH` | 手递手 | Anthony Watson 领衔替补阵容衔接段战术 |
+| 32 | `GIVE 51 5OUT` | 手递手 | Anthony Watson 领衔替补阵容衔接段战术 |
+| 33 | `FIST 15` | 挡拆战术选项 | Anthony Watson 领衔替补阵容衔接段战术 |
+| 34 | `FIST 14 SERIES 6` | 挡拆战术选项 | Anthony Watson 领衔替补阵容衔接段战术 |
+| 35 | `FIST 15 DOWN SPREAD` | 挡拆战术 | Anthony Watson 领衔替补阵容衔接段战术 |
 | 36 | `CUT 5 OUT` | 切入 | 【全队通用容灾】五外无球后门空切，核心伤停时保底稳定袭筐 |
 | 37 | `21 DELAY GIVE` | 手递手 | 【全队通用容灾】弧顶延迟发牌手递手，避免陷入停球盲目单打 |
 | 38 | `FLOPPY` | 三分 | 【全队通用容灾】经典双底线掩护射手兜出，高容错制造空位三分 |
 | 39 | `FIST 15` | 挡拆战术选项 | 【全队通用容灾】基础高位 1-5 挡拆多选项，全员可用破僵局 |
-| 40 | `CUT 15 HOOK ALLEY` | 切入 | Cole Anthony 领衔替补阵容衔接段战术 |
-| 41 | `QUICK 13 CURL` | 中投 | Cole Anthony 领衔替补阵容衔接段战术 |
+| 40 | `CUT 15 HOOK ALLEY` | 切入 | Anthony Watson 领衔替补阵容衔接段战术 |
+| 41 | `QUICK 13 CURL` | 中投 | Anthony Watson 领衔替补阵容衔接段战术 |
 | 40–49 | *(Empty)* | *(None)* | 保留空槽保持清爽 |
 
 ### 4.3 末段关键球槽（Endgame Slots 50–59，共 6 槽占用）
@@ -179,21 +179,21 @@
 | **Jalen Suggs** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
 | **Barry Stevens** | SG | `4 (P&R Handler)` | `1 (Isolation)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
 | **Franz Wagner** | SF | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
-| **Jonathan Isaac** | PF | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
-| **Wendell Carter Jr.** | C | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
+| **Jonathan Isaac** | PF | `8 (Post Low)` | `9 (Post High)` | `13 (Handoff Pass)` | `4 (P&R Handler)` | `True` | `88`（主力轮换战术纪律） |
+| **Arvydas Sabonis** | C | `8 (Post Low)` | `9 (Post High)` | `13 (Handoff Pass)` | `4 (P&R Handler)` | `True` | `88`（主力轮换战术纪律） |
+| **Anthony Watson** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
 | **Cole Anthony** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Ralph Lewis** | SG | `11 (Cutter)` | `4 (P&R Handler)` | `11 (Cutter)` | `10 (Guard Post)` | `False` | `80`（主力轮换战术纪律） |
-| **Goga Bitadze** | C | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
-| **Kentavious Caldwell-Pope** | SG | `11 (Cutter)` | `14 (3 PT)` | `11 (Cutter)` | `10 (Guard Post)` | `False` | `80`（主力轮换战术纪律） |
-| **Moritz Wagner** | PF | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
+| **Ralph Lewis** | SG | `4 (P&R Handler)` | `1 (Isolation)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
+| **Wendell Carter Jr.** | C | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
+| **Goga Bitadze** | C | `8 (Post Low)` | `9 (Post High)` | `13 (Handoff Pass)` | `4 (P&R Handler)` | `True` | `88`（主力轮换战术纪律） |
 
 ---
 
 ## 6. 下游轮换与无形资产联动微调建议
 
 1. **核心出场时间锁定**：
-   - 依据 Section 3.3 约束表，确保第一核心 **Jalen Suggs** 出场 **34–35 分钟**，第二核心 **Franz Wagner** 出场 **32–34 分钟**；
+   - 依据 Section 3.3 约束表，确保第一核心 **Jalen Suggs** 出场 **34–35 分钟**，第二核心 **Arvydas Sabonis** 出场 **32–34 分钟**；
    - 替补深层轮换人数锁定为 9–10 人，避免 12 人大均摊稀释球星统治力。
 2. **无形资产逆向求解边界**：
-   - 核心首发（Jalen Suggs, Barry Stevens, Franz Wagner, Jonathan Isaac, Wendell Carter Jr.）无形资产设定在 `82–96` 之间以确保出场时间；
+   - 核心首发（Jalen Suggs, Barry Stevens, Franz Wagner, Jonathan Isaac, Arvydas Sabonis）无形资产设定在 `82–96` 之间以确保出场时间；
    - 防守漏洞与边缘替补无形资产坚决压制至 `25–40`，迫使系统 AI 自动压缩其出场分钟数至安全阈值。

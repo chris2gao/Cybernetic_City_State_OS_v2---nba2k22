@@ -2,7 +2,7 @@
 
 > **文档标识**: `STATE-ROLE-DATA-ANALYSIS-DECISION-CURRENT`  
 > **所属角色**: `data_analysis_and_decision` (数据分析与决策角色)  
-> **更新时间**: 2026-12-11  
+> **更新时间**: 2026-12-13  
 > **当前状态**: `WORKBENCH_ACTIVE_SYNCHRONIZED`  
 > **核心作用**: 实时记录当前工作台活动基线、已发布交付物账本、未决事项与新窗口交接步骤。
 
@@ -170,6 +170,17 @@
      2. **修复 `PeakStart/PeakEnd` (`0x72`) 早衰截断**：修正 `Barkley (24-30→24-33)`、`Vern Fleming (25-28→24-31)` 及大批 `21-24` / `22-25` / `23-26` / `24-27` 早衰截断（`Zack Strong`、`Rob Tinsley`、`James Bradley`、`Helmut Kramer`、`Greg Wiltjer` 等）；
      3. **补全 `HighWorkEthic / PositivelyMotivated` 并清除误设 `LaidBack / NegativelyMotivated`**；
      4. **1986-87 赛季真实化技能徽章校准**：为 1984 届 25 名与 1985/1986 届 131 名（50 名历史球星专属配置 + 81 名实机属性/1986-87 实测数据合成）完成徽章校准，100% CAS 回读并双写同步全部 156 条至 `2024-2025_M02_DEC`（保持 SQLite `0x441` 掩码=1）。回执：`C:\nba2k22\exports\20261211_1984_draft_1986_badges_fix\1984_DRAFT_1986_BADGES_AND_GROWTH_RECEIPT.json` 与 `C:\nba2k22\exports\20261211_1985_1986_draft_1986_badges_fix\1985_1986_DRAFT_BADGES_AND_GROWTH_RECEIPT.json`。
+
+17. **Season 4 (`2024-2025_M04_FEB`) 双轨时间线现役校准、体系差异化、模拟侧重/倾向/训练全维修复与规范固化（2026-12-13）**
+   - **双轨现役校准 (`src/calibrate_active_players_dual_timeline.py --commit`)**:
+     - 下调现代球员 `Jalen Green` 至 2026 现实水准（`Pot 94→82`、`Peak 26-32→22-26`、`Mid 96→81`、`3PT 97→79`、徽章降档）；
+     - 补全 `Nikola Jokic` 缺失组织徽章（`Dimer 4`、`FloorGeneral 4`、`BreakStarter 4`、`NeedleThreader 4`、`Unpluckable 3`）与 `Trae Young` 控场徽章；清除中锋误挂 `GiantSlayer`（7 名球员实机+SQLite 同步）。
+   - **核心排序/体系/模拟侧重/倾向/训练五大修复**:
+     - `build_season3_tactical_designs.py` + `compile_season3_tactics_phase2.py`：引入 `raw_struct` 80 项徽章与 `overall_rating` 排序、动态区分 `Triangle (5)`（如 CHI 乔丹）/ `Post Centric (4)`（如 DEN 约基奇、HOU 奥拉朱旺）/ `Seven Seconds (6)` / `Perimeter Centric (3)` 并同步 `ActiveSystem`，解锁策应大核 `Initiator = True`；
+     - `apply_season3_sim_focus.py`：支持 `Triangle (POE_Offense=2)`，`Option 1~3` 100% 对齐真核（`CHI: Jordan`, `DEN: Jokic`, `ATL: Trae Young`）；
+     - `apply_season3_tendencies_and_training.py`：修复 `determine_training_template` 导致核心得分手误判 `DEFENSIVE (3)` 的 Bug，确保 `C1` 享受 `Shot=92, Touches=95`；
+     - `apply_season3_intangibles.py`：修复跨队同名球员（`ORL/POR Arvydas Sabonis`）SQLite 同步按 `team_id` 精确匹配。
+   - **规范与审核门禁固化**: 已将上述规则写入 `Doc 85`、`Doc 86`、`Doc 97`、`Doc 99`；在 `audit_workflow_deliverables.py` 新增 `TEST-TT-05` 与 `TEST-SIM-05` 阻塞门禁及对应单测（`3 passed`）。实机联合审核（`2024-2025_M04_FEB`，`NBA2K22.exe` PID `11040`）：**`PASS_WITH_NON_BLOCKING_NOTES` (`reject=0, blocker=0, warning=29`)**，回执：`C:\nba2k22\exports\20261213_2024_2025_all_tasks_audit\SEASON4_ALL_TASKS_LIVE_AUDIT_RECEIPT_V2.json`。
 
 ---
 

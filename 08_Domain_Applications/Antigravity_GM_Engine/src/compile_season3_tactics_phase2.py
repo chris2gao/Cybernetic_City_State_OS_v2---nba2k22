@@ -194,11 +194,28 @@ def parse_report_to_spec(team: str, report_path: Path, team_id: int, coach_vals:
             })
     assert len(player_playtypes) >= 8, f"{team}: too few players parsed ({len(player_playtypes)})"
 
-    # 3. 教练设置与 POE
+    # 3. 教练设置与 POE (从报告 Section 1 解析体系并映射 ActiveSystem)
+    system_map = [
+        ("Triangle", 5),
+        ("Seven Seconds", 6),
+        ("Post Centric", 4),
+        ("Perimeter Centric", 3),
+        ("Pace & Space", 2),
+        ("Grit & Grind", 1),
+        ("Defense", 7),
+        ("Balanced", 0),
+    ]
+    parsed_sys = None
+    sec1 = doc.split("## 2.")[0] if "## 2." in doc else doc[:1500]
+    for s_name, s_code in system_map:
+        if s_name in sec1:
+            parsed_sys = s_code
+            break
+
     settings = {
         "PlaybookID": EXCLUSIVE_PLAYBOOK_ENUM[team],
-        "PreferredSystem": coach_vals.get("PreferredSystem", 0),
-        "ActiveSystem": coach_vals.get("ActiveSystem", 0),
+        "PreferredSystem": parsed_sys if parsed_sys is not None else coach_vals.get("PreferredSystem", 0),
+        "ActiveSystem": parsed_sys if parsed_sys is not None else coach_vals.get("ActiveSystem", 0),
         "FreelanceType": coach_vals.get("FreelanceType", 0),
         "FreelanceType2": coach_vals.get("FreelanceType2", 0),
         "FreelanceType3": coach_vals.get("FreelanceType3", 0),

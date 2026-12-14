@@ -22,6 +22,7 @@ from pathlib import Path
 ROOT = Path(r"E:\workspace\Cybernetic_City_State_OS_v2 - nba2k22\08_Domain_Applications\Antigravity_GM_Engine")
 DB_PATH = Path(r"C:\nba2k22\saves\MyLEAGUE0005\league_state.sqlite")
 CATALOG_PATH = ROOT / "web_gm" / "knowledge" / "plays" / "native_plays_complete_catalog_v1.json"
+BADGE_PROFILE_PATH = ROOT / "world_data_prototype" / "player_detail_native_profile.json"
 S2_REPORTS_DIR = ROOT / "docs" / "tactical_designs_2022_2023"
 S3_REPORTS_DIR = ROOT / "docs" / "tactical_designs_2023_2024"
 S3_REPORTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -61,6 +62,33 @@ TEAMS_CONFIG = {
 
 SPACING_SYSTEMS = {"Pace & Space", "Seven Seconds", "Perimeter Centric"}
 
+SYSTEM_SIGNATURE_PLAYS = {
+    "Triangle": [
+        ("PUNCH 42 TOP TRI", "背身单打", "三角进攻强侧低位轴心与弱侧切入联动"),
+        ("ISO 13 PUNCH", "单打", "三角进攻翼侧单打转背身终结"),
+        ("'00 PUNCH 14 FLOPPY", "背身单打", "内线背身牵制后射手兜出双掩护"),
+        ("GIVE 15", "手递手", "高位轴心手递手切入配合"),
+    ],
+    "Post Centric": [
+        ("'00 PUNCH 15", "背身单打", "中锋低位要位强吃或高低位策应"),
+        ("'04 PUNCH 14 SPREAD", "背身单打", "四外一内拉开空间低位背身单打"),
+        ("'06 PUNCH 15 FIST", "背身单打", "内线要位未果转高位挡拆二次发起"),
+        ("CUT 2 DIVE 4 OUT", "切入", "内线策应吸引包夹后的空切袭筐"),
+    ],
+    "Seven Seconds": [
+        ("QUICK 12 FLARE", "三分", "七秒快攻落位后外弹抢投三分"),
+        ("FIST 15 5OUT SPREAD", "挡拆外弹三分", "高速五外拉开高位挡拆发起"),
+        ("QUICK HORNS 2", "三分", "牛角双掩护高速兜出投射三分"),
+        ("FIST 14 POP CNR", "挡拆外弹三分", "早攻高位挡拆外弹底角三分"),
+    ],
+    "Perimeter Centric": [
+        ("'06 ISO 2 SIDE", "单打", "外线核心边路清空单打"),
+        ("'08 ISO 3 FIST", "单打", "侧翼单打转高位挡拆惩罚换防"),
+        ("QUICK 12 HAMMER", "三分", "强侧突分后弱侧底角锤子战术"),
+        ("FLOPPY", "三分", "双底线掩护外线核心兜出投射"),
+    ],
+}
+
 # 备选高空间 UI 可见三分/外弹补充战术池 (均属 in_ui_playbook_pool=True)
 EXTRA_SPACING_PLAYS = [
     ("QUICK 12 HAMMER", "三分", "弱侧底角锤子战术，强侧突分后定点三分"),
@@ -77,6 +105,14 @@ EXTRA_SPACING_PLAYS = [
     ("QUICK 42 STS", "三分", "内线掩护后侧翼连续兜出三分"),
     ("QUICK HORNS 2", "三分", "牛角双掩护后卫兜出投射三分"),
     ("QUICK 32 RIP", "三分", "弱侧背掩护反跑底角三分"),
+    ("FIST 12 POP", "挡拆外弹三分", "弧顶1-2挡拆掩护人外弹投三分"),
+    ("FIST 12 POP 2", "挡拆外弹三分", "弧顶1-2挡拆双外弹投射"),
+    ("FIST 14 KICK", "三分", "高位挡拆突分外线射手三分"),
+    ("FIST 14 HORNS", "挡拆外弹三分", "牛角高位挡拆外弹投射"),
+    ("'06 FIST 12 SPREAD", "三分", "五外拉开1-2挡拆三分机会"),
+    ("'87 FIST 12 OUT", "三分", "1-2挡拆外撤接球三分"),
+    ("FIST 14 CLEAR", "挡拆外弹三分", "清空强侧1-4挡拆外弹"),
+    ("FIST 13 WIDE", "三分", "侧翼宽空间挡拆三分"),
 ]
 
 
@@ -84,6 +120,32 @@ def load_catalog() -> dict:
     data = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
     plays = data.get("plays", [])
     return {p["name"]: p for p in plays if isinstance(p, dict) and "name" in p}
+
+
+def load_badge_fields() -> dict:
+    if not BADGE_PROFILE_PATH.exists():
+        return {}
+    data = json.loads(BADGE_PROFILE_PATH.read_text(encoding="utf-8"))
+    return {k: v for k, v in data.get("badge_fields", {}).items() if v.get("kind") == "LEVEL"}
+
+
+def decode_badges_from_raw(raw: bytes, badge_fields: dict) -> dict:
+    if not raw or not badge_fields:
+        return {}
+    out = {}
+    for bname, meta in badge_fields.items():
+        off, w, sb = meta["offset"], meta["width"], meta["start_bit"]
+        if off < len(raw):
+            val = (raw[off] >> sb) & ((1 << w) - 1)
+            if val > 0:
+                out[bname] = val
+    return out
+
+
+def raw_attr(raw: bytes, off: int, fallback: int) -> int:
+    if raw and len(raw) > off:
+        return 25 + raw[off] // 3
+    return fallback
 
 
 def decode_full_name(raw: bytes, fallback: str) -> str:
@@ -95,8 +157,8 @@ def decode_full_name(raw: bytes, fallback: str) -> str:
     return full if full else fallback
 
 
-def calc_position_aware_value(attrs: dict, pos: str, stats: dict) -> float:
-    """Position-aware player impact score combining full offense/defense + real MPG/stats."""
+def calc_position_aware_value(attrs: dict, pos: str, stats: dict, badge_score: float = 0.0, db_ovr: float = None) -> float:
+    """Position-aware player impact score combining offense/defense, badges, OVR, and stats."""
     v = lambda k, d=55: float(attrs.get(k, {}).get("value") or d)
     p3 = v("3pt_shot", 60)
     pmid = v("mid_range_shot", 65)
@@ -131,22 +193,26 @@ def calc_position_aware_value(attrs: dict, pos: str, stats: dict) -> float:
             + 0.13 * per_def + 0.10 * lat_q + 0.09 * dreb
             + 0.07 * int_def + 0.07 * off_cons + 0.06 * shot_iq
         )
-    else:  # PF / C
+    else:  # PF / C: include mid-range, ball-control, and playmaking so elite hubs like Jokic rank #1
         base = (
-            0.14 * pclose + 0.12 * sdunk + 0.12 * int_def + 0.12 * dreb
-            + 0.10 * blk + 0.08 * oreb + 0.10 * p3 + 0.08 * pmid
-            + 0.07 * def_cons + 0.07 * playup
+            0.12 * pclose + 0.10 * sdunk + 0.11 * int_def + 0.11 * dreb
+            + 0.08 * blk + 0.07 * oreb + 0.10 * p3 + 0.10 * pmid
+            + 0.08 * pass_acc + 0.06 * ball + 0.07 * playup
         )
 
-    # Real game stats bonus if observed in current snapshot
+    # Real game stats bonus only when meaningful sample exists
+    gp = int(stats.get("gp") or 0)
     mpg = float(stats.get("mpg") or 0.0)
     ppg = float(stats.get("ppg") or 0.0)
     apg = float(stats.get("apg") or 0.0)
     rpg = float(stats.get("rpg") or 0.0)
-    stat_bonus = min(14.0, mpg * 0.25 + ppg * 0.20 + apg * 0.35 + rpg * 0.20)
-    # Slight penalty for very low stamina bench/two-way fillers
+    stat_bonus = min(14.0, mpg * 0.22 + ppg * 0.22 + apg * 0.35 + rpg * 0.18) if gp >= 3 else 0.0
     stam_adj = 0.0 if stam >= 75 else -4.0
-    return round(base + stat_bonus + stam_adj, 2)
+
+    core_score = base + stat_bonus + stam_adj + min(18.0, badge_score)
+    if db_ovr and db_ovr >= 60:
+        return round(0.45 * db_ovr + 0.55 * core_score, 2)
+    return round(core_score, 2)
 
 
 def load_latest_season3_data(season: str = "2023_2024"):
@@ -169,13 +235,14 @@ def load_latest_season3_data(season: str = "2023_2024"):
 
     # Load player_monthly_stats if available for this snapshot
     stats_map = {}
-    for tid, pname, mpg, ppg, rpg, apg in cursor.execute("""
-        SELECT team_id, player_name, minutes_per_game, ppg, rpg, apg
+    for tid, pname, gp, ovr, mpg, ppg, rpg, apg in cursor.execute("""
+        SELECT team_id, player_name, games_played, overall_rating, minutes_per_game, ppg, rpg, apg
         FROM player_monthly_stats
         WHERE snapshot_id=?
     """, (snapshot_id,)):
-        stats_map[(tid, pname.lower())] = {"mpg": mpg, "ppg": ppg, "rpg": rpg, "apg": apg}
+        stats_map[(tid, pname.lower())] = {"gp": gp, "ovr": ovr, "mpg": mpg, "ppg": ppg, "rpg": rpg, "apg": apg}
 
+    badge_fields = load_badge_fields()
     pos_map = {0: "PG", 1: "SG", 2: "SF", 3: "PF", 4: "C"}
     rosters = {}
     for tid, slot, db_name, d_json, raw in cursor.execute("""
@@ -185,16 +252,25 @@ def load_latest_season3_data(season: str = "2023_2024"):
         ORDER BY team_id, roster_slot
     """, (snapshot_id,)):
         d = json.loads(d_json) if d_json else {}
-        attrs = d.get("attributes", {})
+        attrs = dict(d.get("attributes", {}))
+        # Sync key attributes directly from raw_struct if available
+        for k_attr, off in [("driving_layup", 0x420), ("mid_range_shot", 0x425), ("3pt_shot", 0x426), ("ball_control", 0x428), ("passing_accuracy", 0x42B), ("interior_defense", 0x42D), ("perimeter_defense", 0x42E), ("block", 0x431)]:
+            if raw and len(raw) > off:
+                attrs[k_attr] = {"value": raw_attr(raw, off, 60)}
+
         full_name = decode_full_name(raw, db_name)
         pos_id = raw[0xF9] & 0x07 if raw and len(raw) > 0xF9 else 2
         pos2_id = (raw[0xF9] >> 3) & 0x07 if raw and len(raw) > 0xF9 else pos_id
         pos = pos_map.get(pos_id, "SF")
         pos2 = pos_map.get(pos2_id, pos)
 
+        badges = decode_badges_from_raw(raw, badge_fields)
+        badge_score = sum((lvl ** 1.15) for lvl in badges.values()) * 0.28
+
         pstats = stats_map.get((tid, db_name.lower())) or stats_map.get((tid, full_name.lower())) or {}
-        val_score = calc_position_aware_value(attrs, pos, pstats)
-        est_ovr = int(max(65, min(98, round(val_score))))
+        db_ovr = pstats.get("ovr")
+        val_score = calc_position_aware_value(attrs, pos, pstats, badge_score=badge_score, db_ovr=db_ovr)
+        est_ovr = int(db_ovr) if db_ovr and db_ovr >= 60 else int(max(65, min(98, round(val_score))))
 
         v = lambda k, default=60: int(attrs.get(k, {}).get("value") or default)
         rosters.setdefault(tid, []).append({
@@ -205,11 +281,14 @@ def load_latest_season3_data(season: str = "2023_2024"):
             "pos2": pos2,
             "ovr": est_ovr,
             "val_score": val_score,
+            "badges": badges,
+            "badge_count": len(badges),
             "3pt": v("3pt_shot", 60),
             "mid": v("mid_range_shot", 65),
             "layup": v("driving_layup", 65),
             "dunk": v("driving_dunk", 50),
             "ball": v("ball_control", 60),
+            "pass": v("passing_accuracy", 60),
             "per_def": v("perimeter_defense", 65),
             "int_def": v("interior_defense", 60),
             "block": v("block", 50),
@@ -342,23 +421,58 @@ def enforce_spacing_and_clean_slots(reg_plays: list, bench_plays: list, system: 
     return reg_final, bench_final
 
 
+def determine_team_system(abbr: str, c1: dict, starters: list, default_system: str, default_style: str) -> tuple:
+    """Select authentic team system & style from C1 badges, roster spacing, and franchise DNA."""
+    c1_badges = c1.get("badges", {})
+    shooters = sum(1 for p in starters if p["3pt"] >= 78)
+    avg_def = sum((p["per_def"] + p["int_def"]) / 2.0 for p in starters) / max(1, len(starters))
+
+    if abbr == "CHI" or (c1["pos"] in ("SG", "SF") and c1["mid"] >= 90 and c1_badges.get("FadeAce", 0) >= 2 and shooters < 3):
+        return "Triangle", f"{c1['name']} 三角进攻强侧单打轴心 + 弱侧无球空切联动"
+    if c1["pos"] in ("PF", "C") and (c1_badges.get("PostPlaymaker", 0) >= 3 or c1_badges.get("DreamShake", 0) >= 3 or c1_badges.get("BackdownPunisher", 0) >= 3):
+        return "Post Centric", f"{c1['name']} 内线低位/高位策应大核驱动 + 外线射手群拉开惩罚包夹"
+    if c1["pos"] in ("PG", "SG") and c1["ball"] >= 84 and shooters >= 3 and abbr in ("ATL", "IND", "POR", "MEM", "SAC"):
+        return "Seven Seconds", f"{c1['name']} 极速挡拆推进 + 外线炮台群七秒抢投"
+    if avg_def >= 76 and shooters < 3:
+        return "Defense", f"铁血防线压迫外线持球人 + {c1['name']} 攻防转换主攻"
+    if c1["pos"] in ("PG", "SG", "SF") and shooters >= 3 and abbr in ("BOS", "PHX", "DAL", "LAC", "NYK", "MIL"):
+        return "Perimeter Centric", f"{c1['name']} 外线持球单挑与挡拆点名 + 五外射手空间体系"
+    if shooters >= 3:
+        return "Pace & Space", f"{c1['name']} 持球大核挡拆牵制 + 空间三分外弹体系"
+    return default_system, default_style
+
+
 def build_team_season3_report(abbr: str, snapshot_id: str, s3_players: list, s2_playbook: dict, catalog: dict, season: str = "2023_2024") -> str:
-    pb_id, pb_name, zh_name, default_system, default_style = TEAMS_CONFIG[abbr]
+    pb_id, pb_name, zh_name, cfg_system, cfg_style = TEAMS_CONFIG[abbr]
     s_dash = season.replace("_", "-")
     s_short = f"{s_dash[:4]}-{s_dash[7:9]}"
 
     lineup, starters, remaining = select_unique_starting_five(s3_players)
     starters_by_val = sorted(starters, key=lambda x: x["val_score"], reverse=True)
-    star1 = starters_by_val[0]["name"]
+    star1_obj = starters_by_val[0]
+    star1 = star1_obj["name"]
     star2 = starters_by_val[1]["name"]
     center_name = lineup.get("C", starters[-1])["name"]
     sixth_name = remaining[0]["name"] if remaining else star2
 
+    default_system, default_style = determine_team_system(abbr, star1_obj, starters, cfg_system, cfg_style)
+
     rotation = starters + remaining[:5]
     bench = remaining[:5]
 
+    raw_reg = list(s2_playbook.get("regular", []))
+    sig_plays = SYSTEM_SIGNATURE_PLAYS.get(default_system, [])
+    if sig_plays:
+        existing_reg = {p[1] for p in raw_reg}
+        prepended = []
+        for pname, pcat, pdesc in sig_plays:
+            if pname in catalog and catalog[pname].get("in_ui_playbook_pool", False) and pname not in existing_reg:
+                prepended.append((len(prepended), pname, pcat, f"{star1}/{star2} {pdesc}"))
+                existing_reg.add(pname)
+        raw_reg = prepended + raw_reg
+
     reg_plays, all_bench = enforce_spacing_and_clean_slots(
-        s2_playbook.get("regular", []),
+        raw_reg,
         s2_playbook.get("bench", []),
         default_system,
         catalog,
@@ -400,9 +514,16 @@ def build_team_season3_report(abbr: str, snapshot_id: str, s3_players: list, s2_
         pname = p["name"]
         p3 = p["3pt"]
         ball = p["ball"]
+        pas = p.get("pass", 60)
+        pbadges = p.get("badges", {})
+        is_playmaking_big = pos in ("PF", "C") and (
+            ball >= 72 or pas >= 78 or pbadges.get("PostPlaymaker", 0) >= 3 or pbadges.get("Dimer", 0) >= 3
+        )
 
         if pos in ("PG", "SG") and ball >= 78:
             pt1, pt2, pt3, pt4, init, disc = "4 (P&R Handler)", ("14 (3 PT)" if p3 >= 76 else "1 (Isolation)"), "11 (Cutter)", "12 (Handoff Rec)", "True", "82"
+        elif is_playmaking_big:
+            pt1, pt2, pt3, pt4, init, disc = "8 (Post Low)", ("14 (3 PT)" if p3 >= 76 else "9 (Post High)"), "13 (Handoff Pass)", "4 (P&R Handler)", "True", "88"
         elif p3 >= 80:
             pt1, pt2, pt3, pt4, init, disc = "14 (3 PT)", "11 (Cutter)", ("4 (P&R Handler)" if ball >= 72 else "12 (Handoff Rec)"), "0 (None)", ("True" if ball >= 80 and idx < 2 else "False"), "85"
         elif pos in ("PF", "C"):

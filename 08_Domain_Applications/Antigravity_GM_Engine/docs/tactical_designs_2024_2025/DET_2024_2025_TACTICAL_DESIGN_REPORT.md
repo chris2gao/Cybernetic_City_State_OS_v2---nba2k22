@@ -1,7 +1,7 @@
 # 底特律活塞 (DET) 2024-25 赛季攻防战术体系与手册设计报告
 
 > **文档标识 (Document ID)**: `SOP-ANNUAL-TEAM-TACTICAL-DESIGN-V1 (2026-12 Workflow 审计修正版)`  
-> **数据基准**: `2024-2025_M01_TRADE`（最新全量采集快照）  
+> **数据基准**: `2024-2025_M04_FEB`（最新全量采集快照）  
 > **PlaybookID 独占绑定**: `20` (`Pistons Playbook`, 严格 1 对 1 独占绑定，Preflight CAS 校验 100% 通过)  
 > **全联盟权威地位**: 本报告为该队 2024-2025 赛季第一权威战术信息源，直接用于指导全维度球队研究任务。  
 
@@ -9,19 +9,19 @@
 
 ## 1. 球队风格诊断与建队思路
 
-### 1.1 现役核心轮换盘点（基于 2024-2025_M01_TRADE 真实采集）
+### 1.1 现役核心轮换盘点（基于 2024-2025_M04_FEB 真实采集）
 * **第一核心与进攻发动机**：**Cade Cunningham**（战力评分 `98`，场上主力核心），具备顶级的战术牵引力与攻坚能力。
-* **第二核心与二号终结点**：**James Wiseman**（战力评分 `94`），提供稳定的第二进攻发起与核心终结火力。
+* **第二核心与二号终结点**：**Joe Dumars**（战力评分 `98`），提供稳定的第二进攻发起与核心终结火力。
 * **主力首发框架 (Starting 5)**：
   - 首发 PG: **Cade Cunningham**
   - 首发 SG: **Joe Dumars**
   - 首发 SF: **Tony Campbell**
   - 首发 PF: **Tobias Harris**
   - 首发 C: **James Wiseman**
-* **主要轮换席深度 (Key Rotation)**：包含 Isaiah Stewart, Malik Beasley, Dennis Schroder, John Wall, Dennis Rodman 等核心功能球员。
+* **主要轮换席深度 (Key Rotation)**：包含 Isaiah Stewart, Dennis Rodman, Dennis Schroder, Malik Beasley, John Wall 等核心功能球员。
 
 ### 1.2 建队思路定调
-* **主建队路线**：**【坎宁安大核挡拆 + 外线定点射手群五外流】**。
+* **主建队路线**：**【Cade Cunningham 持球大核挡拆牵制 + 空间三分外弹体系】**。
 * **教练战术体系建议**：
   - **PreferredSystem / ActiveSystem**：`Pace & Space`
   - **进攻重点 POE 1–3**：`Pick & Roll Offense (挡拆进攻)` → `Space The Floor (拉开空间投射)` → `Play Through Star (围绕巨头核心发起)`
@@ -47,7 +47,7 @@
    - `FIST 5 SHORT 4 CNR` *(挡拆选项)*：破包夹短顺下分球，精准找底角大空位射手。
    - `ISO 1 GO SIDE` *(单打)*：转换推进或错位防守时的强行一对一撕裂。
    - `PUNCH 13 BOX RIP` *(背身/错位)*：牛角背掩护接球背身硬吃对方防守弱环。
-2. **James Wiseman（核心专属战术池，4 个）**：
+2. **Joe Dumars（核心专属战术池，4 个）**：
    - `QUICK 12 STS` *(三分)*：连环无球掩护兜出，专打二号位高效接球投篮。
    - `QUICK 12 HAMMER` *(三分)*：弱侧底角锤子战术，强侧突分后定点致命三分。
    - `FIST 15 SLIP` *(挡拆)*：假掩护直接滑切空接顺下，高效破除对手无限换防。
@@ -109,24 +109,24 @@
 | 7 | `FIST 14 HORNS FLAT` | 挡拆外弹三分 | Cade Cunningham/James Wiseman 主力体系联动执行 |
 | 8 | `FIST 14 SIDE STS` | 挡拆外弹三分 | Cade Cunningham/James Wiseman 主力体系联动执行 |
 | 9 | `FIST 12 POP` | 挡拆外弹三分 | Cade Cunningham/James Wiseman 主力体系联动执行 |
-| 10 | `FIST 14 POP` | 挡拆外弹中投 | Cade Cunningham/James Wiseman 核心持球与空间终结配合 |
-| 11 | `FIST 15 SLIP` | 挡拆战术 | Cade Cunningham/James Wiseman 核心持球与空间终结配合 |
-| 12 | `CUT 15 SLIP` | 挡拆战术 | Cade Cunningham/James Wiseman 核心持球与空间终结配合 |
-| 13 | `FIST 12 PISTOL` | 挡拆战术 | Cade Cunningham/James Wiseman 核心持球与空间终结配合 |
-| 14 | `FIST 15 GIVE` | 挡拆战术 | Cade Cunningham/James Wiseman 核心持球与空间终结配合 |
-| 15 | `GIVE 52` | 手递手 | Cade Cunningham/James Wiseman 核心持球与空间终结配合 |
-| 16 | `GIVE 53` | 手递手 | Cade Cunningham/James Wiseman 核心持球与空间终结配合 |
-| 17 | `GIVE 52 5OUT` | 手递手 | Cade Cunningham/James Wiseman 核心持球与空间终结配合 |
-| 18 | `GIVE 42 HORNS FIST` | 手递手 | Cade Cunningham/James Wiseman 核心持球与空间终结配合 |
-| 19 | `FLOPPY` | 三分 | Cade Cunningham/James Wiseman 核心持球与空间终结配合 |
-| 20 | `QUICK 12 HAMMER` | 三分 | James Wiseman 与外线射手群阵地战术 |
-| 21 | `QUICK 12 FLARE` | 三分 | James Wiseman 与外线射手群阵地战术 |
-| 22 | `QUICK 12 STS` | 三分 | James Wiseman 与外线射手群阵地战术 |
-| 23 | `QUICK 3 RIP 5OUT` | 三分 | James Wiseman 与外线射手群阵地战术 |
-| 24 | `CUT 15 HORNS ALLEY` | 切入 | James Wiseman 与外线射手群阵地战术 |
-| 25 | `CUT 14 ALLEY` | 切入 | James Wiseman 与外线射手群阵地战术 |
-| 26 | `HIGH 15 CLEAR` | 高位背身单打 | James Wiseman 与外线射手群阵地战术 |
-| 27 | `PUNCH 24 SLICE` | 后卫背身单打 | James Wiseman 与外线射手群阵地战术 |
+| 10 | `FIST 14 POP` | 挡拆外弹中投 | Cade Cunningham/Joe Dumars 核心持球与空间终结配合 |
+| 11 | `FIST 15 SLIP` | 挡拆战术 | Cade Cunningham/Joe Dumars 核心持球与空间终结配合 |
+| 12 | `CUT 15 SLIP` | 挡拆战术 | Cade Cunningham/Joe Dumars 核心持球与空间终结配合 |
+| 13 | `FIST 12 PISTOL` | 挡拆战术 | Cade Cunningham/Joe Dumars 核心持球与空间终结配合 |
+| 14 | `FIST 15 GIVE` | 挡拆战术 | Cade Cunningham/Joe Dumars 核心持球与空间终结配合 |
+| 15 | `GIVE 52` | 手递手 | Cade Cunningham/Joe Dumars 核心持球与空间终结配合 |
+| 16 | `GIVE 53` | 手递手 | Cade Cunningham/Joe Dumars 核心持球与空间终结配合 |
+| 17 | `GIVE 52 5OUT` | 手递手 | Cade Cunningham/Joe Dumars 核心持球与空间终结配合 |
+| 18 | `GIVE 42 HORNS FIST` | 手递手 | Cade Cunningham/Joe Dumars 核心持球与空间终结配合 |
+| 19 | `FLOPPY` | 三分 | Cade Cunningham/Joe Dumars 核心持球与空间终结配合 |
+| 20 | `QUICK 12 HAMMER` | 三分 | Joe Dumars 与外线射手群阵地战术 |
+| 21 | `QUICK 12 FLARE` | 三分 | Joe Dumars 与外线射手群阵地战术 |
+| 22 | `QUICK 12 STS` | 三分 | Joe Dumars 与外线射手群阵地战术 |
+| 23 | `QUICK 3 RIP 5OUT` | 三分 | Joe Dumars 与外线射手群阵地战术 |
+| 24 | `CUT 15 HORNS ALLEY` | 切入 | Joe Dumars 与外线射手群阵地战术 |
+| 25 | `CUT 14 ALLEY` | 切入 | Joe Dumars 与外线射手群阵地战术 |
+| 26 | `HIGH 15 CLEAR` | 高位背身单打 | Joe Dumars 与外线射手群阵地战术 |
+| 27 | `PUNCH 24 SLICE` | 后卫背身单打 | Joe Dumars 与外线射手群阵地战术 |
 | 28–29 | *(Empty)* | *(None)* | 保留空槽保持清爽 |
 
 ### 4.2 替补与衔接段槽（Bench Slots 30–49，共 10 槽占用）
@@ -175,22 +175,22 @@
 | 球员 | 位置 | PlayType 1 (主) | PlayType 2 (主) | PlayType 3 (辅) | PlayType 4 (辅) | Initiator | 战术纪律建议 |
 | :--- | :---: | :--- | :--- | :--- | :--- | :---: | :--- |
 | **Cade Cunningham** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Joe Dumars** | SG | `1 (Isolation)` | `14 (3 PT)` | `11 (Cutter)` | `10 (Guard Post)` | `False` | `80`（主力轮换战术纪律） |
+| **Joe Dumars** | SG | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
 | **Tony Campbell** | SF | `1 (Isolation)` | `4 (P&R Handler)` | `7 (P&R Roll Man)` | `10 (Guard Post)` | `False` | `80`（主力轮换战术纪律） |
-| **Tobias Harris** | PF | `7 (P&R Roll Man)` | `14 (3 PT)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
-| **James Wiseman** | C | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
-| **Isaiah Stewart** | C | `7 (P&R Roll Man)` | `14 (3 PT)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
-| **Malik Beasley** | SG | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
+| **Tobias Harris** | PF | `8 (Post Low)` | `14 (3 PT)` | `13 (Handoff Pass)` | `4 (P&R Handler)` | `True` | `88`（主力轮换战术纪律） |
+| **James Wiseman** | C | `8 (Post Low)` | `14 (3 PT)` | `13 (Handoff Pass)` | `4 (P&R Handler)` | `True` | `88`（主力轮换战术纪律） |
+| **Isaiah Stewart** | C | `8 (Post Low)` | `14 (3 PT)` | `13 (Handoff Pass)` | `4 (P&R Handler)` | `True` | `88`（主力轮换战术纪律） |
+| **Dennis Rodman** | PF | `8 (Post Low)` | `9 (Post High)` | `13 (Handoff Pass)` | `4 (P&R Handler)` | `True` | `88`（主力轮换战术纪律） |
 | **Dennis Schroder** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
+| **Malik Beasley** | SG | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
 | **John Wall** | PG | `4 (P&R Handler)` | `1 (Isolation)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Dennis Rodman** | PF | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
 
 ---
 
 ## 6. 下游轮换与无形资产联动微调建议
 
 1. **核心出场时间锁定**：
-   - 依据 Section 3.3 约束表，确保第一核心 **Cade Cunningham** 出场 **34–35 分钟**，第二核心 **James Wiseman** 出场 **32–34 分钟**；
+   - 依据 Section 3.3 约束表，确保第一核心 **Cade Cunningham** 出场 **34–35 分钟**，第二核心 **Joe Dumars** 出场 **32–34 分钟**；
    - 替补深层轮换人数锁定为 9–10 人，避免 12 人大均摊稀释球星统治力。
 2. **无形资产逆向求解边界**：
    - 核心首发（Cade Cunningham, Joe Dumars, Tony Campbell, Tobias Harris, James Wiseman）无形资产设定在 `82–96` 之间以确保出场时间；

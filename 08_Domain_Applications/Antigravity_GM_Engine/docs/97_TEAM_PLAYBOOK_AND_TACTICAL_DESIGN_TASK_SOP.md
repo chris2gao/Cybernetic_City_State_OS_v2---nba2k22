@@ -145,3 +145,10 @@
    - 核验最新赛季快照绑定（禁止过期快照）、首发 5 人岗位互异性（严禁 SF 与 C 同人重复）、真实三分空间比重重算（严禁 `<35%` 假写 PASS）、跨章节球员在队一致性及 68 槽/REA/RAM 一致性。只有审核裁决返回 `PASS` 或 `PASS_WITH_NON_BLOCKING_NOTES`，方可宣告任务完成；返回 `FIX_REQUIRED` 或 `REJECT` 必须触发 `invalidate_upstream` 退回重修。
 5. **蜂群批处理建议**：
    Phase 1 可使用 Swarm（每批 5 队、冷启动读取 `scratch/swarm_inputs/<TEAM>_m02_dec.json` 与 `ui_usable_plays_by_cat.json`）；Phase 2 统一由单个具备写/MCP 权限的 Subagent 按顺序逐队执行。
+
+---
+
+### 7.6 2026-12-13 体系差异化、徽章加权核心排序与模拟侧重强制同步规范
+1. **徽章与实时属性加权核心排序**：`build_season3_tactical_designs.py` 必须读取 `raw_struct` 80 项技能徽章、`0x420..0x441` 实时属性及 `overall_rating`（且仅在 `GP >= 3` 时叠加统计加分），严禁因交易后场次为 0 或旧权重公式导致替补压过真核（如 `Blair Rasmussen > Jokic`、`Spud Webb > Trae Young`）。
+2. **差异化体系选择与 `ActiveSystem` 写入**：`determine_team_system()` 必须依据 `C1/C2` 徽章画像与首发射手数量动态区分 **`Triangle (5)`**（如公牛乔丹）、**`Post Centric (4)`**（如掘金约基奇/火箭奥拉朱旺）、**`Seven Seconds (6)`**、**`Perimeter Centric (3)`**、**`Defense (7)`** 与 **`Pace & Space (2)`**，并在 68 槽手册首部注入对应体系签名战术；`compile_season3_tactics_phase2.py` 必须解析报告体系并同步写入 `COACHDATA.ActiveSystem` 与 `PreferredSystem`。
+3. **策应大核 `Initiator` 解锁与模拟侧重联动**：Section 5 必须为高传控内线（`ball >= 72` 或 `pass >= 78` 或 `PostPlaymaker/Dimer >= 3`）开启 `Initiator = True`；下游 `apply_season3_sim_focus.py` 必须同步支持 `Triangle (POE_Offense=2)` 并将 `Option 1~3` 与 `POE` 写入实机 `GAMEPLAN` 与 `COACHDATA`。

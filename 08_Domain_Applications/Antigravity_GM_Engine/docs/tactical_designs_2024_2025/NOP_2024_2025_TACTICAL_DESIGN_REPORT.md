@@ -1,7 +1,7 @@
 # 新奥尔良鹈鹕 (NOP) 2024-25 赛季攻防战术体系与手册设计报告
 
 > **文档标识 (Document ID)**: `SOP-ANNUAL-TEAM-TACTICAL-DESIGN-V1 (2026-12 Workflow 审计修正版)`  
-> **数据基准**: `2024-2025_M01_TRADE`（最新全量采集快照）  
+> **数据基准**: `2024-2025_M04_FEB`（最新全量采集快照）  
 > **PlaybookID 独占绑定**: `19` (`Pelicans Playbook`, 严格 1 对 1 独占绑定，Preflight CAS 校验 100% 通过)  
 > **全联盟权威地位**: 本报告为该队 2024-2025 赛季第一权威战术信息源，直接用于指导全维度球队研究任务。  
 
@@ -9,16 +9,16 @@
 
 ## 1. 球队风格诊断与建队思路
 
-### 1.1 现役核心轮换盘点（基于 2024-2025_M01_TRADE 真实采集）
-* **第一核心与进攻发动机**：**Tyreke Evans**（战力评分 `98`，场上主力核心），具备顶级的战术牵引力与攻坚能力。
-* **第二核心与二号终结点**：**Dejounte Murray**（战力评分 `96`），提供稳定的第二进攻发起与核心终结火力。
+### 1.1 现役核心轮换盘点（基于 2024-2025_M04_FEB 真实采集）
+* **第一核心与进攻发动机**：**Zion Williamson**（战力评分 `98`，场上主力核心），具备顶级的战术牵引力与攻坚能力。
+* **第二核心与二号终结点**：**Dejounte Murray**（战力评分 `98`），提供稳定的第二进攻发起与核心终结火力。
 * **主力首发框架 (Starting 5)**：
   - 首发 PG: **Dejounte Murray**
   - 首发 SG: **Tyreke Evans**
   - 首发 SF: **Herbert Jones**
   - 首发 PF: **Zion Williamson**
   - 首发 C: **Shane Reed**
-* **主要轮换席深度 (Key Rotation)**：包含 Jawun Evans, Tim Hall, Josh White III, Trey Murphy, C.J. McCollum 等核心功能球员。
+* **主要轮换席深度 (Key Rotation)**：包含 Voise Winters, Josh White III, Tim Hall, Trey Murphy, C.J. McCollum 等核心功能球员。
 
 ### 1.2 建队思路定调
 * **主建队路线**：**【锡安禁区暴力攻坚 + 英格拉姆中距离点名流】**。
@@ -29,7 +29,7 @@
   - **教练节奏与战术倾向**：`RunPlayTendency: 75`（战术纪律严明且防僵化），`Tempo: 55–60`。
 
 ### 1.3 有效三分空间指数评估 (Effective Spacing Score Gate)
-* **首发五人射手结构**：首发阵容中共有 **2/5** 名有效三分射手（3PT 能力值 ≥ 78）。
+* **首发五人射手结构**：首发阵容中共有 **1/5** 名有效三分射手（3PT 能力值 ≥ 78）。
 * **战术配比空间指数**：
   - 战术手册中三分战术 (Cat 12) + 挡拆外弹三分 (Cat 4) 数量：**16 / 38**。
   - 占比得分：**42.1%**（按原生目录核算）。
@@ -41,7 +41,7 @@
 
 > 严格限定于实机 UI 可装配战术池（`in_ui_playbook_pool == true`），排除 80 年代以前过时无三分战术。
 
-1. **Tyreke Evans（核心专属战术池，5 个）**：
+1. **Zion Williamson（核心专属战术池，5 个）**：
    - `FIST 15 5OUT SPREAD` *(挡拆外弹三分)*：高位五外展开挡拆，拉空禁区走廊，创造绝佳急停三分或顺下连线机会。
    - `FIST 14 STS DOWN` *(挡拆选项)*：挡拆起手接连环下掩护，迫使对方换防后小打大或直接干拔三分。
    - `FIST 5 SHORT 4 CNR` *(挡拆选项)*：破包夹短顺下分球，精准找底角大空位射手。
@@ -52,7 +52,7 @@
    - `QUICK 12 HAMMER` *(三分)*：弱侧底角锤子战术，强侧突分后定点致命三分。
    - `FIST 15 SLIP` *(挡拆)*：假掩护直接滑切空接顺下，高效破除对手无限换防。
    - `GIVE 23 PISTOL` *(手递手)*：边线手枪战术推进，手递手接球直接攻筐或追身中投。
-3. **Jawun Evans（第六人核心替补战术池，3 个，装配入 Bench 槽）**：
+3. **Voise Winters（第六人核心替补战术池，3 个，装配入 Bench 槽）**：
    - `FIST 15` *(基础挡拆选项)*：替补席清晰高效的双人挡拆。
    - `QUICK 13 FLARE` *(三分)*：外弹掩护接球跳投三分。
    - `PUNCH 24` *(背身单打)*：腰位错位单挑惩罚替补防守短板。
@@ -99,26 +99,26 @@
 ### 4.1 常规主力槽（Regular Slots 0–29，共 28 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 0 | `FIST 14 STS DOWN` | 挡拆战术选项 | Tyreke Evans/Shane Reed 主力体系联动执行 |
-| 1 | `FIST 5 SHORT 4 CNR` | 挡拆战术选项 | Tyreke Evans/Shane Reed 主力体系联动执行 |
-| 2 | `FIST 5OUT 4` | 挡拆战术选项 | Tyreke Evans/Shane Reed 主力体系联动执行 |
-| 3 | `FIST 14 SERIES 6` | 挡拆战术选项 | Tyreke Evans/Shane Reed 主力体系联动执行 |
-| 4 | `FIST 15` | 挡拆战术选项 | Tyreke Evans/Shane Reed 主力体系联动执行 |
-| 5 | `FIST 15 POP` | 挡拆外弹三分 | Tyreke Evans/Shane Reed 主力体系联动执行 |
-| 6 | `FIST 14 POP CNR` | 挡拆外弹三分 | Tyreke Evans/Shane Reed 主力体系联动执行 |
-| 7 | `FIST 14 HORNS FLAT` | 挡拆外弹三分 | Tyreke Evans/Shane Reed 主力体系联动执行 |
-| 8 | `FIST 14 SIDE STS` | 挡拆外弹三分 | Tyreke Evans/Shane Reed 主力体系联动执行 |
-| 9 | `FIST 15 5OUT SPREAD` | 挡拆外弹三分 | Tyreke Evans/Shane Reed 主力体系联动执行 |
-| 10 | `FIST 15 SLIP` | 挡拆战术 | Tyreke Evans/Dejounte Murray 核心持球与空间终结配合 |
-| 11 | `CUT 15 SLIP` | 挡拆战术 | Tyreke Evans/Dejounte Murray 核心持球与空间终结配合 |
-| 12 | `FIST 15 DOWN SPREAD` | 挡拆战术 | Tyreke Evans/Dejounte Murray 核心持球与空间终结配合 |
-| 13 | `FLOPPY` | 三分 | Tyreke Evans/Dejounte Murray 核心持球与空间终结配合 |
-| 14 | `QUICK 12 STS` | 三分 | Tyreke Evans/Dejounte Murray 核心持球与空间终结配合 |
-| 15 | `QUICK 12 HAMMER` | 三分 | Tyreke Evans/Dejounte Murray 核心持球与空间终结配合 |
-| 16 | `QUICK 12 FLARE` | 三分 | Tyreke Evans/Dejounte Murray 核心持球与空间终结配合 |
-| 17 | `QUICK 12 ELEVATOR` | 三分 | Tyreke Evans/Dejounte Murray 核心持球与空间终结配合 |
-| 18 | `QUICK 14 HAMMER` | 三分 | Tyreke Evans/Dejounte Murray 核心持球与空间终结配合 |
-| 19 | `QUICK 3 RIP 5OUT` | 三分 | Tyreke Evans/Dejounte Murray 核心持球与空间终结配合 |
+| 0 | `FIST 14 STS DOWN` | 挡拆战术选项 | Zion Williamson/Shane Reed 主力体系联动执行 |
+| 1 | `FIST 5 SHORT 4 CNR` | 挡拆战术选项 | Zion Williamson/Shane Reed 主力体系联动执行 |
+| 2 | `FIST 5OUT 4` | 挡拆战术选项 | Zion Williamson/Shane Reed 主力体系联动执行 |
+| 3 | `FIST 14 SERIES 6` | 挡拆战术选项 | Zion Williamson/Shane Reed 主力体系联动执行 |
+| 4 | `FIST 15` | 挡拆战术选项 | Zion Williamson/Shane Reed 主力体系联动执行 |
+| 5 | `FIST 15 POP` | 挡拆外弹三分 | Zion Williamson/Shane Reed 主力体系联动执行 |
+| 6 | `FIST 14 POP CNR` | 挡拆外弹三分 | Zion Williamson/Shane Reed 主力体系联动执行 |
+| 7 | `FIST 14 HORNS FLAT` | 挡拆外弹三分 | Zion Williamson/Shane Reed 主力体系联动执行 |
+| 8 | `FIST 14 SIDE STS` | 挡拆外弹三分 | Zion Williamson/Shane Reed 主力体系联动执行 |
+| 9 | `FIST 15 5OUT SPREAD` | 挡拆外弹三分 | Zion Williamson/Shane Reed 主力体系联动执行 |
+| 10 | `FIST 15 SLIP` | 挡拆战术 | Zion Williamson/Dejounte Murray 核心持球与空间终结配合 |
+| 11 | `CUT 15 SLIP` | 挡拆战术 | Zion Williamson/Dejounte Murray 核心持球与空间终结配合 |
+| 12 | `FIST 15 DOWN SPREAD` | 挡拆战术 | Zion Williamson/Dejounte Murray 核心持球与空间终结配合 |
+| 13 | `FLOPPY` | 三分 | Zion Williamson/Dejounte Murray 核心持球与空间终结配合 |
+| 14 | `QUICK 12 STS` | 三分 | Zion Williamson/Dejounte Murray 核心持球与空间终结配合 |
+| 15 | `QUICK 12 HAMMER` | 三分 | Zion Williamson/Dejounte Murray 核心持球与空间终结配合 |
+| 16 | `QUICK 12 FLARE` | 三分 | Zion Williamson/Dejounte Murray 核心持球与空间终结配合 |
+| 17 | `QUICK 12 ELEVATOR` | 三分 | Zion Williamson/Dejounte Murray 核心持球与空间终结配合 |
+| 18 | `QUICK 14 HAMMER` | 三分 | Zion Williamson/Dejounte Murray 核心持球与空间终结配合 |
+| 19 | `QUICK 3 RIP 5OUT` | 三分 | Zion Williamson/Dejounte Murray 核心持球与空间终结配合 |
 | 20 | `GIVE 23 PISTOL` | 手递手 | Dejounte Murray 与外线射手群阵地战术 |
 | 21 | `GIVE 42 HORNS FIST` | 手递手 | Dejounte Murray 与外线射手群阵地战术 |
 | 22 | `GIVE 53 FIST` | 手递手 | Dejounte Murray 与外线射手群阵地战术 |
@@ -132,12 +132,12 @@
 ### 4.2 替补与衔接段槽（Bench Slots 30–49，共 10 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 30 | `FIST 15 DIVE 4` | 挡拆战术选项 | Jawun Evans 领衔替补阵容衔接段战术 |
-| 31 | `FIST 14 DOWN` | 挡拆战术 | Jawun Evans 领衔替补阵容衔接段战术 |
-| 32 | `FIST 1 POP` | 挡拆外弹三分 | Jawun Evans 领衔替补阵容衔接段战术 |
-| 33 | `FIST 4 OUT SHORT` | 挡拆外弹三分 | Jawun Evans 领衔替补阵容衔接段战术 |
-| 34 | `FIST 14 POP` | 挡拆外弹中投 | Jawun Evans 领衔替补阵容衔接段战术 |
-| 35 | `QUICK 12 DOWN ELEVATOR` | 三分 | Jawun Evans 领衔替补阵容衔接段战术 |
+| 30 | `FIST 15 DIVE 4` | 挡拆战术选项 | Voise Winters 领衔替补阵容衔接段战术 |
+| 31 | `FIST 14 DOWN` | 挡拆战术 | Voise Winters 领衔替补阵容衔接段战术 |
+| 32 | `FIST 1 POP` | 挡拆外弹三分 | Voise Winters 领衔替补阵容衔接段战术 |
+| 33 | `FIST 4 OUT SHORT` | 挡拆外弹三分 | Voise Winters 领衔替补阵容衔接段战术 |
+| 34 | `FIST 14 POP` | 挡拆外弹中投 | Voise Winters 领衔替补阵容衔接段战术 |
+| 35 | `QUICK 12 DOWN ELEVATOR` | 三分 | Voise Winters 领衔替补阵容衔接段战术 |
 | 36 | `CUT 5 OUT` | 切入 | 【全队通用容灾】五外无球后门空切，核心伤停时保底稳定袭筐 |
 | 37 | `21 DELAY GIVE` | 手递手 | 【全队通用容灾】弧顶延迟发牌手递手，避免陷入停球盲目单打 |
 | 38 | `FLOPPY` | 三分 | 【全队通用容灾】经典双底线掩护射手兜出，高容错制造空位三分 |
@@ -177,11 +177,11 @@
 | **Dejounte Murray** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
 | **Tyreke Evans** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
 | **Herbert Jones** | SF | `1 (Isolation)` | `14 (3 PT)` | `7 (P&R Roll Man)` | `10 (Guard Post)` | `False` | `80`（主力轮换战术纪律） |
-| **Zion Williamson** | PF | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
+| **Zion Williamson** | PF | `8 (Post Low)` | `9 (Post High)` | `13 (Handoff Pass)` | `4 (P&R Handler)` | `True` | `88`（主力轮换战术纪律） |
 | **Shane Reed** | C | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
-| **Jawun Evans** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Tim Hall** | SG | `11 (Cutter)` | `14 (3 PT)` | `11 (Cutter)` | `10 (Guard Post)` | `False` | `80`（主力轮换战术纪律） |
+| **Voise Winters** | SG | `4 (P&R Handler)` | `1 (Isolation)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
 | **Josh White III** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
+| **Tim Hall** | SG | `11 (Cutter)` | `14 (3 PT)` | `11 (Cutter)` | `10 (Guard Post)` | `False` | `80`（主力轮换战术纪律） |
 | **Trey Murphy** | PF | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
 | **C.J. McCollum** | SG | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
 
@@ -190,7 +190,7 @@
 ## 6. 下游轮换与无形资产联动微调建议
 
 1. **核心出场时间锁定**：
-   - 依据 Section 3.3 约束表，确保第一核心 **Tyreke Evans** 出场 **34–35 分钟**，第二核心 **Dejounte Murray** 出场 **32–34 分钟**；
+   - 依据 Section 3.3 约束表，确保第一核心 **Zion Williamson** 出场 **34–35 分钟**，第二核心 **Dejounte Murray** 出场 **32–34 分钟**；
    - 替补深层轮换人数锁定为 9–10 人，避免 12 人大均摊稀释球星统治力。
 2. **无形资产逆向求解边界**：
    - 核心首发（Dejounte Murray, Tyreke Evans, Herbert Jones, Zion Williamson, Shane Reed）无形资产设定在 `82–96` 之间以确保出场时间；

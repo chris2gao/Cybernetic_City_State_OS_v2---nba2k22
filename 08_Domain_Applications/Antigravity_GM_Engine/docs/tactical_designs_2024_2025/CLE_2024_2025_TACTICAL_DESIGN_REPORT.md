@@ -1,7 +1,7 @@
 # 克利夫兰骑士 (CLE) 2024-25 赛季攻防战术体系与手册设计报告
 
 > **文档标识 (Document ID)**: `SOP-ANNUAL-TEAM-TACTICAL-DESIGN-V1 (2026-12 Workflow 审计修正版)`  
-> **数据基准**: `2024-2025_M01_TRADE`（最新全量采集快照）  
+> **数据基准**: `2024-2025_M04_FEB`（最新全量采集快照）  
 > **PlaybookID 独占绑定**: `3` (`Cavaliers Playbook`, 严格 1 对 1 独占绑定，Preflight CAS 校验 100% 通过)  
 > **全联盟权威地位**: 本报告为该队 2024-2025 赛季第一权威战术信息源，直接用于指导全维度球队研究任务。  
 
@@ -9,19 +9,19 @@
 
 ## 1. 球队风格诊断与建队思路
 
-### 1.1 现役核心轮换盘点（基于 2024-2025_M01_TRADE 真实采集）
+### 1.1 现役核心轮换盘点（基于 2024-2025_M04_FEB 真实采集）
 * **第一核心与进攻发动机**：**Evan Mobley**（战力评分 `98`，场上主力核心），具备顶级的战术牵引力与攻坚能力。
-* **第二核心与二号终结点**：**Darius Garland**（战力评分 `98`），提供稳定的第二进攻发起与核心终结火力。
+* **第二核心与二号终结点**：**Donovan Mitchell**（战力评分 `98`），提供稳定的第二进攻发起与核心终结火力。
 * **主力首发框架 (Starting 5)**：
   - 首发 PG: **Darius Garland**
   - 首发 SG: **Donovan Mitchell**
   - 首发 SF: **Isaac Okoro**
   - 首发 PF: **Evan Mobley**
   - 首发 C: **Jarrett Allen**
-* **主要轮换席深度 (Key Rotation)**：包含 Keith Lee, De'Andre Hunter, Tristan Thompson, Sam Merrill, Melvin Turpin 等核心功能球员。
+* **主要轮换席深度 (Key Rotation)**：包含 Keith Lee, Ron Harper, Brad Daugherty, Hot Rod Williams, Melvin Turpin 等核心功能球员。
 
 ### 1.2 建队思路定调
-* **主建队路线**：**【双控卫挡拆发动机 + 双塔防守反击流】**。
+* **主建队路线**：**【Evan Mobley 持球大核挡拆牵制 + 空间三分外弹体系】**。
 * **教练战术体系建议**：
   - **PreferredSystem / ActiveSystem**：`Pace & Space`
   - **进攻重点 POE 1–3**：`Pick & Roll Offense (挡拆进攻)` → `Space The Floor (拉开空间投射)` → `Play Through Star (围绕巨头核心发起)`
@@ -47,7 +47,7 @@
    - `FIST 5 SHORT 4 CNR` *(挡拆选项)*：破包夹短顺下分球，精准找底角大空位射手。
    - `ISO 1 GO SIDE` *(单打)*：转换推进或错位防守时的强行一对一撕裂。
    - `PUNCH 13 BOX RIP` *(背身/错位)*：牛角背掩护接球背身硬吃对方防守弱环。
-2. **Darius Garland（核心专属战术池，4 个）**：
+2. **Donovan Mitchell（核心专属战术池，4 个）**：
    - `QUICK 12 STS` *(三分)*：连环无球掩护兜出，专打二号位高效接球投篮。
    - `QUICK 12 HAMMER` *(三分)*：弱侧底角锤子战术，强侧突分后定点致命三分。
    - `FIST 15 SLIP` *(挡拆)*：假掩护直接滑切空接顺下，高效破除对手无限换防。
@@ -109,24 +109,24 @@
 | 7 | `FIST 14 POP CNR` | 挡拆外弹三分 | Evan Mobley/Jarrett Allen 主力体系联动执行 |
 | 8 | `FIST 15 POP` | 挡拆外弹三分 | Evan Mobley/Jarrett Allen 主力体系联动执行 |
 | 9 | `FIST 15 5OUT SPREAD` | 挡拆外弹三分 | Evan Mobley/Jarrett Allen 主力体系联动执行 |
-| 10 | `FIST 15 SLIP` | 挡拆战术 | Evan Mobley/Darius Garland 核心持球与空间终结配合 |
-| 11 | `CUT 15 SLIP` | 挡拆战术 | Evan Mobley/Darius Garland 核心持球与空间终结配合 |
-| 12 | `CUT 15 HORNS ALLEY` | 切入 | Evan Mobley/Darius Garland 核心持球与空间终结配合 |
-| 13 | `CUT 15 RETURN ALLEY` | 切入 | Evan Mobley/Darius Garland 核心持球与空间终结配合 |
-| 14 | `CUT 14 ALLEY` | 切入 | Evan Mobley/Darius Garland 核心持球与空间终结配合 |
-| 15 | `CUT 2 ALLEY` | 切入 | Evan Mobley/Darius Garland 核心持球与空间终结配合 |
-| 16 | `QUICK 12 STS` | 三分 | Evan Mobley/Darius Garland 核心持球与空间终结配合 |
-| 17 | `QUICK 12 HAMMER` | 三分 | Evan Mobley/Darius Garland 核心持球与空间终结配合 |
-| 18 | `QUICK 12 FLARE` | 三分 | Evan Mobley/Darius Garland 核心持球与空间终结配合 |
-| 19 | `QUICK 12 ELEVATOR` | 三分 | Evan Mobley/Darius Garland 核心持球与空间终结配合 |
-| 20 | `FLOPPY` | 三分 | Darius Garland 与外线射手群阵地战术 |
-| 21 | `GIVE 42 HORNS FIST` | 手递手 | Darius Garland 与外线射手群阵地战术 |
-| 22 | `GIVE 23 PISTOL` | 手递手 | Darius Garland 与外线射手群阵地战术 |
-| 23 | `GIVE 12 FLIP` | 手递手 | Darius Garland 与外线射手群阵地战术 |
-| 24 | `HIGH 14 FIST` | 高位背身单打 | Darius Garland 与外线射手群阵地战术 |
-| 25 | `HIGH 45 BOX` | 高位背身单打 | Darius Garland 与外线射手群阵地战术 |
-| 26 | `ISO 5OUT 2` | 单打 | Darius Garland 与外线射手群阵地战术 |
-| 27 | `FIST 1 POP` | 挡拆外弹三分 | Darius Garland 与外线射手群阵地战术 |
+| 10 | `FIST 15 SLIP` | 挡拆战术 | Evan Mobley/Donovan Mitchell 核心持球与空间终结配合 |
+| 11 | `CUT 15 SLIP` | 挡拆战术 | Evan Mobley/Donovan Mitchell 核心持球与空间终结配合 |
+| 12 | `CUT 15 HORNS ALLEY` | 切入 | Evan Mobley/Donovan Mitchell 核心持球与空间终结配合 |
+| 13 | `CUT 15 RETURN ALLEY` | 切入 | Evan Mobley/Donovan Mitchell 核心持球与空间终结配合 |
+| 14 | `CUT 14 ALLEY` | 切入 | Evan Mobley/Donovan Mitchell 核心持球与空间终结配合 |
+| 15 | `CUT 2 ALLEY` | 切入 | Evan Mobley/Donovan Mitchell 核心持球与空间终结配合 |
+| 16 | `QUICK 12 STS` | 三分 | Evan Mobley/Donovan Mitchell 核心持球与空间终结配合 |
+| 17 | `QUICK 12 HAMMER` | 三分 | Evan Mobley/Donovan Mitchell 核心持球与空间终结配合 |
+| 18 | `QUICK 12 FLARE` | 三分 | Evan Mobley/Donovan Mitchell 核心持球与空间终结配合 |
+| 19 | `QUICK 12 ELEVATOR` | 三分 | Evan Mobley/Donovan Mitchell 核心持球与空间终结配合 |
+| 20 | `FLOPPY` | 三分 | Donovan Mitchell 与外线射手群阵地战术 |
+| 21 | `GIVE 42 HORNS FIST` | 手递手 | Donovan Mitchell 与外线射手群阵地战术 |
+| 22 | `GIVE 23 PISTOL` | 手递手 | Donovan Mitchell 与外线射手群阵地战术 |
+| 23 | `GIVE 12 FLIP` | 手递手 | Donovan Mitchell 与外线射手群阵地战术 |
+| 24 | `HIGH 14 FIST` | 高位背身单打 | Donovan Mitchell 与外线射手群阵地战术 |
+| 25 | `HIGH 45 BOX` | 高位背身单打 | Donovan Mitchell 与外线射手群阵地战术 |
+| 26 | `ISO 5OUT 2` | 单打 | Donovan Mitchell 与外线射手群阵地战术 |
+| 27 | `FIST 1 POP` | 挡拆外弹三分 | Donovan Mitchell 与外线射手群阵地战术 |
 | 28–29 | *(Empty)* | *(None)* | 保留空槽保持清爽 |
 
 ### 4.2 替补与衔接段槽（Bench Slots 30–49，共 10 槽占用）
@@ -176,21 +176,21 @@
 | :--- | :---: | :--- | :--- | :--- | :--- | :---: | :--- |
 | **Darius Garland** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
 | **Donovan Mitchell** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Isaac Okoro** | SF | `1 (Isolation)` | `14 (3 PT)` | `7 (P&R Roll Man)` | `10 (Guard Post)` | `False` | `80`（主力轮换战术纪律） |
-| **Evan Mobley** | PF | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
-| **Jarrett Allen** | C | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
-| **Keith Lee** | PF | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
-| **De'Andre Hunter** | SF | `11 (Cutter)` | `14 (3 PT)` | `7 (P&R Roll Man)` | `10 (Guard Post)` | `False` | `80`（主力轮换战术纪律） |
-| **Tristan Thompson** | C | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
-| **Sam Merrill** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Melvin Turpin** | C | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
+| **Isaac Okoro** | SF | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
+| **Evan Mobley** | PF | `8 (Post Low)` | `9 (Post High)` | `13 (Handoff Pass)` | `4 (P&R Handler)` | `True` | `88`（主力轮换战术纪律） |
+| **Jarrett Allen** | C | `8 (Post Low)` | `9 (Post High)` | `13 (Handoff Pass)` | `4 (P&R Handler)` | `True` | `88`（主力轮换战术纪律） |
+| **Keith Lee** | PF | `8 (Post Low)` | `9 (Post High)` | `13 (Handoff Pass)` | `4 (P&R Handler)` | `True` | `88`（主力轮换战术纪律） |
+| **Ron Harper** | SG | `4 (P&R Handler)` | `1 (Isolation)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
+| **Brad Daugherty** | C | `8 (Post Low)` | `9 (Post High)` | `13 (Handoff Pass)` | `4 (P&R Handler)` | `True` | `88`（主力轮换战术纪律） |
+| **Hot Rod Williams** | PF | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
+| **Melvin Turpin** | C | `8 (Post Low)` | `9 (Post High)` | `13 (Handoff Pass)` | `4 (P&R Handler)` | `True` | `88`（主力轮换战术纪律） |
 
 ---
 
 ## 6. 下游轮换与无形资产联动微调建议
 
 1. **核心出场时间锁定**：
-   - 依据 Section 3.3 约束表，确保第一核心 **Evan Mobley** 出场 **34–35 分钟**，第二核心 **Darius Garland** 出场 **32–34 分钟**；
+   - 依据 Section 3.3 约束表，确保第一核心 **Evan Mobley** 出场 **34–35 分钟**，第二核心 **Donovan Mitchell** 出场 **32–34 分钟**；
    - 替补深层轮换人数锁定为 9–10 人，避免 12 人大均摊稀释球星统治力。
 2. **无形资产逆向求解边界**：
    - 核心首发（Darius Garland, Donovan Mitchell, Isaac Okoro, Evan Mobley, Jarrett Allen）无形资产设定在 `82–96` 之间以确保出场时间；

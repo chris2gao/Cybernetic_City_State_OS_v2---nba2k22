@@ -58,9 +58,9 @@ def norm_name(s: str) -> str:
     return "".join(ch for ch in s.lower() if ch.isalnum())
 
 
-def determine_training_template(pos_code: int, bc: int, tp: int, mr: int, idef: int, pdef: int, blk: int, reb: int) -> int:
+def determine_training_template(pos_code: int, bc: int, tp: int, mr: int, idef: int, pdef: int, blk: int, reb: int, lay: int = 65, is_core: bool = False) -> int:
     """
-    基于位置、属性与技能特征智能匹配九大原生训练模板:
+    基于位置、核心定位、属性与技能特征智能匹配九大原生训练模板:
     0: ALL_AROUND, 1: TWO_WAY, 2: OFFENSIVE, 3: DEFENSIVE, 4: ATHLETIC,
     5: REBOUNDING, 6: PLAYMAKING, 7: OUTSIDE, 8: INSIDE
     """
@@ -69,19 +69,19 @@ def determine_training_template(pos_code: int, bc: int, tp: int, mr: int, idef: 
             return 1  # TWO_WAY
         elif bc >= 85:
             return 6  # PLAYMAKING
-        elif tp >= 82 or mr >= 82:
+        elif tp >= 82 or mr >= 82 or is_core:
             return 2  # OFFENSIVE
         else:
             return 0  # ALL_AROUND
     elif pos_code in (1, 2):  # SG / SF
-        if tp >= 80 and pdef >= 78:
-            return 1  # TWO_WAY 3D
+        if (tp >= 80 or mr >= 85 or lay >= 85) and pdef >= 78:
+            return 1  # TWO_WAY (攻防兼备核心如乔丹不再误判为纯防守)
         elif tp >= 85:
             return 7  # OUTSIDE
-        elif pdef >= 84:
-            return 3  # DEFENSIVE
-        elif tp >= 80 or mr >= 80:
+        elif tp >= 80 or mr >= 80 or lay >= 84 or is_core:
             return 2  # OFFENSIVE
+        elif pdef >= 84:
+            return 3  # DEFENSIVE (仅限非进攻核心的纯防守尖兵)
         elif bc >= 82:
             return 0  # ALL_AROUND
         else:
@@ -240,6 +240,7 @@ def execute_tendencies_and_training(
                 age = 26  # 默认基准成熟年龄
 
             # 读取关键属性 (转换为 25~99 评分)
+            lay = 25 + mem.read_bytes(p_addr + 0x420, 1)[0] // 3
             bc = 25 + mem.read_bytes(p_addr + 1064, 1)[0] // 3
             tp = 25 + mem.read_bytes(p_addr + 1062, 1)[0] // 3
             mr = 25 + mem.read_bytes(p_addr + 1061, 1)[0] // 3
@@ -265,7 +266,7 @@ def execute_tendencies_and_training(
             # 1.1 战术重力放大器 (Shot Tendency 0x458) 与触球权 (Touches 0x499)
             # 偏移相对 0x458: Shot = 0, Touches = 0x499 - 0x458 = 65
             if is_c1:
-                cur_tend[0] = 88 if tp >= 78 or mr >= 78 else 82  # Shot
+                cur_tend[0] = 92 if (mr >= 88 or tp >= 82 or lay >= 88) else 85  # Shot
                 cur_tend[65] = 95  # Touches (绝对大核)
                 cur_tend[64] = 88 if bc >= 85 else 75  # 0x498 Dish to open man
                 if tp >= 80:
@@ -277,8 +278,8 @@ def execute_tendencies_and_training(
                 cur_tend[71] = 92  # vs Avg
                 cur_tend[72] = 98  # vs Poor
             elif is_c2:
-                cur_tend[0] = 82  # Shot
-                cur_tend[65] = 82  # Touches (第二主控)
+                cur_tend[0] = 84 if (mr >= 85 or tp >= 80) else 80  # Shot
+                cur_tend[65] = 84  # Touches (第二主控)
                 cur_tend[64] = 68  # Dish
                 if tp >= 80:
                     cur_tend[36] = min(75, max(cur_tend[36], 60))
@@ -360,7 +361,7 @@ def execute_tendencies_and_training(
                 target_intensity = 3 if age <= 25 else 2
 
                 # 九大原生训练模板 (player_type)
-                target_type = determine_training_template(pos_code, bc, tp, mr, idef, pdef, blk, reb)
+                target_type = determine_training_template(pos_code, bc, tp, mr, idef, pdef, blk, reb, lay=lay, is_core=bool(is_c1 or is_c2))
 
                 # 组装新 32 位位域 (flags at 0x318)
                 # Bit 0..4: intensity_history_count (保持原值)
