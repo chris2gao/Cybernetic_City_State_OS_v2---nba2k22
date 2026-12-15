@@ -2,7 +2,7 @@
 
 > **文档标识**: `MEMORY-ROLE-DATA-ANALYSIS-DECISION-V1`  
 > **机制归属**: City-State OS 离线任务连续性机制 (`01_os/03_mechanisms/context_management/prms/TASK_CONTINUITY.md`)  
-> **更新时间**: 2026-12-08  
+> **更新时间**: 2026-12-15  
 > **核心作用**: 跨会话、跨窗口持久化保留本角色在历次重大任务中沉淀的高价值经验、事故教训、业务裁决与事实资产，确保新窗口无需依赖滚动聊天记录即可瞬间恢复“老兵”记忆。
 
 ---
@@ -285,3 +285,16 @@
   3. **现代 NBA 分位置 `2P% + FT%` 实证三分比值门槛模型**：以 2023-24 & 2024-25 分位置均值为锚（`FGA>=200, FTA>=60`），仅凭 `2P% + FT%` 判定历史球员 Tier S/A、Tier B、Tier C/D 投射档位，联动标定 `three_point`、`shot_three`、`RELEASE_TIMING` 与投射徽章。
   4. **Subagent 并发与分片规范**：每个 `research` subagent 负责 **5–8 名球员**，**每次最多 5 并发**；已入联盟往届球员以**最新单队战术报告 + `season_totals`** 为基础。
   5. **深度研究外部前置模板**：固化于 [HISTORICAL_DRAFT_DEEP_RESEARCH_PROMPT_TEMPLATE.md](file:///e:/workspace/Cybernetic_City_State_OS_v2%20-%20nba2k22/08_Domain_Applications/Antigravity_GM_Engine/docs/HISTORICAL_DRAFT_DEEP_RESEARCH_PROMPT_TEMPLATE.md)，未来每年选秀先由深度研究模型按模板采集真实历史档案，本角色直接读取报告执行 V2.3 映射与双端注入。
+
+---
+
+## 记忆单元 18：双轨时间线现役校准、徽章成长解锁、体系差异化与规范固化（2026-12-11 ~ 2026-12-13 固化）
+
+- **1984+ 历史选秀现役球员徽章与成长限制解除（156 名：`0x179 in {84, 85, 123, 124}`）**：
+  1. **三大成长锁死根因**：`Potential (0x441)` 触顶锁死（如 `Olajuwon=90`）、`PeakStart/PeakEnd (0x72)` 早衰截断（`21-24` / `22-25` / `23-26` / `24-27` / `Barkley 24-30`）、`Work Ethic` 缺失或误挂 `LaidBack / NegativelyMotivated`；
+  2. **标准化解锁引擎**：通过 `src/fix_1984_draft_badges_and_growth.py`（25 名）与 `src/fix_1985_1986_draft_badges_and_growth.py`（131 名）按 1986-87 赛季真实表现校准徽章、解锁 `Potential` 与 `Peak`，并双写同步至 SQLite（保持 `0x441` 掩码=1）。
+- **双轨现役校准 + 战术/模拟侧重/倾向/训练全维重构（固化至 `Doc 85 / 86 / 97 / 99`）**：
+  1. **现代时间线现实校准 (`src/calibrate_active_players_dual_timeline.py`)**：下调脱离 2026 现实的虚高模板（如 `Jalen Green`: `Pot 94→82`, `Peak 26-32→22-26`, `Mid 96→81`, `3PT 97→79`），补全遗漏核心徽章（`Jokic` 补全 `Dimer 4 / FloorGeneral 4 / BreakStarter 4 / NeedleThreader 4 / Unpluckable 3`），清除全联盟中锋误挂 `GiantSlayer`；
+  2. **核心排序与体系差异化 (`build_season3_tactical_designs.py` + `compile_season3_tactics_phase2.py`)**：引入 `raw_struct` 80 项徽章与 `overall_rating` 排序（杜绝替补压过 `Jokic` / `Trae Young`），动态区分 `Triangle (5)`（如 CHI 乔丹）、`Post Centric (4)`（如 DEN 约基奇 / HOU 奥拉朱旺）、`Seven Seconds (6)`、`Perimeter Centric (3)`、`Defense (7)` 与 `Pace & Space (2)`，同步写入 `COACHDATA.ActiveSystem` 并为策应大核开启 `Initiator = True`；
+  3. **模拟侧重、倾向与训练防错配**：`apply_season3_sim_focus.py` 支持 `Triangle (POE_Offense=2)`；`apply_season3_tendencies_and_training.py` 修复 `determine_training_template()` 防止 `C1/C2` 核心得分手（如乔丹）被误设为纯 `DEFENSIVE (3)`，保障 `C1` 享有 `Shot=92, Touches=95`；`apply_season3_intangibles.py` 按 `(team_id, player_name)` 精确双写同步（防同名跨队覆盖）；
+  4. **新增阻塞审核门禁 (`audit_workflow_deliverables.py` + `Doc 99`)**：`TEST-TT-05-CORE-SCORER-NOT-PURE-DEFENSIVE-TRAINING` 与 `TEST-SIM-05-CORE-TOUCHES-FLOOR`。

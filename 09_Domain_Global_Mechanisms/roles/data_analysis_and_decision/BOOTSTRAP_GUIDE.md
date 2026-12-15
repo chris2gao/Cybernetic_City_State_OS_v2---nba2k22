@@ -53,9 +53,9 @@
 ### Layer 4: 离线上下文记忆与前置交付索引 (Memory & Continuity)
 恢复历史工作台状态，保障多任务连续性：
 1. [09_Domain_Global_Mechanisms/roles/data_analysis_and_decision/OFFLINE_CONTEXT_MEMORY.md](file:///e:/workspace/Cybernetic_City_State_OS_v2%20-%20nba2k22/09_Domain_Global_Mechanisms/roles/data_analysis_and_decision/OFFLINE_CONTEXT_MEMORY.md)：
-   - **必读重点**：15 大核心记忆单元（含最新记忆单元 15：第三方证据驱动的七阶段 Workflow 冻结测试与独立审核门禁 `Doc 99`）。
+   - **必读重点**：18 大核心记忆单元（含记忆单元 15：第三方证据驱动审核门禁 `Doc 99`；记忆单元 17：V2.3 十维度选秀/现役联合审计；记忆单元 18：双轨时间线现役校准、1984+ 徽章成长解锁、体系差异化与规范固化）。
 2. [09_Domain_Global_Mechanisms/roles/data_analysis_and_decision/CURRENT_STATE.md](file:///e:/workspace/Cybernetic_City_State_OS_v2%20-%20nba2k22/09_Domain_Global_Mechanisms/roles/data_analysis_and_decision/CURRENT_STATE.md)：
-   - **必读重点**：当前活动基线版本（Season 3 `2023-2024`）、最新已完成任务（Task 80~90 及全维度热注入）交付物清单与待办工作。
+   - **必读重点**：当前活动基线版本（Season 4 `2024-2025` / 最新快照 `2024-2025_M04_FEB`）、最新已完成任务（30 队战术/模拟侧重/无形资产/倾向训练全维重构、156 名 1984–1986 选秀现役徽章成长解锁、现代时间线现役校准）交付物清单与待办工作。
 
 ---
 
@@ -102,7 +102,7 @@ layers_loaded:
 validators:
   - validate_skills.py: 0
   - verify_context_structure.py: 0
-offline_memory_status: SYNCHRONIZED (15 Memory Units loaded)
+offline_memory_status: SYNCHRONIZED (18 Memory Units loaded)
 workbench_status: READY_FOR_DISPATCH_OR_ANALYSIS
 gaps: none
 ```
