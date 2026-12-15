@@ -136,3 +136,7 @@ python 08_Domain_Applications/Antigravity_GM_Engine/src/inject_draft_class_live.
 ### 铁律 7：泥人重构身体三维与本地面补 Mod 核验
 - 所有由泥人重构的补全历史新秀，规格书必须显式提供 `height_cm`（`APPEARANCEDATA + 0x00`）、`wingspan_cm`（`APPEARANCEDATA + 0x02`）与 `weight_lbs`（`0x58` float32），由 `inject_draft_class_live.py` 同步注入内存与数据库。
 - 优先核对游戏目录 `Mods/face*.iff` 确定历史球星面补 ID（例如 `face0009.iff` -> Reggie Miller `face_id = 9`）。
+
+### 铁律 8：出手速度（`0x32E`）、动作位域全克隆与实证三分门槛
+- 全员核验 `RELEASE_TIMING`（`0x32E` bit 7, 3-bit, `0=极慢..4=极快`），严禁保留泥人 `0 (极慢)`；泥人重构除 `0x380..0x41E` 外必须同步克隆原型球员的 `0x130..0x36C` 跳投/运球/扣篮 `motion_fields`。
+- 1984 届起已入联盟球员与后续新秀的三分能力、出手倾向、出手速度与投射徽章，统一依据现代 NBA 2023-25 分位置 `2P% + FT%` 门槛模型执行，已入联盟球员以最新单队战术报告与 `season_totals` 为基础。

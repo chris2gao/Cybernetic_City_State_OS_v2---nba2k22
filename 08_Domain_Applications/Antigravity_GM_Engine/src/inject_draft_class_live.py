@@ -208,7 +208,14 @@ def patch_raw_struct(orig_raw: bytes, spec: Dict[str, Any], engine_year: int) ->
                     val_int = min(45, val_int)
                 raw_ba[offset] = val_int
 
-    # 战术手册写入 (is_play_initiator at 0x16A, play_types at 0x168..0x169)
+    # 3. 出手速度 (0x32E bit 7, len 3: 0=Very Slow .. 4=Very Quick)
+    rt = spec.get("release_timing")
+    if rt is not None:
+        rt_u16 = struct.unpack_from("<H", raw_ba, 0x32E)[0]
+        new_rt_u16 = (rt_u16 & ~(0x7 << 7)) | ((int(rt) & 0x7) << 7)
+        struct.pack_into("<H", raw_ba, 0x32E, new_rt_u16)
+
+    # 4. 战术手册写入 (is_play_initiator at 0x16A, play_types at 0x168..0x169)
     playbook = spec.get("tactical_playbook", {})
     if playbook:
         if "is_play_initiator" in playbook:
