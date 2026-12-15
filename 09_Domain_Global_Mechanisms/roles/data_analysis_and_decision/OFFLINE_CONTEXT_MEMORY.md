@@ -274,3 +274,14 @@
 - **1986 届实机发现与共识规范升级**：
   1. **动态空闲槽位寻址**：自第 2/3 赛季起（如 1986 届），2K22 不再把新秀固定放在 `Slot 590~649`，而是按全池空闲槽位分散分配，以 `0x179 == engine_draft_year_0x179`（2024）、`CURRENT_TEAM == 0` 及 `0xF4` 低 16 位连续序列（`0x86BC~0x86F7`）锁定；严禁向 `0xEB` 写入潜力（会破坏 `0xE8` `SIGNATURE_ID`），潜力仅写入 `0x441`；
   2. **五维全量交付铁律**：每次历史选秀真实化任务必须同步完成：(a) 新秀期能力与潜力 (`0x441`)；(b) 99 维倾向、`foul <= 45` 安全锁与战术手册；(c) 80 项技能等级徽章按位纯净化与写入；(d) **缺失传奇一对一 NBA 球星动作原型**挂载（`0xE8` + 159B `0x380~0x41E` + 10B `0x4BB~0x4C4`）；(e) **依据 Doc 95 逐人标定 `0x72` 巅峰年龄 (`PEAKSTART` / `PEAKEND`)**（原子位域保留低 4 位 `0x000F`，泥人亦至少保障 `24..30`），确保球员成长至巅峰期时能够兑现历史应有的能力、徽章与动作表现。
+
+---
+
+## 记忆单元 17：V2.3 十维度历史选秀与现役联合审计标准 + 深度研究提示词模板（2026-12-15 固化）
+
+- **1987 届新秀 + 1984–1986 现役 130 槽位联合复盘突破**：
+  1. **补齐泥人重构身体三维与本地 Mod 面补核验**：`inject_draft_class_live.py` 新增 `0x58` (`weight_lbs`) 与 `0x90 APPEARANCEDATA` (`+0x00 HeightInTenthsOfMM`, `+0x02 WingspanInTenthsOfMM`) 写入，彻底解决泥人重构沿用随机身高/体重（如 Spud Webb `188cm/209lbs`、Johnny Dawkins `210.8cm/236lbs`、Manute Bol `215.9cm/265lbs`）的问题；配置 `face_id` 前必查游戏目录 `Mods/face*.iff`（如 Reggie Miller `face0009.iff` → `face_id=9`）。
+  2. **出手速度 (`0x32E` bit 7) 与 19 项动作位域 (`0x130..0x36C`)**：定位 `RELEASE_TIMING` 在 `0x32E` bit 7（3 bit：`0=极慢..4=极快`），且跳投底座 (`0x18C`)、出手 (`0x189/0x18A`)、罚球 (`0x304`)、上篮/扣篮/运球/后撤步均在 `0x130..0x36C`（不在 `0x380..0x41E` 内）。禁止保留 `0 (极慢)`，泥人重构必须同步克隆原型球员的完整 19 项 `motion_fields`。
+  3. **现代 NBA 分位置 `2P% + FT%` 实证三分比值门槛模型**：以 2023-24 & 2024-25 分位置均值为锚（`FGA>=200, FTA>=60`），仅凭 `2P% + FT%` 判定历史球员 Tier S/A、Tier B、Tier C/D 投射档位，联动标定 `three_point`、`shot_three`、`RELEASE_TIMING` 与投射徽章。
+  4. **Subagent 并发与分片规范**：每个 `research` subagent 负责 **5–8 名球员**，**每次最多 5 并发**；已入联盟往届球员以**最新单队战术报告 + `season_totals`** 为基础。
+  5. **深度研究外部前置模板**：固化于 [HISTORICAL_DRAFT_DEEP_RESEARCH_PROMPT_TEMPLATE.md](file:///e:/workspace/Cybernetic_City_State_OS_v2%20-%20nba2k22/08_Domain_Applications/Antigravity_GM_Engine/docs/HISTORICAL_DRAFT_DEEP_RESEARCH_PROMPT_TEMPLATE.md)，未来每年选秀先由深度研究模型按模板采集真实历史档案，本角色直接读取报告执行 V2.3 映射与双端注入。
