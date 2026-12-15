@@ -20,6 +20,7 @@
 2. **离线上下文记忆总账（记忆单元 1~17）**：`09_Domain_Global_Mechanisms/roles/data_analysis_and_decision/OFFLINE_CONTEXT_MEMORY.md`
 3. **当前状态账本（条目 1~18）**：`09_Domain_Global_Mechanisms/roles/data_analysis_and_decision/CURRENT_STATE.md`
 4. **选秀真实化 V2.3 核心规范与协议**：
+   - `08_Domain_Applications/Antigravity_GM_Engine/docs/100_HISTORICAL_DRAFT_REPORT_REALISM_AND_INJECTION_TASK_SOP.md`（基于真实化报告的六步端到端改造与内容注入任务规范）
    - `08_Domain_Applications/Antigravity_GM_Engine/docs/41_HISTORICAL_DRAFT_CLASS_NATIVE_EXECUTION_SOP.md`（第五节 V2.3 十维度工作流 + `2P%+FT%` 模型 + Subagent 分片规范）
    - `08_Domain_Applications/Antigravity_GM_Engine/docs/DRAFT_CLASS_NATIVE_INTERFACE_PROTOCOL_V1.md`（第 10 节所有防呆铁律 + `0x32E` / `0x130..0x36C` / `0x90` / `Mods/face*.iff`）
    - `08_Domain_Applications/Antigravity_GM_Engine/docs/HISTORICAL_DRAFT_DEEP_RESEARCH_PROMPT_TEMPLATE.md`（外部深度研究报告标准输入格式）

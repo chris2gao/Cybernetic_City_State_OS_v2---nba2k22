@@ -63,9 +63,9 @@
 
 ## 二、 使用说明与交接流程
 1. 将 `<YEAR>` 替换为目标年份（如 `1988`），连同上述代码块发给深度研究模型执行。
-2. 拿到《`<YEAR>` 年 NBA 选秀大会历史真实化深度研究报告》后，直接将其保存或粘贴给本地协调员（如保存至 `08_Domain_Applications/Antigravity_GM_Engine/docs/<YEAR>_DRAFT_DEEP_RESEARCH_REPORT.md`）。
-3. 本地协调员将自动结合：
-   - 您的研究报告（真实历史数据、体测三维、巅峰年龄、投射底色、战术定位、动作原型）；
+2. 拿到《`<YEAR>` 年 NBA 选秀大会历史真实化深度研究报告》后，直接将其保存或粘贴给本地协调员（推荐保存至 `08_Domain_Applications/Antigravity_GM_Engine/docs/draft_reports/<YEAR>_DRAFT_DEEP_RESEARCH_REPORT.md`）。
+3. 本地协调员将严格依据 [`100_HISTORICAL_DRAFT_REPORT_REALISM_AND_INJECTION_TASK_SOP.md`](100_HISTORICAL_DRAFT_REPORT_REALISM_AND_INJECTION_TASK_SOP.md) 执行六步端到端闭环：
+   - 结合您的研究报告（真实历史数据、体测三维、巅峰年龄、投射底色、战术定位、动作原型）；
    - 游戏内 `Mods/face*.iff` 与 `NBA2K22.exe` 实机基址/现有动作库；
-   - [41_HISTORICAL_DRAFT_CLASS_NATIVE_EXECUTION_SOP.md](41_HISTORICAL_DRAFT_CLASS_NATIVE_EXECUTION_SOP.md)（V2.3 十维度标准与 `2P%+FT%` 模型）；
-   直接启动 subagent 校准、注入并完成实机 CAS 验收，无需再从零做历史检索。
+   - [`41_HISTORICAL_DRAFT_CLASS_NATIVE_EXECUTION_SOP.md`](41_HISTORICAL_DRAFT_CLASS_NATIVE_EXECUTION_SOP.md)（V2.3 十维度标准与 `2P%+FT%` 模型）与 [`DRAFT_CLASS_NATIVE_INTERFACE_PROTOCOL_V1.md`](DRAFT_CLASS_NATIVE_INTERFACE_PROTOCOL_V1.md)；
+   直接启动 subagent 校准、注入并完成独立实机 RAM 全量断言与结案。
