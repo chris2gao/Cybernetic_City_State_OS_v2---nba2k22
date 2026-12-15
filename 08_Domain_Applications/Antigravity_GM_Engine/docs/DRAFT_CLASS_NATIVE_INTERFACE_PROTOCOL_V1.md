@@ -177,3 +177,7 @@
    - 60 / 60 槽位 `foul <= 50`；
    - 60 / 60 槽位 `0xF4` 唯一 ID 均不为 0（`rb_f4 != 0`），且 `0x88`/`0x90` 指针完好；
    - 0 读写异常。
+
+### 10.6 泥人重构身体参数与本地面补 Mod 核验铁律（2026-12-15 1987 届复盘固化）
+- **身体三维必写**：由随机泥人重构的历史新秀，禁止沿用泥人随机身高体重！必须在规格书中显式提供 `height_cm`（写入 `0x90 APPEARANCEDATA + 0x00` `HeightInTenthsOfMM` uint15）、`wingspan_cm`（写入 `0x90 APPEARANCEDATA + 0x02` `WingspanInTenthsOfMM` uint15）与 `weight_lbs`（写入 `PLAYER_STRUCT + 0x58` float32）。
+- **本地面补核验**：配置 `face_id` 前，优先检索游戏运行目录下的 `Mods/face*.iff`（如 Reggie Miller 对应 `face0009.iff` 即 `face_id = 9`），严禁凭空猜测面补号。

@@ -34,6 +34,7 @@ STRIDE = 0x4F0  # 1,264 字节步长
 # 结构体关键基础偏移
 OFF_LAST_NAME = 0x000     # 40 字节 UTF-16LE
 OFF_FIRST_NAME = 0x028    # 40 字节 UTF-16LE
+OFF_WEIGHT = 0x058        # float32 (体重 lbs)
 OFF_FACE_ID = 0x06C       # uint16 (2 字节小端)
 OFF_PEAK_AGE = 0x072      # uint16 (bits 4..9 = PEAKSTART, bits 10..15 = PEAKEND, bits 0..3 保留)
 OFF_APPEARANCE = 0x090    # uint64 (8 字节外观指针，严禁篡改)
@@ -113,6 +114,11 @@ def patch_raw_struct(orig_raw: bytes, spec: Dict[str, Any], engine_year: int) ->
 
         # 面补 ID (uint16)
         struct.pack_into("<H", raw_ba, OFF_FACE_ID, int(spec["face_id"]))
+
+        # 体重 (float32 at 0x58, lbs)
+        weight_lbs = spec.get("weight_lbs")
+        if weight_lbs is not None:
+            struct.pack_into("<f", raw_ba, OFF_WEIGHT, float(weight_lbs))
 
         # 签名动画 ID (uint32 at 0xE8)
         sig_id = spec.get("signature_id")
@@ -299,6 +305,22 @@ def run_draft_injection_pipeline(
         if commit:
             # A. 内存写入
             mem.write_bytes(slot_addr, new_raw)
+
+            # A2. 若指定身高/臂展，通过 0x90 APPEARANCEDATA 指针写入 HeightInTenthsOfMM / WingspanInTenthsOfMM
+            app_ptr = struct.unpack_from("<Q", new_raw, OFF_APPEARANCE)[0]
+            ht_cm = item.get("height_cm")
+            ws_cm = item.get("wingspan_cm")
+            if app_ptr > 0 and (ht_cm is not None or ws_cm is not None):
+                app_hdr = bytearray(mem.read_bytes(app_ptr, 4))
+                if ht_cm is not None:
+                    ht_mm10 = int(round(float(ht_cm) * 100.0)) & 0x7FFF
+                    old_h = struct.unpack_from("<H", app_hdr, 0)[0]
+                    struct.pack_into("<H", app_hdr, 0, (old_h & 0x8000) | ht_mm10)
+                if ws_cm is not None:
+                    ws_mm10 = int(round(float(ws_cm) * 100.0)) & 0x7FFF
+                    old_w = struct.unpack_from("<H", app_hdr, 2)[0]
+                    struct.pack_into("<H", app_hdr, 2, (old_w & 0x8000) | ws_mm10)
+                mem.write_bytes(app_ptr, bytes(app_hdr))
 
             # B. 立即内存回读核验 (CAS)
             rb = mem.read_bytes(slot_addr, STRIDE)
