@@ -182,6 +182,11 @@
      - `apply_season3_intangibles.py`：修复跨队同名球员（`ORL/POR Arvydas Sabonis`）SQLite 同步按 `team_id` 精确匹配。
    - **规范与审核门禁固化**: 已将上述规则写入 `Doc 85`、`Doc 86`、`Doc 97`、`Doc 99`；在 `audit_workflow_deliverables.py` 新增 `TEST-TT-05` 与 `TEST-SIM-05` 阻塞门禁及对应单测（`3 passed`）。实机联合审核（`2024-2025_M04_FEB`，`NBA2K22.exe` PID `11040`）：**`PASS_WITH_NON_BLOCKING_NOTES` (`reject=0, blocker=0, warning=29`)**，回执：`C:\nba2k22\exports\20261213_2024_2025_all_tasks_audit\SEASON4_ALL_TASKS_LIVE_AUDIT_RECEIPT_V2.json`。
 
+18. **1987 届历史选秀真实化 + 1984–1987 130 槽位 10 维度全维审计与 V2.3 规范固化（2026-12-15）**
+   - **1987 届新秀真实化**：基于 `player_pool.sqlite`（`Yr=2026, 0x89AA..0x89E5`）完成 60 名新秀（10 名官方自带 + 12 名重点补齐 + 38 名纯净化泥人）注入，修复泥人重构缺失身体三维与 `Reggie Miller` `face0009.iff (face_id=9)`。
+   - **10 维度全维审计（17 个 Subagent，4 批最多 5 并发，每组 6–9 人）**：结合 `2024-2025_M04_FEB` 赛季统计与 `tactical_designs_2024_2025` 单队战术报告，对 **1984–1986 已入联盟 112 人 + 1987 新秀 22 人** 执行全维校准，定位并修复 `RELEASE_TIMING (0x32E bit 7)`、`0x130..0x36C` 19 项动作位域、泥人残留身高/臂展/体重错位（`Spud Webb`/`Michael Adams`/`Manute Bol`/`Johnny Dawkins`/`POR Sabonis` 等）、基于现代 NBA 2023-25 `2P%+FT%` 门槛的三分重标、内线 `GiantSlayer` 清零与 `foul <= 45`。
+   - **实机落盘与规范固化**：通过 `scratch/apply_full_1984_1987_audit.py` 完成 **130 个槽位** 实机 RAM + `player_pool.sqlite` 双端落盘，独立实机 RAM 断言 **`0` 异常**（回执：`C:\nba2k22\exports\1984_1987_FULL_DIMENSIONAL_AUDIT_RECEIPT.json`）；已将完整 **V2.3 全维真实化标准工作流** 固化至 `docs/41_HISTORICAL_DRAFT_CLASS_NATIVE_EXECUTION_SOP.md` 第五节与 `docs/DRAFT_CLASS_NATIVE_INTERFACE_PROTOCOL_V1.md` 第 10 节。
+
 ---
 
 ## 四、 待办事项与后续工作流 (Open Items)
