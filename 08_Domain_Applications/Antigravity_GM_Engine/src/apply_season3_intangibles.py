@@ -195,7 +195,7 @@ def execute_intangibles_balance(
                     rb_raw = mem.read_bytes(p["addr"] + 1088, 1)[0]
                     assert rb_raw == target_raw, f"[{tabbr}] {pname} Intangibles CAS fail!"
                 team_mods += 1
-                db_updates.append((target_raw, tid, pname))
+            db_updates.append((target_raw, tid, pname))
 
             team_player_records.append({
                 "name": pname,

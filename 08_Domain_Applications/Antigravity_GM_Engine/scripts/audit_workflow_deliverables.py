@@ -738,9 +738,10 @@ def audit_offseason_draft_task(
             ("NYK", "Patrick Ewing"),
             ("NYK", "Jalen Brunson"),
             ("DAL", "Kyrie Irving"),
-            ("CHI", "Nikola Vucevic"),
             ("POR", "Arvydas Sabonis"),
         ]
+        if season_under(season) in ("2023_2024", "2024_2025"):
+            key_checks.append(("CHI", "Nikola Vucevic"))
         for abbr, pname in key_checks:
             if not _match_player_in_roster(pname, rosters.get(abbr, {}).get("players", [])):
                 add_finding(

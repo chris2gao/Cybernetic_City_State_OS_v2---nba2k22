@@ -167,9 +167,10 @@ def execute_sim_focus(commit: bool = False, season: str = "2023_2024", out_dir_o
                 last = mem.read_bytes(p_addr + 0x00, 40).decode("utf-16le", errors="ignore").split("\x00")[0].strip()
                 first = mem.read_bytes(p_addr + 0x28, 40).decode("utf-16le", errors="ignore").split("\x00")[0].strip()
                 full = f"{first} {last}".strip()
+                id_f4 = mem.read_uint16(p_addr + 0xF4)
                 id_2f8 = mem.read_uint16(p_addr + 0x2F8)
                 id_6c = mem.read_uint16(p_addr + 0x6C)
-                p_id = id_2f8 if id_2f8 > 0 else id_6c
+                p_id = id_f4 if id_f4 > 0 else (id_2f8 if id_2f8 > 0 else id_6c)
                 shot = mem.read_bytes(p_addr + 0x458, 1)[0]
                 touches = mem.read_bytes(p_addr + 0x499, 1)[0]
                 live_roster.append({

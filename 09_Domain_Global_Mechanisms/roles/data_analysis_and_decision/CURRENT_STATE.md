@@ -2,7 +2,7 @@
 
 > **文档标识**: `STATE-ROLE-DATA-ANALYSIS-DECISION-CURRENT`  
 > **所属角色**: `data_analysis_and_decision` (数据分析与决策角色)  
-> **更新时间**: 2026-12-13  
+> **更新时间**: 2026-12-15  
 > **当前状态**: `WORKBENCH_ACTIVE_SYNCHRONIZED`  
 > **核心作用**: 实时记录当前工作台活动基线、已发布交付物账本、未决事项与新窗口交接步骤。
 
@@ -186,6 +186,11 @@
    - **1987 届新秀真实化**：基于 `player_pool.sqlite`（`Yr=2026, 0x89AA..0x89E5`）完成 60 名新秀（10 名官方自带 + 12 名重点补齐 + 38 名纯净化泥人）注入，修复泥人重构缺失身体三维与 `Reggie Miller` `face0009.iff (face_id=9)`。
    - **10 维度全维审计（17 个 Subagent，4 批最多 5 并发，每组 6–9 人）**：结合 `2024-2025_M04_FEB` 赛季统计与 `tactical_designs_2024_2025` 单队战术报告，对 **1984–1986 已入联盟 112 人 + 1987 新秀 22 人** 执行全维校准，定位并修复 `RELEASE_TIMING (0x32E bit 7)`、`0x130..0x36C` 19 项动作位域、泥人残留身高/臂展/体重错位（`Spud Webb`/`Michael Adams`/`Manute Bol`/`Johnny Dawkins`/`POR Sabonis` 等）、基于现代 NBA 2023-25 `2P%+FT%` 门槛的三分重标、内线 `GiantSlayer` 清零与 `foul <= 45`。
    - **实机落盘与规范固化**：通过 `scratch/apply_full_1984_1987_audit.py` 完成 **130 个槽位** 实机 RAM + `player_pool.sqlite` 双端落盘，独立实机 RAM 断言 **`0` 异常**（回执：`C:\nba2k22\exports\1984_1987_FULL_DIMENSIONAL_AUDIT_RECEIPT.json`）；已将完整 **V2.3 全维真实化标准工作流** 固化至 `docs/41_HISTORICAL_DRAFT_CLASS_NATIVE_EXECUTION_SOP.md` 第五节与 `docs/DRAFT_CLASS_NATIVE_INTERFACE_PROTOCOL_V1.md` 第 10 节。
+
+19. **Season 5 (`2025-2026_M01_NOV`) 全盟 30 队战术与全维微调闭环 + 得分选择 REA Native 修复（2026-12-15）**
+   - **世界线基线**: Season 5（现代 2025-26 / 历史 1987-88），权威最新快照 `2025-2026_M01_NOV`（503 名球员 / 30 队）。
+   - **1987 届校准与 Phase 1/2 闭环**: 完成 1987 报告命中 20 名球员实机 CAS + SQLite 校准；修复 `build_season3_tactical_designs.py` 错误覆盖 `0x420/0x42B` 根因并生成 `docs/tactical_designs_2025_2026/`（30/30 齐套 `PASS`）；修复 `apply_season3_intangibles.py` 与 `apply_season3_tendencies_and_training.py` 双写同步缺陷，全量实机审核 `audit_workflow_deliverables.py --task all --season 2025_2026 --live` 达到 **`PASS_WITH_NON_BLOCKING_NOTES` (`reject=0, blocker=0, warning=57`)**（回执：`C:\nba2k22\exports\20261215_2025_2026_all_tasks_audit\SEASON5_ALL_TASKS_LIVE_AUDIT_RECEIPT_V4.json`）。
+   - **得分选择 REA Native 补救与规范固化**: 修正 `apply_season3_sim_focus.py` 改用 `uint16(0xF4)` 并通过 `rea:instrument_with_frida` 调用 `coach.apply_gameplan (0x146eaa0)` 投影至 `COACHDATA + 0x120..0x130`（30/30 队 90/90 指针非空生效）；同步更新 `SIMULATED_GAMEPLAN_FOCUS_NATIVE_SPEC.md`、`Doc 49`、`Doc 97`（含季后赛 16 强对手 18 维对位博弈规范与高胜率球队量化研究计划）。
 
 19. **1988 届历史选秀 60 槽位全维真实化改造与双端注入结案（Doc 100 首个完整闭环，2026-12-15）**
    - **报告与规格落盘**：基于 `docs/draft_reports/1988_DRAFT_DEEP_RESEARCH_REPORT.md` 与联网事实补全（含确认 `Morlon Wiley` 为 1988 第 2 轮 46 顺位、`Tim Legler` 为 1988 落选秀，排除 1987 届 `Scott Brooks` 与 1986 届 `Anthony Bowie`），锁定 `NBA2K22.exe` 实机 `0xF4` 连续序列 `0x8C98..0x8CD3` 共 60 个槽位。

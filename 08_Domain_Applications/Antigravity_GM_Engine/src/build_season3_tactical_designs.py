@@ -41,7 +41,7 @@ TEAMS_CONFIG = {
     "UTA": (10, "Jazz Playbook", "犹他爵士", "Pace & Space", "多点外弹五外空间与高位挡拆突分流"),
     "SAC": (11, "Kings Playbook", "萨克拉门托国王", "Pace & Space", "小萨博尼斯高位中轴 + 福克斯突分神速流"),
     "NYK": (12, "Knicks Playbook", "纽约尼克斯", "Grit & Grind", "布伦森阵地挡拆 + 兰德尔错位强攻硬核流"),
-    "LAL": (13, "Lakers Playbook", "洛杉矶湖人", "Post Centric", "詹眉内外联动 + 禁区压制与转换反击流"),
+    "LAL": (13, "Lakers Playbook", "洛杉矶湖人", "Pace & Space", "东契奇+詹姆斯双核挡拆牵制与空间突分反击流"),
     "ORL": (14, "Magic Playbook", "奥兰多魔术", "Defense", "高大化锋线撕咬 + 班凯罗/瓦格纳突分手递手流"),
     "DAL": (15, "Mavericks Playbook", "达拉斯独行侠", "Pace & Space", "东契奇+欧文双超巨五外拉开魔球流"),
     "BKN": (16, "Nets Playbook", "布鲁克林篮网", "Pace & Space", "全能锋线群多重掩护与反击追身三分流"),
@@ -253,8 +253,8 @@ def load_latest_season3_data(season: str = "2023_2024"):
     """, (snapshot_id,)):
         d = json.loads(d_json) if d_json else {}
         attrs = dict(d.get("attributes", {}))
-        # Sync key attributes directly from raw_struct if available
-        for k_attr, off in [("driving_layup", 0x420), ("mid_range_shot", 0x425), ("3pt_shot", 0x426), ("ball_control", 0x428), ("passing_accuracy", 0x42B), ("interior_defense", 0x42D), ("perimeter_defense", 0x42E), ("block", 0x431)]:
+        # Sync key attributes from raw_struct only for verified offsets (never overwrite valid details_json driving_layup/passing_accuracy with unverified offsets)
+        for k_attr, off in [("mid_range_shot", 0x425), ("3pt_shot", 0x426), ("ball_control", 0x428), ("interior_defense", 0x42D), ("perimeter_defense", 0x42E), ("block", 0x431)]:
             if raw and len(raw) > off:
                 attrs[k_attr] = {"value": raw_attr(raw, off, 60)}
 

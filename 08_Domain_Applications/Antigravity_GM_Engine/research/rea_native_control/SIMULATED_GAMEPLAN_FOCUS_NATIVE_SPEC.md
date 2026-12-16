@@ -45,3 +45,15 @@
    - 仅输出需要修改的项；三名得分选择球员必须是该队大名单真实存在的球员 UID。
 3. **安全边界保障**：
    - 写入区域严格锁死在 `[0x178, 0x183]`（共 12 字节），绝不得向前（`0x176`）或向后（`0x184` 及以后）越界破坏相邻的教练体系与战术本指针。
+
+---
+
+## 4. 得分选择 ID 真值与 REA Native 投影闭环规范（2025-12-15 实证固化）
+
+2025-12-15 实机反汇编 `coach.apply_gameplan` (`0x146eaa0`) 与 `player.by_id` (`0xf3f580`) 确立以下两条刚性约束，缺一不可：
+
+1. **得分选择球员 ID 必须读取 `uint16(PLAYER_STRUCT + 0xF4)`**：
+   - `player.by_id` 内部按 **`uint16(p_addr + 0xF4)`**（低 16 位）解析球员；严禁使用 `0x2F8`（`native_player_id`），否则 1984–1987 历史选秀球员及部分新秀会返回 `NULL`。
+2. **必须调用 REA Native `coach.apply_gameplan(input_GAMEPLAN, target_COACHDATA)` (`0x146eaa0`)**：
+   - 仅向 `GAMEPLAN + 0x178..0x17D` 写入内存不会更新主教练活动对象；`coach.apply_gameplan` 会通过 `player.by_id` 解析 `0x178..0x17D` 并把三个 `PLAYER_STRUCT*` 指针写入 **`COACHDATA + 0x120 / 0x128 / 0x130`**，得分选择方能在游戏 UI 与模拟引擎中真正生效；
+   - 调用 `coach.apply_gameplan` 前，必须先将 `COACHDATA` 当前的 `0x184..0x18B` 滑块（`RunPlayTendency / ZoneUsage / HelpDefense / Tempo / Freelance` 等）同步拷贝进 `input_GAMEPLAN` 缓冲，防止覆盖已注入的教练配置，并在调用后回读校验 `COACHDATA + 0x120..0x130` 全部非空。

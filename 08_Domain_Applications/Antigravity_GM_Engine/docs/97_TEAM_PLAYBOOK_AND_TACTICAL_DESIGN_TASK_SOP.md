@@ -152,3 +152,23 @@
 1. **徽章与实时属性加权核心排序**：`build_season3_tactical_designs.py` 必须读取 `raw_struct` 80 项技能徽章、`0x420..0x441` 实时属性及 `overall_rating`（且仅在 `GP >= 3` 时叠加统计加分），严禁因交易后场次为 0 或旧权重公式导致替补压过真核（如 `Blair Rasmussen > Jokic`、`Spud Webb > Trae Young`）。
 2. **差异化体系选择与 `ActiveSystem` 写入**：`determine_team_system()` 必须依据 `C1/C2` 徽章画像与首发射手数量动态区分 **`Triangle (5)`**（如公牛乔丹）、**`Post Centric (4)`**（如掘金约基奇/火箭奥拉朱旺）、**`Seven Seconds (6)`**、**`Perimeter Centric (3)`**、**`Defense (7)`** 与 **`Pace & Space (2)`**，并在 68 槽手册首部注入对应体系签名战术；`compile_season3_tactics_phase2.py` 必须解析报告体系并同步写入 `COACHDATA.ActiveSystem` 与 `PreferredSystem`。
 3. **策应大核 `Initiator` 解锁与模拟侧重联动**：Section 5 必须为高传控内线（`ball >= 72` 或 `pass >= 78` 或 `PostPlaymaker/Dimer >= 3`）开启 `Initiator = True`；下游 `apply_season3_sim_focus.py` 必须同步支持 `Triangle (POE_Offense=2)` 并将 `Option 1~3` 与 `POE` 写入实机 `GAMEPLAN` 与 `COACHDATA`。
+
+---
+
+### 7.7 2025-12-15 得分选择 REA Native 闭环、季后赛对手博弈调整规范与高胜率量化研究计划
+
+1. **模拟侧重得分选择（Scoring Options 1~3）REA Native 强制闭环**：
+   - `apply_season3_sim_focus.py` 必须使用 **`uint16(p_addr + 0xF4)`** 解析球员 ID（禁用 `0x2F8` 防止历史/新秀球员在 `player.by_id` 返回 `NULL`）；
+   - 写入 `GAMEPLAN + 0x178..0x183` 后，**必须通过 REA Native（`rea:instrument_with_frida`）调用 `coach.apply_gameplan (0x146eaa0)`**（保留 `COACHDATA` `0x184..0x18B` 滑块），并回读校验全联盟 30 队 `COACHDATA + 0x120 / 0x128 / 0x130`（90/90 个 `PLAYER_STRUCT*` 指针）全部非空生效。
+2. **季后赛 16 强对手针对性博弈调整规范（Playoffs Opponent-Specific Game-Theoretic Tuning）**：
+   - **触发范围**：仅在 **季后赛阶段** 触发，且 **仅针对东西部 16 支季后赛球队各自确定的季后赛对手** 执行（常规赛不开启，避免过度消耗或无目标空配）；
+   - **调整维度**：
+     1. 启用 **18 维个人防守对位设置**（`gameplan.ensure_opponent` `0x1244230` / `defense_type_rva`），针对对手头号持球核、射手群与内线中轴定制挡拆挤过/绕过/换防/夹击、无球贴防、低位包夹与弱侧协防轮转；
+     2. 按需收紧 `BenchDepth`（季后赛 `8–9` 人核心轮换）与 `BenchUtilization`，平衡主力出场时间与胜率。
+3. **季后赛高胜率球队量化研究计划（Playoffs Top-Winning-Team Quantitative Research Plan）**：
+   - **研究目标**：在季后赛节点抽取常规赛胜率最高、打法兑现最合理的代表性球队（例如黄蜂 `CHA` 围绕 `LaMelo Ball` 的合理三分/突破/队友协同表现）；
+   - **量化对照维度**：横向对比高胜率球队的 `COACHDATA` 宏观设置、68 槽战术配比、核心与角色球员倾向（`Shot / Touches / Dish / PlayDiscipline`）及 `player_monthly_stats` 实测高阶效率；
+   - **产出目标**：提炼可复用的 **高胜率博弈微机制**（教练可选博弈小机制库），反哺后续赛季的全联盟教练决策配置。
+4. **教练设置与伤病负荷边界**：
+   - 常规赛 `BenchDepth` / `BenchUtilization` 保持默认（与 `Doc 84` 伤病设定及 `Doc 86` 负荷管理协同，兼顾战绩与伤病控制）；
+   - `SimPace..SimDefReb`（只读）、`TEAM_SET_CHEMISTRY`（未闭合）及日常团队训练日程 `training.set_team_on_date` 暂不设置。

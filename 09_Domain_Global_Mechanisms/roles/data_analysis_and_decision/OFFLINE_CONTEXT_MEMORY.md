@@ -298,3 +298,16 @@
   2. **核心排序与体系差异化 (`build_season3_tactical_designs.py` + `compile_season3_tactics_phase2.py`)**：引入 `raw_struct` 80 项徽章与 `overall_rating` 排序（杜绝替补压过 `Jokic` / `Trae Young`），动态区分 `Triangle (5)`（如 CHI 乔丹）、`Post Centric (4)`（如 DEN 约基奇 / HOU 奥拉朱旺）、`Seven Seconds (6)`、`Perimeter Centric (3)`、`Defense (7)` 与 `Pace & Space (2)`，同步写入 `COACHDATA.ActiveSystem` 并为策应大核开启 `Initiator = True`；
   3. **模拟侧重、倾向与训练防错配**：`apply_season3_sim_focus.py` 支持 `Triangle (POE_Offense=2)`；`apply_season3_tendencies_and_training.py` 修复 `determine_training_template()` 防止 `C1/C2` 核心得分手（如乔丹）被误设为纯 `DEFENSIVE (3)`，保障 `C1` 享有 `Shot=92, Touches=95`；`apply_season3_intangibles.py` 按 `(team_id, player_name)` 精确双写同步（防同名跨队覆盖）；
   4. **新增阻塞审核门禁 (`audit_workflow_deliverables.py` + `Doc 99`)**：`TEST-TT-05-CORE-SCORER-NOT-PURE-DEFENSIVE-TRAINING` 与 `TEST-SIM-05-CORE-TOUCHES-FLOOR`。
+
+---
+
+## 记忆单元 19：Season 5 (`2025-2026_M01_NOV`) 全维闭环、得分选择 REA Native 投影修复与季后赛博弈/量化研究规范（2026-12-15 固化）
+
+1. **1987 届报告 20 名现役校准 + Phase 1/2 根因修复**：
+   - 按 1987 深度研究报告对 `2025-2026_M01_NOV` 命中的 20 名在队球员完成实机 CAS + SQLite 校准（消除 `Kenny Smith` `PlayType 15 -> 14`，解锁 `Marciulionis / Reggie Lewis` `Initiator=1`，校准 `RELEASE_TIMING` `0x32E`、`Peak` `0x72` 与时代三分）；
+   - 修复 `build_season3_tactical_designs.py` 错误覆盖 `driving_layup (0x420)` 与 `passing_accuracy (0x42B)` 导致 `GP=0` 揭幕日内线压过 `Curry / Kyrie / Fox` 的问题；修复 `apply_season3_intangibles.py` 与 `apply_season3_tendencies_and_training.py` 在 RAM 已一致时跳过 SQLite 双写的缺陷，全量 `audit_workflow_deliverables.py --task all --season 2025_2026 --live` 达到 **`PASS_WITH_NON_BLOCKING_NOTES` (`reject=0, blocker=0`)**。
+2. **模拟侧重得分选择 (`Scoring Options 1~3`) 失效根因与 REA Native 强制闭环**：
+   - 反汇编 `coach.apply_gameplan (0x146eaa0)` 与 `player.by_id (0xf3f580)` 证实：`0x178..0x17D` 必须写入 **`uint16(PLAYER_STRUCT + 0xF4)`**（禁用 `0x2F8`），且必须通过 **REA Native (`rea:instrument_with_frida`) 调用 `coach.apply_gameplan`**（保留 `COACHDATA` `0x184..0x18B` 滑块）将 3 个 `PLAYER_STRUCT*` 指针写入 `COACHDATA + 0x120..0x130` 方能生效（30/30 队 90/90 指针实机验证非空）。
+3. **季后赛对手博弈调整与高胜率量化研究计划**：
+   - 18 维个人防守对位设置仅在季后赛为东西部 16 强针对确定对手启用；常规赛 `BenchDepth` / `BenchUtilization` 保持默认以平衡伤病负荷；
+   - 季后赛节点将抽取高胜率标杆球队（如 `CHA`）开展量化对比研究，提炼高胜率博弈微机制扩充教练决策库。
