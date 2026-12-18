@@ -172,3 +172,16 @@
 4. **教练设置与伤病负荷边界**：
    - 常规赛 `BenchDepth` / `BenchUtilization` 保持默认（与 `Doc 84` 伤病设定及 `Doc 86` 负荷管理协同，兼顾战绩与伤病控制）；
    - `SimPace..SimDefReb`（只读）、`TEAM_SET_CHEMISTRY`（未闭合）及日常团队训练日程 `training.set_team_on_date` 暂不设置。
+
+---
+
+### 7.8 2025-12-18 Season 5 量化研究固化三大教练博弈参数律
+
+基于 `2025-2026_M08_OFFSEASON` 全季 82 场实测统计（Top 6 AI 平均胜率 `.671`, `35.2 APG`, `37.2% 3P%` vs Bottom 6 AI `.305`, `30.5 APG`, `33.4% 3P%`；以及 `ORL 17-65 / MIA 21-61` 回退 `Balanced + Run=50` 负例与 `CHA` 前板丢转换负例），在编译器与模拟侧重引擎中永久固化以下三条规则：
+1. **轮换与战术呼叫甜蜜点（`compile_season3_tactics_phase2.py`）**：
+   - `RunPlayTendency` 强制收敛于 **`[70, 76]`**（禁止 `<=55` 退化为无头单打，亦禁止 `>=85` 导致战术僵化）；
+   - 显式写入 `BenchDepth`（常规赛 **`9`** / 季后赛 **`8`**）与 `BenchUtilization`（常规赛 **`60`** / 季后赛 **`52`**），杜绝 `90–95` 高替补使用率稀释核心出场时间（参照 `NYK 67-15` 标杆）。
+2. **防转换优先于拼抢前板（`apply_season3_sim_focus.py`）**：
+   - `POEOffense3` 默认锁定 **`12 (Limit Transition 极速退防)`**，将失分压制在 `101–105` 区间（规避 `CHA` 使用 `10` 拼前板导致失分飙升至 `111.7`）。
+3. **防教练设置回退告警（`audit_workflow_deliverables.py`）**：
+   - `--live` 实机审核检测 `RunPlayTendency <= 55` 时立即触发告警，防止出现类似 `ORL`/`MIA` 的隐性重置。

@@ -191,6 +191,7 @@
    - **世界线基线**: Season 5（现代 2025-26 / 历史 1987-88），权威最新快照 `2025-2026_M01_NOV`（503 名球员 / 30 队）。
    - **1987 届校准与 Phase 1/2 闭环**: 完成 1987 报告命中 20 名球员实机 CAS + SQLite 校准；修复 `build_season3_tactical_designs.py` 错误覆盖 `0x420/0x42B` 根因并生成 `docs/tactical_designs_2025_2026/`（30/30 齐套 `PASS`）；修复 `apply_season3_intangibles.py` 与 `apply_season3_tendencies_and_training.py` 双写同步缺陷，全量实机审核 `audit_workflow_deliverables.py --task all --season 2025_2026 --live` 达到 **`PASS_WITH_NON_BLOCKING_NOTES` (`reject=0, blocker=0, warning=57`)**（回执：`C:\nba2k22\exports\20261215_2025_2026_all_tasks_audit\SEASON5_ALL_TASKS_LIVE_AUDIT_RECEIPT_V4.json`）。
    - **得分选择 REA Native 补救与规范固化**: 修正 `apply_season3_sim_focus.py` 改用 `uint16(0xF4)` 并通过 `rea:instrument_with_frida` 调用 `coach.apply_gameplan (0x146eaa0)` 投影至 `COACHDATA + 0x120..0x130`（30/30 队 90/90 指针非空生效）；同步更新 `SIMULATED_GAMEPLAN_FOCUS_NATIVE_SPEC.md`、`Doc 49`、`Doc 97`（含季后赛 16 强对手 18 维对位博弈规范与高胜率球队量化研究计划）。
+   - **Season 5 量化研究固化 (`2025-2026_M08_OFFSEASON`, 2026-12-18)**: 完成 30 队全季战绩量化对比，固化 `RunPlayTendency ∈ [70, 76]`、`BenchDepth (9/8)` / `BenchUtilization (60/52)`、`POEOffense3=12 (Limit Transition)` 及实机 `Run<=55` 告警至 `Doc 97 §7.8`、`compile_season3_tactics_phase2.py` 与 `audit_workflow_deliverables.py`。
 
 19. **1988 届历史选秀 60 槽位全维真实化改造与双端注入结案（Doc 100 首个完整闭环，2026-12-15）**
    - **报告与规格落盘**：基于 `docs/draft_reports/1988_DRAFT_DEEP_RESEARCH_REPORT.md` 与联网事实补全（含确认 `Morlon Wiley` 为 1988 第 2 轮 46 顺位、`Tim Legler` 为 1988 落选秀，排除 1987 届 `Scott Brooks` 与 1986 届 `Anthony Bowie`），锁定 `NBA2K22.exe` 实机 `0xF4` 连续序列 `0x8C98..0x8CD3` 共 60 个槽位。

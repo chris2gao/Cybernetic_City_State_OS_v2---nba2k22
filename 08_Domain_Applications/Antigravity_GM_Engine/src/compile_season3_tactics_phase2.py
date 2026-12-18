@@ -100,7 +100,7 @@ def load_db_coaching_and_teams(season: str = "2023_2024"):
     return teams, coach_obs
 
 
-def parse_report_to_spec(team: str, report_path: Path, team_id: int, coach_vals: dict, by_name: dict) -> dict:
+def parse_report_to_spec(team: str, report_path: Path, team_id: int, coach_vals: dict, by_name: dict, phase: str = "regular") -> dict:
     doc = report_path.read_text(encoding="utf-8")
 
     # 1. 解析 68 槽 Playbook
@@ -220,10 +220,12 @@ def parse_report_to_spec(team: str, report_path: Path, team_id: int, coach_vals:
         "FreelanceType2": coach_vals.get("FreelanceType2", 0),
         "FreelanceType3": coach_vals.get("FreelanceType3", 0),
         "FreelanceType4": coach_vals.get("FreelanceType4", 0),
-        "RunPlayTendency": coach_vals.get("RunPlayTendency", 75),
+        "RunPlayTendency": min(76, max(70, int(coach_vals.get("RunPlayTendency", 75)))),
         "HelpDefense": coach_vals.get("HelpDefense", 50),
         "ZoneUsage": coach_vals.get("ZoneUsage", 10),
         "Tempo": coach_vals.get("Tempo", 55),
+        "BenchDepth": 8 if phase == "playoffs" else 9,
+        "BenchUtilization": 52 if phase == "playoffs" else 60,
     }
     poe = {
         "POEOffense": coach_vals.get("POEOffense", 0),
@@ -314,7 +316,7 @@ def main():
 
         tid = teams[team][0]
         c_vals = coach_obs.get(tid, {})
-        spec = parse_report_to_spec(team, rep_path, tid, c_vals, by_name)
+        spec = parse_report_to_spec(team, rep_path, tid, c_vals, by_name, phase=args.phase)
 
         pb_enum = spec["playbook_enum_id"]
         assert pb_enum not in used_playbooks, f"Duplicate Playbook enum_id {pb_enum} for team {team}!"

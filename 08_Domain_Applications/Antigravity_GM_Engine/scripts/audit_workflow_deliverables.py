@@ -816,6 +816,13 @@ def audit_live_memory_state(
                     "workflow_stage_06_execution",
                 )
             seen_pb[pb_id] = abbr
+            live_run_play = mem.read_bytes(caddr + 224, 1)[0]
+            if live_run_play <= 55:
+                add_finding(
+                    findings, "tactical", "TEST-TAC-08-REA-AND-LIVE-MEMORY-CONSISTENCY", "warning", abbr,
+                    f"实机 Coach RunPlayTendency={live_run_play} <= 55 (疑似退化为无头单打)",
+                    "workflow_stage_06_execution",
+                )
 
         if task_scope in ("all", "sim_focus") and tid in gp_map:
             gp = gp_map[tid]

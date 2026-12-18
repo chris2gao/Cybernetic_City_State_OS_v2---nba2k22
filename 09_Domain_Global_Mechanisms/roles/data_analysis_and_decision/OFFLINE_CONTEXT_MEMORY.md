@@ -309,5 +309,5 @@
 2. **模拟侧重得分选择 (`Scoring Options 1~3`) 失效根因与 REA Native 强制闭环**：
    - 反汇编 `coach.apply_gameplan (0x146eaa0)` 与 `player.by_id (0xf3f580)` 证实：`0x178..0x17D` 必须写入 **`uint16(PLAYER_STRUCT + 0xF4)`**（禁用 `0x2F8`），且必须通过 **REA Native (`rea:instrument_with_frida`) 调用 `coach.apply_gameplan`**（保留 `COACHDATA` `0x184..0x18B` 滑块）将 3 个 `PLAYER_STRUCT*` 指针写入 `COACHDATA + 0x120..0x130` 方能生效（30/30 队 90/90 指针实机验证非空）。
 3. **季后赛对手博弈调整与高胜率量化研究计划**：
-   - 18 维个人防守对位设置仅在季后赛为东西部 16 强针对确定对手启用；常规赛 `BenchDepth` / `BenchUtilization` 保持默认以平衡伤病负荷；
-   - 季后赛节点将抽取高胜率标杆球队（如 `CHA`）开展量化对比研究，提炼高胜率博弈微机制扩充教练决策库。
+   - 18 维个人防守对位设置仅在季后赛为东西部 16 强针对确定对手启用；
+   - **Season 5 (`2025-2026_M08_OFFSEASON`) 量化研究固化（2026-12-18）**：横向对比 Top 6 AI（`.671`, `35.2 APG`, `37.2% 3P%`）与 Bottom 6 AI（`.305`, `30.5 APG`, `33.4% 3P%`）及 `ORL/MIA` 回退 `Balanced+Run=50`、`CHA` `POEOffense3=10` 失分飙升至 `111.7` 的实证，已将 **`RunPlayTendency ∈ [70, 76]`**、**`BenchDepth (9/8)` & `BenchUtilization (60/52)`**、**`POEOffense3 = 12 (Limit Transition)`** 及实机 `Run <= 55` 告警固化至 `compile_season3_tactics_phase2.py`、`audit_workflow_deliverables.py` 与 `Doc 97 §7.8`。
