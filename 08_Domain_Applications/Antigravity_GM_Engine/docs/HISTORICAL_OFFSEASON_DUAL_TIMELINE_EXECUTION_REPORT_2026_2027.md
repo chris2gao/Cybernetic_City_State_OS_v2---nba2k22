@@ -42,7 +42,8 @@
 2. **自由市场核心签约（67 笔）**：
    - **76 人 (PHI)**：`LeBron James` (`FA -> PHI`, 2 年 `$35M`)
    - **湖人 (LAL)**：`Austin Reaves` (`5 年 $185M`)、`Collin Sexton` (`FA -> LAL`)、`Kevon Looney` (`FA -> LAL`)
-   - **凯尔特人 (BOS)**：`Mitchell Robinson` (`FA -> BOS`)、`Kristaps Porzingis` (`BOS`)、`Xavier Tillman` (`BOS`)
+   - **凯尔特人 (BOS)**：`Mitchell Robinson` (`FA -> BOS`)、`Xavier Tillman` (`BOS`)
+   - **勇士 (GSW)**：`Kristaps Porzingis` (`GSW`, 2 年 `$40M` 续约，2026 年 11 月因健康原因宣布暂别赛场)、`De'Anthony Melton` (`GSW`)
    - **掘金 (DEN)**：`DeMar DeRozan`、`Rui Hachimura`、`Derrick Jones Jr.`、`Tyus Jones` (`FA -> DEN`)
    - **快船 (LAC)**：`Aaron Gordon`、`Brook Lopez` (`FA -> LAC`)
    - **火箭 (HOU)**：`Marcus Smart`、`Bogdan Bogdanovic`、`Jae'Sean Tate` (`FA -> HOU`)
@@ -51,7 +52,7 @@
    - **公牛 (CHI)**：`Norman Powell` (`2 年 $45M`)、`Coby White` (`CHI`)
    - **尼克斯 (NYK)**：`Mikal Bridges` (`4 年 $150M`)、`Jordan Clarkson`、`Landry Shamet` (`NYK`)
    - **爵士 (UTA)**：`Jaren Jackson Jr.`、`Mike Conley`、`Jusuf Nurkic`、`Kevin Love`、`Georges Niang`、`Chris Boucher`、`Robert Williams`、`Jaxson Hayes`、`Josh Okogie` (`UTA`)
-   - **其余各队续约与新签**：`Bam Adebayo` / `Jimmy Butler` / `Nick Richards` (`MIA`)、`De'Aaron Fox` / `Keldon Johnson` / `Harrison Barnes` (`SAS`)、`Rudy Gobert` / `Ayo Dosunmu` / `Nah'Shon Hyland` (`MIN`)、`Isaiah Hartenstein` / `Kenrich Williams` (`OKC`)、`Jarrett Allen` / `Lonzo Ball` (`CLE`)、`Daniel Gafford` / `P.J. Washington` / `Khris Middleton` (`DAL`)、`Duncan Robinson` / `Kevin Huerter` (`DET`)、`Aaron Nesmith` / `Obi Toppin` / `Isaiah Jackson` / `Kelly Oubre Jr.` (`IND`)、`Gary Trent Jr.` (`MIL`)、`R.J. Barrett` (`TOR`)、`D'Angelo Russell` (`MEM`)、`Moritz Wagner` (`BKN`)、`Deandre Ayton` (`WAS`)、`Luke Kennard` (`PHX`)、`De'Anthony Melton` (`GSW`)。
+   - **其余各队续约与新签**：`Bam Adebayo` / `Jimmy Butler` / `Nick Richards` (`MIA`)、`De'Aaron Fox` / `Keldon Johnson` / `Harrison Barnes` (`SAS`)、`Rudy Gobert` / `Ayo Dosunmu` / `Nah'Shon Hyland` (`MIN`)、`Isaiah Hartenstein` / `Kenrich Williams` (`OKC`)、`Jarrett Allen` / `Lonzo Ball` (`CLE`)、`Daniel Gafford` / `P.J. Washington` / `Khris Middleton` (`DAL`)、`Duncan Robinson` / `Kevin Huerter` (`DET`)、`Aaron Nesmith` / `Obi Toppin` / `Isaiah Jackson` / `Kelly Oubre Jr.` (`IND`)、`Gary Trent Jr.` (`MIL`)、`R.J. Barrett` (`TOR`)、`D'Angelo Russell` (`MEM`)、`Moritz Wagner` (`BKN`)、`Deandre Ayton` (`WAS`)、`Luke Kennard` (`PHX`)。
    - **退役 / 离盟跳过**：`Russell Westbrook`、`Kyle Lowry`、`Josh Richardson`（退役）、`Cole Anthony`（NBL），以及游戏中不存在的 2022+ 新秀（如 `Walker Kessler`、`Tari Eason`）按规范跳过不补建。
 
 ---
