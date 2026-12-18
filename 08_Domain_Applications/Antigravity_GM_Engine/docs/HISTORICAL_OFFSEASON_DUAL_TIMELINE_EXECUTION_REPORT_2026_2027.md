@@ -30,15 +30,13 @@
 
 ---
 
-## 三、 现代历史线：2026–27 赛季截至 2026-12-18 收官对齐 (81/81)
+## 三、 现代历史线：2026–27 赛季截至 2026-12-18 收官对齐 (93/93)
 
-1. **核心交易（14 笔）**：
-   - `Jaylen Brown` (`BOS -> PHI`) <-> `Paul George` (`PHI -> BOS`)
-   - `Tobias Harris` (`DET -> SAS`)、`John Collins` (`LAC -> DET`)
-   - `Zeke Nnaji` (`DEN -> LAC`) <-> `Kris Dunn` (`LAC -> DEN`)
-   - `Dejounte Murray` (`NOP -> PHX`) <-> `Jalen Green` (`PHX -> NOP`)
-   - `Michael Porter Jr.` + `Terance Mann` (`BKN -> NOP`) <-> `Trey Murphy III` + `Jordan Poole` (`NOP -> BKN`)
-   - `Quentin Grimes` (`PHI -> LAL`)、`Anfernee Simons` (`CHI -> PHI`)
+1. **核心交易（27 笔）**：
+   - **字母哥大交易 (2026-07-06)**：`Giannis Antetokounmpo` + `Bobby Portis Jr.` (`MIL -> MIA`) <-> `Tyler Herro` (`MIA -> MIL`)
+   - **四方大交易**：`LaMelo Ball` (`CHA -> MIN`)、`Julius Randle` (`MIN -> BKN`)、`Naz Reid` (`MIN -> CHA`)、`Nicolas Claxton` (`BKN -> CHI`)
+   - **伦纳德–英格拉姆互换 (2026-09-14)**：`Kawhi Leonard` (`LAC -> TOR`) <-> `Brandon Ingram` (`TOR -> LAC`)
+   - **其余交易**：`Jaylen Brown` (`BOS -> PHI`) <-> `Paul George` (`PHI -> BOS`)、`Tobias Harris` (`DET -> SAS`)、`John Collins` (`LAC -> DET`)、`Zeke Nnaji` (`DEN -> LAC`) <-> `Kris Dunn` (`LAC -> DEN`)、`Dejounte Murray` (`NOP -> PHX`) <-> `Jalen Green` (`PHX -> NOP`)、`Michael Porter Jr.` + `Terance Mann` (`BKN -> NOP`) <-> `Trey Murphy III` + `Jordan Poole` (`NOP -> BKN`)、`Quentin Grimes` (`PHI -> LAL`)、`Anfernee Simons` (`CHI -> PHI`)、`Dennis Schroder` (`MIA -> CHA`)、`Tre Mann` (`CHA -> WAS`)、`Buddy Hield` (`ATL -> CHI`)、`Kristaps Porzingis` (`BOS -> GSW`)
 2. **自由市场核心签约（67 笔）**：
    - **76 人 (PHI)**：`LeBron James` (`FA -> PHI`, 2 年 `$35M`)
    - **湖人 (LAL)**：`Austin Reaves` (`5 年 $185M`)、`Collin Sexton` (`FA -> LAL`)、`Kevon Looney` (`FA -> LAL`)
