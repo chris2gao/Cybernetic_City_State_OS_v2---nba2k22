@@ -48,6 +48,10 @@
 1. **交易批量执行**：调用 `TRADE_EXECUTE_AGREED_PACKAGE`（`AGREED_DIRECT_PROCESS`）完成全部在约球员跨队过户；
 2. **自由球员强制成交**：在游戏 `FA_SIGNING` (`Period == 22`) 阶段，通过 `sign.process(proposal, ptr(0), 0, 0x6fea8977, 0x72a)`（`Status=6 ACCEPTED -> 8 SIGNED`）一次性批量完成自由球员强制签约落袋。
 
-### Step 5：全联盟 30 队实机名册回读验收
+### Step 5：全联盟 30 队实机名册回读验收与跨赛季槽位覆写守卫
 * 调用 `team.by_id` (`0xF40EB0`) / `READ_TEAM_ROSTER_BASIC` 一次性回读全部 30 支球队现役名册；
-* 输出 `TRADE_EXECUTION_RECEIPT.json` 与 `SIGNING_EXECUTION_RECEIPT.json`，确认核心球员 100% 归位后交付玩家检查并存盘，准备进入新赛季。
+* 输出 `TRADE_EXECUTION_RECEIPT.json` 与 `SIGNING_EXECUTION_RECEIPT.json`，确认核心球员 100% 归位后交付玩家检查并存盘，准备进入新赛季；
+* **跨赛季槽位覆写自动守卫（2026-12-18 尤因 `slot 1167` 覆写事故固化）**：
+  * **严禁经典池/空槽位裸写登记**：未来引入或恢复经典池缺失球员时，严禁直接裸写内存并手工修改名册人数计数；必须通过游戏原生 `sign.process` / `team.waive` 通道登记合同与归属，以免引擎跨赛季分配器把该槽位当成可回收空槽覆写；
+  * **每次 `M09_FREE_AGENCY -> M01_NOV` 采集后必跑 `pool_slot` diff**：对比前后两份快照中同一 `pool_slot` 的 `(player_name, face_id, birth_date)`，一旦发现“同槽位换人”（如 `Patrick Ewing` → `Arthur Watkins`）或 `0x60/0x80` 队指针归零撞车，立即报警拦截并排查还原；
+  * **临期手工导入球员优先正规续签**：凡历史上曾通过手工导入的球员（如 `Patrick Ewing`，`pool_slot=1167`），在合同仅剩 1 年时须在下一休赛期（`M09_FREE_AGENCY`）优先使用原生 `sign.process` 正规续约登记。
