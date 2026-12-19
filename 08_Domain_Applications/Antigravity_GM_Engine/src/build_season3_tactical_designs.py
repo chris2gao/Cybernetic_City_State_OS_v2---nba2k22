@@ -209,7 +209,7 @@ def calc_position_aware_value(attrs: dict, pos: str, stats: dict, badge_score: f
     stat_bonus = min(14.0, mpg * 0.22 + ppg * 0.22 + apg * 0.35 + rpg * 0.18) if gp >= 3 else 0.0
     stam_adj = 0.0 if stam >= 75 else -4.0
 
-    core_score = base + stat_bonus + stam_adj + min(18.0, badge_score)
+    core_score = base + stat_bonus + stam_adj + min(35.0, badge_score * 0.72)
     if db_ovr and db_ovr >= 60:
         return round(0.45 * db_ovr + 0.55 * core_score, 2)
     return round(core_score, 2)

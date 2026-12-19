@@ -159,7 +159,7 @@
 
 1. **模拟侧重得分选择（Scoring Options 1~3）REA Native 强制闭环**：
    - `apply_season3_sim_focus.py` 必须使用 **`uint16(p_addr + 0xF4)`** 解析球员 ID（禁用 `0x2F8` 防止历史/新秀球员在 `player.by_id` 返回 `NULL`）；
-   - 写入 `GAMEPLAN + 0x178..0x183` 后，**必须通过 REA Native（`rea:instrument_with_frida`）调用 `coach.apply_gameplan (0x146eaa0)`**（保留 `COACHDATA` `0x184..0x18B` 滑块），并回读校验全联盟 30 队 `COACHDATA + 0x120 / 0x128 / 0x130`（90/90 个 `PLAYER_STRUCT*` 指针）全部非空生效。
+   - 写入 `GAMEPLAN + 0x178..0x183` 后，**严禁在 Frida 临时线程直接批量调用 `coach.apply_gameplan (0x146eaa0)`**（2026-12-18 实测会导致打开「教练设置 → 执行比赛计划 → 上场时间」页崩溃）；改为从各队实机名册数组（`team_addr + 0x00..0xC8`）精确解析 `uint16(PLAYER_STRUCT + 0xF4)`，**仅直写 `COACHDATA + 0x120 / 0x128 / 0x130`**（每队 24 字节，零触碰其他字段），回读校验 90/90 个 `PLAYER_STRUCT*` 指针全部非空匹配。
 2. **季后赛 16 强对手针对性博弈调整规范（Playoffs Opponent-Specific Game-Theoretic Tuning）**：
    - **触发范围**：仅在 **季后赛阶段** 触发，且 **仅针对东西部 16 支季后赛球队各自确定的季后赛对手** 执行（常规赛不开启，避免过度消耗或无目标空配）；
    - **调整维度**：

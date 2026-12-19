@@ -311,3 +311,4 @@
 3. **季后赛对手博弈调整与高胜率量化研究计划**：
    - 18 维个人防守对位设置仅在季后赛为东西部 16 强针对确定对手启用；
    - **Season 5 (`2025-2026_M08_OFFSEASON`) 量化研究固化（2026-12-18）**：横向对比 Top 6 AI（`.671`, `35.2 APG`, `37.2% 3P%`）与 Bottom 6 AI（`.305`, `30.5 APG`, `33.4% 3P%`）及 `ORL/MIA` 回退 `Balanced+Run=50`、`CHA` `POEOffense3=10` 失分飙升至 `111.7` 的实证，已将 **`RunPlayTendency ∈ [70, 76]`**、**`BenchDepth (9/8)` & `BenchUtilization (60/52)`**、**`POEOffense3 = 12 (Limit Transition)`** 及实机 `Run <= 55` 告警固化至 `compile_season3_tactics_phase2.py`、`audit_workflow_deliverables.py` 与 `Doc 97 §7.8`。
+   - **Season 6 (`2026-2027_M01_NOV`, 2026-12-18) 两大实测修复**：① `build_season3_tactical_designs.py` 修复 `min(18.0, badge_score)` 封顶导致角色球员压过 `Jokic / Hakeem / KD / Booker / Fox` 的 Bug，改为 `min(35.0, badge_score * 0.72)`；② 证实 Frida 非主线程调用 `coach.apply_gameplan (0x146eaa0)` 会导致打开「执行比赛计划 → 上场时间」页崩溃，改为从实机名册数组仅直写 `COACHDATA + 0x120 / 0x128 / 0x130`（90/90 指针 CAS 验证且不崩溃）。
