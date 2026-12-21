@@ -203,6 +203,11 @@
    - **Subagent 分片校准（4 并发，每组 6–7 人）**：完成 **13 名官方球星 + 14 名重构新秀（含名人堂 `Dino Rađa` 与 `Jaren Jackson face=2073`）+ 33 名纯净化泥人** 的 10 维度标定与 19 项 `motion_fields` 克隆；修复 9 名官方球星新秀体重（`0x58`）与 `foul > 45`、修正 `Pooh Richardson` / `Sherman Douglas` / `Vlade Divac` / `J.R. Reid` 三分至 Tier C/D。
    - **双端原子注入与独立断言**：主规格书保存至 `C:\nba2k22\exports\1989_draft_enhancement_spec.json` 与 `database/draft_classes/1989_draft_enhancement_spec.json`；完成 `inject_draft_class_live.py --commit` + 19 项 `motion_fields` + 官方体重同步双写 `NBA2K22.exe` RAM 与 `player_pool.sqlite`（备份 `player_pool.sqlite.bak_20261218_165150`），独立实机 RAM 全量断言 **60/60 槽位 `0` 异常**（回执：`C:\nba2k22\exports\1989_DRAFT_BATCH_MOD_RECEIPT.json`）。
 
+21. **1990 届历史选秀 60 槽位全维真实化改造与双端注入结案（Doc 100 完整闭环，2026-12-21）**
+   - **报告来源与槽位锁定**：依据 `C:\nba2k22\draft_report\1990年NBA选秀历史数据考古.md`（`.md` 优先规则），确认 `Derek Strong` 已在联盟现役 (`S992`, `t=21816`) 不重复注入；锁定 `NBA2K22.exe` 实机 `0x179=128 (2028)`、`0xF4` 连续序列 `0x8ef0..0x8f2b` 共 60 个活动槽位；从全池提取 5 个隐藏原生模板（`Keith Askins face=8578`、`Matt Bullard face=2023`、`Scott Williams face=1996`、`Tony Massenburg face=241`、`Willie Burton sig`）。
+   - **Subagent 分片校准（5 并发，每组 7–8 人）**：完成 **14 名官方球星 + 22 名重构新秀 + 24 名纯净化泥人** 的 10 维度标定、官方体重 `0x58` 同步与 19 项 `motion_fields` 完整克隆（修复 `Derrick Coleman foul=85`、`Elden Campbell foul=84`、`Antonio Davis foul=78`、`Anthony Bonner foul=74` 等越界犯规）。
+   - **双端原子注入与独立断言**：主规格书保存至 `C:\nba2k22\exports\1990_draft_enhancement_spec.json` 与 `database/draft_classes/1990_draft_enhancement_spec.json`；完成 `inject_draft_class_live.py --commit` + 官方体重 + 19 项 `motion_fields` 双写 `NBA2K22.exe` RAM 与 `player_pool.sqlite`（备份 `player_pool.sqlite.bak_20261221_133345`），独立实机 RAM 全量断言 **60/60 槽位 `0` 异常**（回执：`C:\nba2k22\exports\1990_DRAFT_BATCH_MOD_RECEIPT.json`）。
+
 ---
 
 ## 四、 待办事项与后续工作流 (Open Items)
