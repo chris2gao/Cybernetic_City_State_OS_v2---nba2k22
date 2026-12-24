@@ -10,6 +10,19 @@
 
 ## 零、任务前置条件（Preflight — 每次任务开始前必须首先执行）
 
+0. **开工前强制 5 行硬对齐卡（Pre-Task Alignment Card — 未输出禁止开工）**：
+   每次开启单队/全联盟战术任务时，模型在执行任何写入前**必须先在对话窗口输出**以下 5 行：
+   ```text
+   TASK_EXECUTION_MODE: SUBAGENT_SWARM | HUMAN_OVERRIDE_SCRIPT
+   SNAPSHOT_VERIFIED: <snapshot_id> (<players> 人)
+   KB_LOADED: play_pool_v1 + tactics_v1 + system_cards_v1 + native_catalog
+   EXPECTED_SUBAGENTS: <批次规划与并发数 <= 5> (若 HUMAN_OVERRIDE_SCRIPT 则写 human_quote)
+   BLOCKING_GATES: UNIQUE=30/30 + Jaccard<0.30 + 教练滑块0漂移 + 0x497纪律分化 + 90/90指针安全直写 + GENERATION_MODE标签
+   ```
+   - **唯一默认执行模式（解决与旧记忆单元 14 的冲突，确立条件确定性）**：
+     - **默认 = `SUBAGENT_SWARM`**（依据 `Doc 43 §6`：每批最多 `5` 个并发 Subagent，逐队通读本队完整球员属性/80 徽章/现役 99 倾向与 4 份知识库，产出定制报告与 99 项倾向纯差分，报告强制打标 `GENERATION_MODE: SUBAGENT_SWARM`）；
+     - **唯一例外 = `HUMAN_OVERRIDE_SCRIPT`**（**仅当人类在当次消息中明确写出“低额度模式 / 只跑脚本 / DETERMINISTIC_SCRIPT”时**才允许触发，且所有产出必须打标 `GENERATION_MODE: DETERMINISTIC_FALLBACK_NOT_FULL_LLM_SCOUTING`，严禁冒充逐队 LLM 深度研判）。
+
 1. **全联盟主教练专属战术手册独占校验与修正**：
    - 在启动任何球队战术设计或内存写入之前，**必须首先运行** [preflight_enforce_exclusive_playbooks.py](../src/preflight_enforce_exclusive_playbooks.py) 检查全部 30 支 NBA 球队主教练的 `PlaybookID`：
      ```powershell

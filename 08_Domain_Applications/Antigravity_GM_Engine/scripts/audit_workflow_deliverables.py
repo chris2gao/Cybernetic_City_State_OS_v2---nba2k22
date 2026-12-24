@@ -506,6 +506,53 @@ def audit_tactical_task(
                             "workflow_stage_06_execution",
                         )
 
+    # TEST-TAC-06-ANTI-HOMOGENEITY (L3 Hard Gate on full 30-team runs)
+    if not team_filter and len(target_teams) == 30:
+        reg_sets: Dict[str, set] = {}
+        for abbr in target_teams:
+            rp = reports_dir / f"{abbr}_{s_under}_TACTICAL_DESIGN_REPORT.md"
+            if rp.exists():
+                txt = rp.read_text(encoding="utf-8")
+                reg_names = re.findall(r"^\|\s*\d+\s*\|\s*`([^`]+)`\s*\|", txt, re.M)[:28]
+                if len(reg_names) >= 20:
+                    reg_sets[abbr] = set(reg_names)
+        if len(reg_sets) == 30:
+            abbrs = sorted(reg_sets.keys())
+            sims = []
+            identical = 0
+            for i in range(len(abbrs)):
+                for j in range(i + 1, len(abbrs)):
+                    a, b = reg_sets[abbrs[i]], reg_sets[abbrs[j]]
+                    jacc = len(a & b) / len(a | b) if (a | b) else 0.0
+                    sims.append(jacc)
+                    if jacc >= 0.99:
+                        identical += 1
+            avg_jacc = sum(sims) / len(sims) if sims else 0.0
+            unique_cnt = len({frozenset(s) for s in reg_sets.values()})
+            summary["unique_playbooks"] = unique_cnt
+            summary["identical_pairs"] = identical
+            summary["avg_jaccard"] = round(avg_jacc, 4)
+            if unique_cnt < 30 or identical > 0 or avg_jacc >= 0.30:
+                add_finding(
+                    findings, "tactical", "TEST-TAC-06-ANTI-HOMOGENEITY", "blocker", "LEAGUE",
+                    f"反同质化硬门禁失败: UNIQUE={unique_cnt}/30, 相同对={identical}, avg_Jaccard={avg_jacc:.3f} (要求 30/30, 0, <0.30)",
+                    "workflow_stage_03_result_modeling",
+                )
+
+    # TEST-TAC-08-PROVENANCE-MODE (explicit generation mode tag required on every report)
+    allowed_modes = {"SUBAGENT_SWARM", "DETERMINISTIC_FALLBACK_NOT_FULL_LLM_SCOUTING"}
+    for abbr in target_teams:
+        rp = reports_dir / f"{abbr}_{s_under}_TACTICAL_DESIGN_REPORT.md"
+        if rp.exists():
+            txt = rp.read_text(encoding="utf-8")
+            m_mode = re.search(r"GENERATION_MODE:\s*([A-Z0-9_]+)", txt)
+            if not m_mode or m_mode.group(1) not in allowed_modes:
+                add_finding(
+                    findings, "tactical", "TEST-TAC-08-PROVENANCE-MODE", "blocker", abbr,
+                    f"报告缺少合法 GENERATION_MODE 标签 (允许: {sorted(allowed_modes)})",
+                    "workflow_stage_03_result_modeling",
+                )
+
     return summary
 
 
@@ -683,6 +730,21 @@ def audit_tendencies_training_task(
                         f"{sp_p['name']} (C1) 触球/投篮倾向过低 (Shot={sp_p.get('shot_tendency')}, Touches={sp_p.get('touches')})",
                         "workflow_stage_05_step_decomposition",
                     )
+                # TEST-TT-06-DISCIPLINE-SPLIT: verify C1 Play Discipline <= 20 and non-creator role/shooter >= 80
+                disc = sp_p.get("play_discipline")
+                if disc is not None:
+                    if role_tier == "C1" and disc > 20:
+                        add_finding(
+                            findings, "tendencies_training", "TEST-TT-06-DISCIPLINE-SPLIT", "blocker", abbr,
+                            f"{sp_p['name']} (C1) 纪律倾向 0x497={disc} > 20 (核心球员需低纪律以允许自由发挥)",
+                            "workflow_stage_05_step_decomposition",
+                        )
+                    elif role_tier in ("Role", "Shooter", "3D", "Sniper") and disc < 80:
+                        add_finding(
+                            findings, "tendencies_training", "TEST-TT-06-DISCIPLINE-SPLIT", "blocker", abbr,
+                            f"{sp_p['name']} ({role_tier}) 纪律倾向 0x497={disc} < 80 (战术依赖型/射手需高纪律执行战术)",
+                            "workflow_stage_05_step_decomposition",
+                        )
                 if tr and age is not None:
                     expected_int = 3 if age <= 25 else 2
                     if tr.get("target_intensity") != expected_int or tr.get("is_overriden") != 1:
@@ -760,6 +822,8 @@ def audit_live_memory_state(
     rosters: Dict[str, Dict[str, Any]],
     findings: List[Dict[str, Any]],
     team_filter: Optional[str] = None,
+    reports_dir: Optional[Path] = None,
+    season: str = "",
 ) -> Dict[str, Any]:
     """Attach read-only to NBA2K22.exe and verify live RAM consistency against SQLite evidence."""
     from memory import GameMemory
@@ -872,6 +936,76 @@ def audit_live_memory_state(
                         "workflow_stage_06_execution",
                     )
 
+        # TEST-TAC-07-COACH-SLIDERS-SYNC (report sliders vs live RAM COACHDATA)
+        if task_scope in ("all", "tactical") and reports_dir:
+            s_under = season_under(season)
+            rp = reports_dir / f"{abbr}_{s_under}_TACTICAL_DESIGN_REPORT.md"
+            if rp.exists():
+                rtxt = rp.read_text(encoding="utf-8")
+                m_run = re.search(r"RunPlayTendency:\s*(\d+)", rtxt)
+                if m_run:
+                    exp_run = min(76, max(70, int(m_run.group(1))))
+                    cur_run = mem.read_bytes(caddr + 224, 1)[0]
+                    if cur_run != exp_run:
+                        add_finding(
+                            findings, "tactical", "TEST-TAC-07-COACH-SLIDERS-SYNC", "blocker", abbr,
+                            f"实机 RunPlayTendency={cur_run} != 报告={exp_run}",
+                            "workflow_stage_06_execution",
+                        )
+                m_bd = re.search(r"BenchDepth:\s*(\d+)", rtxt)
+                if m_bd:
+                    exp_bd = max(8, min(10, int(m_bd.group(1))))
+                    cur_bd = mem.read_bytes(caddr + 222, 1)[0]
+                    if cur_bd != exp_bd:
+                        add_finding(
+                            findings, "tactical", "TEST-TAC-07-COACH-SLIDERS-SYNC", "blocker", abbr,
+                            f"实机 COACHDATA BenchDepth(222)={cur_bd} != 报告={exp_bd}",
+                            "workflow_stage_06_execution",
+                        )
+                m_bu = re.search(r"BenchUtilization:\s*(\d+)", rtxt)
+                if m_bu:
+                    exp_bu = max(45, min(75, int(m_bu.group(1))))
+                    cur_bu = mem.read_bytes(caddr + 312, 1)[0]
+                    if cur_bu != exp_bu:
+                        add_finding(
+                            findings, "tactical", "TEST-TAC-07-COACH-SLIDERS-SYNC", "blocker", abbr,
+                            f"实机 COACHDATA BenchUtilization(312)={cur_bu} != 报告={exp_bu}",
+                            "workflow_stage_06_execution",
+                        )
+                m_zu = re.search(r"ZoneUsage:\s*(\d+)", rtxt)
+                if m_zu:
+                    exp_zu = int(m_zu.group(1))
+                    cur_zu = mem.read_bytes(caddr + 226, 1)[0]
+                    if cur_zu != exp_zu:
+                        add_finding(
+                            findings, "tactical", "TEST-TAC-07-COACH-SLIDERS-SYNC", "blocker", abbr,
+                            f"实机 COACHDATA ZoneUsage(226)={cur_zu} != 报告={exp_zu}",
+                            "workflow_stage_06_execution",
+                        )
+                u32_328 = mem.read_uint32(caddr + 328)
+                m_tp = re.search(r"Tempo:\s*(\d+)(?:\s*[–\-~]\s*(\d+))?", rtxt)
+                if m_tp:
+                    t1 = int(m_tp.group(1))
+                    t2 = int(m_tp.group(2)) if m_tp.group(2) else t1
+                    exp_tp = max(40, min(95, (t1 + t2) // 2))
+                    cur_tp = (u32_328 >> 9) & 0xFF
+                    if cur_tp != exp_tp:
+                        add_finding(
+                            findings, "tactical", "TEST-TAC-07-COACH-SLIDERS-SYNC", "blocker", abbr,
+                            f"实机 COACHDATA Tempo(328>>9)={cur_tp} != 报告={exp_tp}",
+                            "workflow_stage_06_execution",
+                        )
+                m_hd = re.search(r"HelpDefense:\s*(\d+)", rtxt)
+                if m_hd:
+                    exp_hd = int(m_hd.group(1))
+                    cur_hd = (u32_328 >> 17) & 0xFF
+                    if cur_hd != exp_hd:
+                        add_finding(
+                            findings, "tactical", "TEST-TAC-07-COACH-SLIDERS-SYNC", "blocker", abbr,
+                            f"实机 COACHDATA HelpDefense(328>>17)={cur_hd} != 报告={exp_hd}",
+                            "workflow_stage_06_execution",
+                        )
+
     mem.close()
     return live_stats
 
@@ -946,7 +1080,9 @@ def main() -> int:
         task_summaries["offseason_draft"] = audit_offseason_draft_task(args.season, rosters, findings, args.team)
 
     if args.live:
-        task_summaries["live_ram"] = audit_live_memory_state(args.task, rosters, findings, args.team)
+        task_summaries["live_ram"] = audit_live_memory_state(
+            args.task, rosters, findings, args.team, reports_dir=reports_dir, season=args.season
+        )
 
     verdict = compute_verdict(findings)
     counts = {

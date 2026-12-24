@@ -235,10 +235,12 @@
 
 ---
 
-## 记忆单元 14：低额度确定性本地流水线（Low-Quota Deterministic Pipeline）与 Season 3 实机内存边界
+## 记忆单元 14：条件确定性降级路线 — 低额度确定性本地流水线（仅限人类显式触发）与 Season 3 实机内存边界
 
-- **低额度工程准则（9% 周额度场景验证）**：
-  当人类提示对话模型或子代理周额度/配额紧张时，**严禁拉起多轮 LLM 子智能体执行冗余文本重述或机械拆包**；全流程应下沉为“本地确定性 Python 编译器 + 实机内存读写引擎 + CAS 全量回读 + SQLite 双写”零大模型 Token 消耗闭环。
+- **冲突消解裁决（2026-12-24 生效，解决与 `Doc 43 §6` 的二义性）**：
+  - **默认路线永远是 `SUBAGENT_SWARM`**（`Doc 43 §6`，每批 `<= 5` 并发 Subagent，逐队深度研判与 99 项倾向纯差分）；
+  - **本记忆单元的“确定性本地 Python 流水线”仅作为条件降级分支**：**只有当人类在当次消息中明确要求“低额度模式 / 只跑脚本 / DETERMINISTIC_SCRIPT”时**才允许启用，且报告必须打标 `GENERATION_MODE: DETERMINISTIC_FALLBACK_NOT_FULL_LLM_SCOUTING`，绝不得在未获显式指示时静默替代 `SUBAGENT_SWARM`！
+  - **`AGENT_SELF_REPORT`（2026-12-24 事故记录）**：Season 7 初期因本记忆单元与 `Doc 43 §6` 并存且缺乏 L3 硬门禁，Gemini 模型默认走 Python 脚本且漏做 Swarm 询问、漏接仓库知识库、导致 `7/30` 雷同手册与 3 个教练滑块未同步。现已通过：① 消除二义性确立条件确定性；② `Doc 97 §零.0` 开工 5 行硬对齐卡；③ `audit_workflow_deliverables.py` 新增 `TEST-TAC-06/07/08` 与 `TEST-TT-06` L3 阻断门禁完成根治。
 - **Season 3 实机发现的关键底层数据结构与约束**：
   1. **模拟侧重与大核无重叠排序 (`apply_season3_sim_focus.py`)**：
      - `GAMEPLAN` 位于 `franchise + 0x19cfd0 + i * 0x13e70 + 0x7854`，偏移 `376..387`（Option 1~3 各占 `uint16` + 6 项 `uint8` POE）；
