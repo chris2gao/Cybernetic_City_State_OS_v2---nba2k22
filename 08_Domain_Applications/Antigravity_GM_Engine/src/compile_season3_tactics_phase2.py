@@ -238,18 +238,41 @@ def parse_report_to_spec(team: str, report_path: Path, team_id: int, coach_vals:
         "POEDefense4": coach_vals.get("POEDefense4", 0),
     }
 
-    # 从报告 3.2 提取 HelpDefense / ZoneUsage
+    # 从报告 1.2 精准解析连续派生的全维度教练滑块 (RunPlayTendency / Tempo / BenchDepth / BenchUtilization / ZoneUsage / HelpDefense)
+    m_run = re.search(r"RunPlayTendency:\s*(\d+)", doc)
+    if m_run:
+        settings["RunPlayTendency"] = min(76, max(70, int(m_run.group(1))))
+    m_tempo = re.search(r"Tempo:\s*(\d+)(?:\s*[–\-~]\s*(\d+))?", doc)
+    if m_tempo:
+        t1 = int(m_tempo.group(1))
+        t2 = int(m_tempo.group(2)) if m_tempo.group(2) else t1
+        settings["Tempo"] = max(40, min(95, (t1 + t2) // 2))
+    m_bd = re.search(r"BenchDepth:\s*(\d+)", doc)
+    if m_bd:
+        settings["BenchDepth"] = 8 if phase == "playoffs" else max(8, min(10, int(m_bd.group(1))))
+    m_bu = re.search(r"BenchUtilization:\s*(\d+)", doc)
+    if m_bu:
+        bu_val = max(45, min(75, int(m_bu.group(1))))
+        settings["BenchUtilization"] = min(52, bu_val) if phase == "playoffs" else bu_val
+    m_zn = re.search(r"ZoneUsage:\s*(\d+)", doc)
+    if m_zn:
+        settings["ZoneUsage"] = max(0, min(100, int(m_zn.group(1))))
+    m_hd = re.search(r"HelpDefense:\s*(\d+)", doc)
+    if m_hd:
+        settings["HelpDefense"] = max(0, min(100, int(m_hd.group(1))))
+
+    # 从报告 3.2 提取 HelpDefense / ZoneUsage (如未在 1.2 出现时补充)
     sec32 = ""
     m32 = re.search(r"###\s*3\.2[^\n]*\n(.*?)(?=\n##\s|\Z)", doc, re.S)
     if m32:
         sec32 = m32.group(1)
 
     for line in sec32.splitlines():
-        if "HelpDefense" in line:
+        if not m_hd and "HelpDefense" in line:
             v = parse_range_or_int(line.split("HelpDefense")[-1])
             if v is not None and 0 <= v <= 100:
                 settings["HelpDefense"] = v
-        if "ZoneUsage" in line:
+        if not m_zn and "ZoneUsage" in line:
             v = parse_range_or_int(line.split("ZoneUsage")[-1])
             if v is not None and 0 <= v <= 100:
                 settings["ZoneUsage"] = v
