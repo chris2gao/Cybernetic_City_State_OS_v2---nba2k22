@@ -13,7 +13,7 @@
 | :--- | :---: | :---: | :---: | :---: | :--- |
 | **离盟与名额清理 (`team.waive`)** | 8 | 8 | **8/8** | **100.0%** | 裁除赴欧效力的 `Walter Berry` (`HOU` `34519`) 及 `MIN`/`ORL`/`CHA`/`OKC` 7 名 `face=1` 龙套，全联盟 30 队均 `<= 15` |
 | **纪元跨队交易 (`trade.process`)** | 27 | 27 | **27/27** | **100.0%** | 含 8 名 1989 届已签新秀归位 + 19 笔 1989 扩军/89–90 赛季交易 |
-| **纪元自由球员签约 (`sign.process`)** | 58 | 58 | **58/58** | **100.0%** | 含 16 名 1989 届新秀补签 + 42 名 1984–88/89 届自由球员归位签约（含 `Johnny Newman`、`Steve Colter`、`Melvin Turpin`、`Danny Young`、`Stuart Gray`、`Michael Young`、`Joe Wolf`、`Anthony Bowie`、`Jaren Jackson`、`Dave Hoppen`、`Ralph Lewis`、`Avery Johnson` 12 名补签，全部 `Status=8 SIGNED`） |
+| **纪元自由球员签约 (`sign.process`)** | 59 | 59 | **59/59** | **100.0%** | 含 16 名 1989 届新秀补签 + 43 名 1984–88/89 届自由球员归位签约（含 `Patrick Ewing` `uid=1774` 签回 `NYK`，以及 `Johnny Newman` 等 12 名补签，全部 `Status=8 SIGNED`） |
 | **萨博尼斯去重保护** | 1 | 1 | **1/1** | **100.0%** | 保留 `POR` 正本 `uid=33999`，重复实例 `uid=34499` 未签入 |
 
 ---
