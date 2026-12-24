@@ -263,12 +263,14 @@ def execute_tendencies_and_training(
             cur_tend = bytearray(mem.read_bytes(p_addr + 0x458, 99))
             orig_tend = bytes(cur_tend)
 
-            # 1.1 战术重力放大器 (Shot Tendency 0x458) 与触球权 (Touches 0x499)
-            # 偏移相对 0x458: Shot = 0, Touches = 0x499 - 0x458 = 65
+            # 1.1 战术重力放大器 (Shot Tendency 0x458) 与触球权 (Touches 0x499) + 战术纪律 (Play Discipline 0x497)
+            # 偏移相对 0x458: Shot = 0, Play Discipline = 0x497 - 0x458 = 63, Dish = 64, Touches = 65
+            is_creator = (bc >= 84 or (pos_code == 0 and bc >= 80))
             if is_c1:
-                cur_tend[0] = 92 if (mr >= 88 or tp >= 82 or lay >= 88) else 85  # Shot
-                cur_tend[65] = 95  # Touches (绝对大核)
+                cur_tend[0] = 92 if (mr >= 86 or tp >= 80 or lay >= 86) else 88  # Shot (>=88)
+                cur_tend[65] = 95  # Touches (绝对大核, >=80+)
                 cur_tend[64] = 88 if bc >= 85 else 75  # 0x498 Dish to open man
+                cur_tend[63] = 12  # 0x497 Play Discipline: 核心低纪律 (<=20)，多自由发挥
                 if tp >= 80:
                     cur_tend[36] = min(85, max(cur_tend[36], 75))  # 0x47C (1148) Stepback 3
                     cur_tend[34] = min(80, max(cur_tend[34], 65))  # 0x47A (1146) Contested 3
@@ -278,9 +280,10 @@ def execute_tendencies_and_training(
                 cur_tend[71] = 92  # vs Avg
                 cur_tend[72] = 98  # vs Poor
             elif is_c2:
-                cur_tend[0] = 84 if (mr >= 85 or tp >= 80) else 80  # Shot
-                cur_tend[65] = 84  # Touches (第二主控)
+                cur_tend[0] = 86 if (mr >= 84 or tp >= 80 or lay >= 84) else 82  # Shot (>=82)
+                cur_tend[65] = 86  # Touches (第二核心, >=80+)
                 cur_tend[64] = 68  # Dish
+                cur_tend[63] = 18  # 0x497 Play Discipline: 第二核心低纪律 (<=20)，鼓励自由创造
                 if tp >= 80:
                     cur_tend[36] = min(75, max(cur_tend[36], 60))
                 cur_tend[69] = 40
@@ -288,9 +291,10 @@ def execute_tendencies_and_training(
                 cur_tend[71] = 78
                 cur_tend[72] = 88
             elif is_c3:
-                cur_tend[0] = 74  # Shot
-                cur_tend[65] = 68  # Touches
+                cur_tend[0] = 78  # Shot
+                cur_tend[65] = 74  # Touches
                 cur_tend[64] = 58  # Dish
+                cur_tend[63] = 18 if is_creator else (88 if tp >= 78 else 82)
                 cur_tend[69] = 20
                 cur_tend[70] = 40
                 cur_tend[71] = 65
@@ -298,6 +302,7 @@ def execute_tendencies_and_training(
             elif is_starter:
                 cur_tend[0] = min(62, max(cur_tend[0], 48))
                 cur_tend[65] = min(55, max(cur_tend[65], 45))
+                cur_tend[63] = 18 if is_creator else (88 if tp >= 78 else 82)
                 cur_tend[69] = 10
                 cur_tend[70] = 25
                 cur_tend[71] = 45
@@ -305,9 +310,11 @@ def execute_tendencies_and_training(
             elif is_rot:
                 cur_tend[0] = min(58, max(cur_tend[0], 42))
                 cur_tend[65] = min(46, max(cur_tend[65], 36))
+                cur_tend[63] = 18 if is_creator else (88 if tp >= 78 else 82)
             else:
                 cur_tend[0] = min(48, cur_tend[0])
                 cur_tend[65] = min(35, cur_tend[65])
+                cur_tend[63] = 18 if is_creator else 75
 
             # 1.2 运球动作门槛与年轻成长豁免 (Doc 85 铁律 2)
             # 8 项运球: 0x48D..0x494 (offset 53..60), 0x495 No Move (offset 61)

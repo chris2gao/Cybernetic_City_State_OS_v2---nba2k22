@@ -185,3 +185,12 @@
    - `POEOffense3` 默认锁定 **`12 (Limit Transition 极速退防)`**，将失分压制在 `101–105` 区间（规避 `CHA` 使用 `10` 拼前板导致失分飙升至 `111.7`）。
 3. **防教练设置回退告警（`audit_workflow_deliverables.py`）**：
    - `--live` 实机审核检测 `RunPlayTendency <= 55` 时立即触发告警，防止出现类似 `ORL`/`MIA` 的隐性重置。
+
+---
+
+### 7.9 2026-12-24 Season 6 (`2026-2027_M08_OFFSEASON`) 量化研究复验固化
+
+基于 `2026-2027_M08_OFFSEASON` 全季 82 场实测统计，独立复现 Season 5 全部三大规律：
+1. **Top 6 vs Bottom 6 对照**：Top 6（`NYK 61-21`, `MIN 59-23`, `NOP 57-25`, `PHI 55-27`, `CHI 52-30`, `UTA 51-31`）平均胜率 **`.681`**、`PPG 111.5 / OPP 104.0 (+7.5)`、`FG% 48.0%`、`3P% 35.3%`、**`APG 34.1`**，且 `Run` 全部落在 `[72, 76]`、`BenchDepth = 9`、`POEOffense3 = 12 (Limit Transition)`；Bottom 6 平均胜率 **`.293`**、`PPG 99.9 / OPP 109.8 (-9.9)`、`FG% 44.0%`、`3P% 34.5%`、**`APG 29.8`**（差 `-4.3` 助攻）。
+2. **教练回退再次精准命中垫底两队**：倒数第 1 **`CHA (12-70)`** 与倒数第 2 **`LAC (24-58)`** 均出现隐性回退（`ActiveSystem=0 (Balanced)`, **`RunPlayTendency=50`**, `BenchDepth=10`）；倒数第 4 **`PHX (24-58)`** 为 `BenchUtilization=95` 过度稀释核心时间。
+3. **倾向规则补齐**：证实此前 `0x497 Play Discipline` 未受控（Top 6 均值高达 `C1=62.2 / C2=83.7`），现已在 `Doc 85` 与 `apply_season3_tendencies_and_training.py` 固化 **`C1/C2` 双 `Shot/Touches >= 80+`** 与 **`Play Discipline` 双向分化（核心/创造者 `<=20`，战术依赖球员 `82~88`）**。
