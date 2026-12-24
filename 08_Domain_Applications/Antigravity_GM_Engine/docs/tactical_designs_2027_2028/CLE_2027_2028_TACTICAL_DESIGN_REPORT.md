@@ -21,18 +21,19 @@
 * **主要轮换席深度 (Key Rotation)**：包含 Mario Elie, Lonzo Ball, Darrel Davidson, Eugene Evans, Garry Bell 等核心功能球员。
 
 ### 1.2 建队思路定调
-* **主建队路线**：**【Donovan Mitchell 持球大核挡拆牵制 + 空间三分外弹体系】**。
+* **赢球哲学原型 (`Archetype`)**：`MOTION_SHOOTER_GRAVITY`
+* **主建队路线**：**【传切/双神射无球牵制流】围绕 Mark Price + Donovan Mitchell 顶级射程引力，以手递手、Elevator/Floppy/Hammer 无球掩护撕裂防线**。
 * **教练战术体系建议**：
-  - **PreferredSystem / ActiveSystem**：`Pace & Space`
-  - **进攻重点 POE 1–3**：`Pick & Roll Offense (挡拆进攻)` → `Space The Floor (拉开空间投射)` → `Play Through Star (围绕巨头核心发起)`
-  - **Freelance 1–4 优先级**：`21 (PACE)` / `5 (FOUR_OUT)` → `16 (WARRIORS)` → `18 (FLOW)` → `24 (SEVEN_SECONDS)`
-  - **教练节奏与战术倾向**：`RunPlayTendency: 75`（战术纪律严明且防僵化），`Tempo: 55–60`。
+  - **PreferredSystem / ActiveSystem**：`Perimeter Centric`
+  - **模拟侧重进攻重点 (`POE_Offense`)**：`POE_Offense = 2` — **Get Shooters Open (为射手跑位)** | `POE_Offense_3 = 12 (Limit Transition 极速退防)`
+  - **Freelance 1–4 优先级**：`16 (WARRIORS) → 18 (FLOW) → 21 (PACE) → 5 (FOUR_OUT)`
+  - **教练节奏与战术倾向**：`RunPlayTendency: 75`（甜蜜点 `[70, 76]`），`Tempo: 60–68`，`BenchDepth: 9 / BenchUtilization: 60`。
 
 ### 1.3 有效三分空间指数评估 (Effective Spacing Score Gate)
 * **首发五人射手结构**：首发阵容中共有 **3/5** 名有效三分射手（3PT 能力值 ≥ 78）。
 * **战术配比空间指数**：
-  - 战术手册中三分战术 (Cat 12) + 挡拆外弹三分 (Cat 4) 数量：**14 / 38**。
-  - 占比得分：**36.8%**（按原生目录核算）。
+  - 战术手册中三分战术 (Cat 12) + 挡拆外弹三分 (Cat 4) 数量：**17 / 38**。
+  - 占比得分：**44.7%**（按原生目录核算）。
 * **空间门禁结论**：**【有效三分空间指数门禁: PASS 达标】**。
 
 ---
@@ -99,72 +100,72 @@
 ### 4.1 常规主力槽（Regular Slots 0–29，共 28 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 0 | `FIST 14 STS DOWN` | 挡拆战术选项 | Donovan Mitchell/Brad Daugherty 主力体系联动执行 |
-| 1 | `FIST 15 HORNS STS` | 挡拆战术 | Donovan Mitchell/Brad Daugherty 主力体系联动执行 |
-| 2 | `FIST 15 GIVE HORNS` | 挡拆战术 | Donovan Mitchell/Brad Daugherty 主力体系联动执行 |
-| 3 | `FIST 5 SHORT 4 CNR` | 挡拆战术选项 | Donovan Mitchell/Brad Daugherty 主力体系联动执行 |
-| 4 | `FIST 25 HORNS RIP` | 挡拆战术 | Donovan Mitchell/Brad Daugherty 主力体系联动执行 |
-| 5 | `FIST 24 HORNS FLEX` | 挡拆战术 | Donovan Mitchell/Brad Daugherty 主力体系联动执行 |
-| 6 | `FIST 14 HORNS FLAT` | 挡拆外弹三分 | Donovan Mitchell/Brad Daugherty 主力体系联动执行 |
-| 7 | `FIST 14 POP CNR` | 挡拆外弹三分 | Donovan Mitchell/Brad Daugherty 主力体系联动执行 |
-| 8 | `FIST 15 POP` | 挡拆外弹三分 | Donovan Mitchell/Brad Daugherty 主力体系联动执行 |
-| 9 | `FIST 15 5OUT SPREAD` | 挡拆外弹三分 | Donovan Mitchell/Brad Daugherty 主力体系联动执行 |
-| 10 | `FIST 15 SLIP` | 挡拆战术 | Donovan Mitchell/Mark Price 核心持球与空间终结配合 |
-| 11 | `CUT 15 SLIP` | 挡拆战术 | Donovan Mitchell/Mark Price 核心持球与空间终结配合 |
-| 12 | `CUT 15 HORNS ALLEY` | 切入 | Donovan Mitchell/Mark Price 核心持球与空间终结配合 |
-| 13 | `CUT 15 RETURN ALLEY` | 切入 | Donovan Mitchell/Mark Price 核心持球与空间终结配合 |
-| 14 | `CUT 14 ALLEY` | 切入 | Donovan Mitchell/Mark Price 核心持球与空间终结配合 |
-| 15 | `CUT 2 ALLEY` | 切入 | Donovan Mitchell/Mark Price 核心持球与空间终结配合 |
-| 16 | `QUICK 12 STS` | 三分 | Donovan Mitchell/Mark Price 核心持球与空间终结配合 |
-| 17 | `QUICK 12 HAMMER` | 三分 | Donovan Mitchell/Mark Price 核心持球与空间终结配合 |
-| 18 | `QUICK 12 FLARE` | 三分 | Donovan Mitchell/Mark Price 核心持球与空间终结配合 |
-| 19 | `QUICK 12 ELEVATOR` | 三分 | Donovan Mitchell/Mark Price 核心持球与空间终结配合 |
-| 20 | `FLOPPY` | 三分 | Mark Price 与外线射手群阵地战术 |
-| 21 | `GIVE 42 HORNS FIST` | 手递手 | Mark Price 与外线射手群阵地战术 |
-| 22 | `GIVE 23 PISTOL` | 手递手 | Mark Price 与外线射手群阵地战术 |
-| 23 | `GIVE 12 FLIP` | 手递手 | Mark Price 与外线射手群阵地战术 |
-| 24 | `HIGH 14 FIST` | 高位背身单打 | Mark Price 与外线射手群阵地战术 |
-| 25 | `HIGH 45 BOX` | 高位背身单打 | Mark Price 与外线射手群阵地战术 |
-| 26 | `ISO 5OUT 2` | 单打 | Mark Price 与外线射手群阵地战术 |
-| 27 | `FIST 1 POP` | 挡拆外弹三分 | Mark Price 与外线射手群阵地战术 |
+| 0 | `FIST WARRIOR FIST` | 挡拆选项 (P&R Option) | Donovan Mitchell/Mark Price 勇士招牌传切起手 |
+| 1 | `GIVE WARRIOR FIST` | 手递手 (Handoff) | Donovan Mitchell/Mark Price 勇士招牌传切起手 |
+| 2 | `GIVE WARRIOR FIST 2` | 手递手 (Handoff) | Donovan Mitchell/Mark Price 勇士招牌传切起手 |
+| 3 | `QUICK 12 DOWN ELEVATOR` | 三分 (3PT) | Donovan Mitchell/Mark Price 电梯门双掩护无球三分 |
+| 4 | `QUICK 12 ELEVATOR` | 三分 (3PT) | Donovan Mitchell/Mark Price 电梯门双掩护无球三分 |
+| 5 | `QUICK 21 ELEVATOR` | 三分 (3PT) | Donovan Mitchell/Mark Price 电梯门双掩护无球三分 |
+| 6 | `QUICK 5OUT FLOPPY` | 三分 (3PT) | Donovan Mitchell/Mark Price 双底线兜出无球三分牵制 |
+| 7 | `FLOPPY` | 三分 (3PT) | Donovan Mitchell/Mark Price 双底线兜出无球三分牵制 |
+| 8 | `QUICK 3 RIP FLOPPY` | 三分 (3PT) | Donovan Mitchell/Mark Price 双底线兜出无球三分牵制 |
+| 9 | `QUICK DIVE FLOPPY` | 三分 (3PT) | Donovan Mitchell/Mark Price 双底线兜出无球三分牵制 |
+| 10 | `FIST 21 FLARE` | 三分 (3PT) | 弱侧外弹/锤子三分惩罚追防 |
+| 11 | `QUICK 12 FLARE` | 三分 (3PT) | 弱侧外弹/锤子三分惩罚追防 |
+| 12 | `QUICK 12 HAMMER` | 三分 (3PT) | 弱侧外弹/锤子三分惩罚追防 |
+| 13 | `QUICK 12 HAMMER SNAP` | 三分 (3PT) | 弱侧外弹/锤子三分惩罚追防 |
+| 14 | `GIVE 51 5OUT` | 手递手 (Handoff) | Brad Daugherty 高位手递手 DHO 串联射手 |
+| 15 | `GIVE 52 5OUT` | 手递手 (Handoff) | Brad Daugherty 高位手递手 DHO 串联射手 |
+| 16 | `GIVE 5OUT` | 手递手 (Handoff) | Brad Daugherty 高位手递手 DHO 串联射手 |
+| 17 | `GIVE 5OUT 2` | 手递手 (Handoff) | Brad Daugherty 高位手递手 DHO 串联射手 |
+| 18 | `FIST 25 SLIP 5OUT` | 挡拆 (Pick & Roll) | 遭遇夹击时短顺下 4 打 3 二次发牌 |
+| 19 | `CUT 15 SLIP` | 挡拆 (Pick & Roll) | 遭遇夹击时短顺下 4 打 3 二次发牌 |
+| 20 | `FIST "1-4" SHORT` | 挡拆选项 (P&R Option) | 遭遇夹击时短顺下 4 打 3 二次发牌 |
+| 21 | `FIST 15 5OUT SPREAD` | 外弹三分 (Pick & Fade 3PT) | 空间内线挡拆外弹三分彻底拉空禁区 |
+| 22 | `FIST 5OUT 11` | 外弹三分 (Pick & Fade 3PT) | 空间内线挡拆外弹三分彻底拉空禁区 |
+| 23 | `FIST 5OUT 5` | 外弹三分 (Pick & Fade 3PT) | 空间内线挡拆外弹三分彻底拉空禁区 |
+| 24 | `FIST 1 POP` | 外弹三分 (Pick & Fade 3PT) | 空间内线挡拆外弹三分彻底拉空禁区 |
+| 25 | `FIST 51 5OUT STS` | 挡拆选项 (P&R Option) | 连环掩护制造双射手错位空位 |
+| 26 | `FIST 14 SIDE STS` | 外弹三分 (Pick & Fade 3PT) | 连环掩护制造双射手错位空位 |
+| 27 | `FIST 14 STS DOWN` | 挡拆选项 (P&R Option) | 连环掩护制造双射手错位空位 |
 | 28–29 | *(Empty)* | *(None)* | 保留空槽保持清爽 |
 
 ### 4.2 替补与衔接段槽（Bench Slots 30–49，共 10 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 30 | `FIST 15` | 挡拆战术选项 | Mario Elie 领衔替补阵容衔接段战术 |
-| 31 | `FIST 72 HORNS DBL` | 挡拆战术 | Mario Elie 领衔替补阵容衔接段战术 |
-| 32 | `FIST 14 DOWN` | 挡拆战术 | Mario Elie 领衔替补阵容衔接段战术 |
-| 33 | `FIST 4 OUT SHORT` | 挡拆外弹三分 | Mario Elie 领衔替补阵容衔接段战术 |
-| 34 | `QUICK 12 PINDOWN` | 三分 | Mario Elie 领衔替补阵容衔接段战术 |
-| 35 | `QUICK 13 FLARE` | 三分 | Mario Elie 领衔替补阵容衔接段战术 |
-| 36 | `CUT 5 OUT` | 切入 | 【全队通用容灾】五外无球后门空切，核心伤停时保底稳定袭筐 |
-| 37 | `21 DELAY GIVE` | 手递手 | 【全队通用容灾】弧顶延迟发牌手递手，避免陷入停球盲目单打 |
-| 38 | `FLOPPY` | 三分 | 【全队通用容灾】经典双底线掩护射手兜出，高容错制造空位三分 |
-| 39 | `FIST 15` | 挡拆战术选项 | 【全队通用容灾】基础高位 1-5 挡拆多选项，全员可用破僵局 |
+| 30 | `GIVE 5OUT 3` | 手递手 (Handoff) | Mario Elie 替补手递手简单发起 |
+| 31 | `GIVE 5OUT 4` | 手递手 (Handoff) | Mario Elie 替补手递手简单发起 |
+| 32 | `GIVE 5OUT 5` | 手递手 (Handoff) | Mario Elie 替补手递手简单发起 |
+| 33 | `GIVE 5OUT 6` | 手递手 (Handoff) | Mario Elie 替补手递手简单发起 |
+| 34 | `GIVE 5OUT 7` | 手递手 (Handoff) | Mario Elie 替补手递手简单发起 |
+| 35 | `GIVE 5OUT 8` | 手递手 (Handoff) | Mario Elie 替补手递手简单发起 |
+| 36 | `CUT 5 OUT` | 切入 (Cutter) | 核心伤停通用容灾: 无球空切兜底 |
+| 37 | `21 DELAY GIVE` | 手递手 (Handoff) | 核心伤停通用容灾: 拖车手递手发起 |
+| 38 | `FLOPPY` | 三分 (3PT) | 核心伤停通用容灾: 双底线兜出无球三分 |
+| 39 | `FIST 15` | 挡拆选项 (P&R Option) | 核心伤停通用容灾: 简化基础挡拆 |
 | 40–49 | *(Empty)* | *(None)* | 保留空槽保持清爽 |
 
 ### 4.3 末段关键球槽（Endgame Slots 50–59，共 6 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 关键时刻决胜意图 |
 | :---: | :--- | :--- | :--- |
-| 50 | `ISO 1 FIST END` | 单打 | 终场决胜：假挡拆诱导换防后由米切尔单打对方最弱防守人 |
-| 51 | `ISO 1 GO END` | 单打 | 终场推转换：米切尔极致爆发速度拉开强突绝杀 |
-| 52 | `FIST 5 END` | 挡拆战术 | 终场最后一攻：加兰+阿伦/莫布利经典 1-5 高位挡拆决胜 |
-| 53 | `QUICK 12 END` | 中投/绝杀三分 | 终场外线绝杀：双塔掩护送米切尔/加兰借屏障抢投绝杀 |
-| 54 | `HIGH 4 PINCH END` | 高位背身单打 | 莫布利高位轴心发牌：防对手末段夹击后场连线 |
-| 55 | `ISO 1 END` | 单打 | 极致五外清空一对一生吃绝杀 |
+| 50 | `FIST 5 END` | 末段关键球 (Endgame) | Donovan Mitchell/Mark Price 决胜时刻专属终结 |
+| 51 | `HIGH 4 PINCH END` | 末段关键球 (Endgame) | Donovan Mitchell/Mark Price 决胜时刻专属终结 |
+| 52 | `ISO 1 END` | 末段关键球 (Endgame) | Donovan Mitchell/Mark Price 决胜时刻专属终结 |
+| 53 | `ISO 1 FIST END` | 末段关键球 (Endgame) | Donovan Mitchell/Mark Price 决胜时刻专属终结 |
+| 54 | `ISO 1 GO END` | 末段关键球 (Endgame) | Donovan Mitchell/Mark Price 决胜时刻专属终结 |
+| 55 | `PUNCH 14 SLIP END` | 末段关键球 (Endgame) | Donovan Mitchell/Mark Price 决胜时刻专属终结 |
 | 56–59 | *(Empty)* | *(None)* | 保留空槽 |
 
 ### 4.4 收藏快捷槽推荐（Favorite Slots 60–67，共 8 槽）
 > 建议在游戏中设为本队最高频的 8 条核心战术：
-1. `FIST 14 STS DOWN`（核心快捷战术）
-2. `FIST 15 HORNS STS`（核心快捷战术）
-3. `HIGH 45 BOX`（核心快捷战术）
-4. `CUT 15 HORNS ALLEY`（核心快捷战术）
-5. `QUICK 12 ELEVATOR`（核心快捷战术）
-6. `QUICK 12 FLARE`（核心快捷战术）
-7. `GIVE 42 HORNS FIST`（核心快捷战术）
-8. `ISO 5OUT 2`（核心快捷战术）
+1. `FIST WARRIOR FIST`（挡拆选项 (P&R Option)）
+2. `GIVE WARRIOR FIST`（手递手 (Handoff)）
+3. `GIVE WARRIOR FIST 2`（手递手 (Handoff)）
+4. `QUICK 12 DOWN ELEVATOR`（三分 (3PT)）
+5. `QUICK 12 ELEVATOR`（三分 (3PT)）
+6. `QUICK 21 ELEVATOR`（三分 (3PT)）
+7. `QUICK 5OUT FLOPPY`（三分 (3PT)）
+8. `FLOPPY`（三分 (3PT)）
 
 ---
 
@@ -174,16 +175,16 @@
 
 | 球员 | 位置 | PlayType 1 (主) | PlayType 2 (主) | PlayType 3 (辅) | PlayType 4 (辅) | Initiator | 战术纪律建议 |
 | :--- | :---: | :--- | :--- | :--- | :--- | :---: | :--- |
-| **Mark Price** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Donovan Mitchell** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Christian Jones** | SF | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
-| **Evan Mobley** | PF | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
-| **Brad Daugherty** | C | `8 (Post Low)` | `9 (Post High)` | `13 (Handoff Pass)` | `4 (P&R Handler)` | `True` | `88`（主力轮换战术纪律） |
-| **Mario Elie** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Lonzo Ball** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Darrel Davidson** | PG | `4 (P&R Handler)` | `1 (Isolation)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Eugene Evans** | SG | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
-| **Garry Bell** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
+| **Mark Price** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `18`（C2创造核心自由发挥） |
+| **Donovan Mitchell** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `12`（C1核心自由发挥） |
+| **Christian Jones** | SF | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `0 (None)` | `False` | `88`（射手严格执行无球战术） |
+| **Evan Mobley** | PF | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `82`（角色球员严格执行战术） |
+| **Brad Daugherty** | C | `8 (Post Low)` | `9 (Post High)` | `13 (Handoff Pass)` | `4 (P&R Handler)` | `True` | `82`（角色球员严格执行战术） |
+| **Mario Elie** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `88`（射手严格执行无球战术） |
+| **Lonzo Ball** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `18`（持球创造者自由发挥） |
+| **Darrel Davidson** | PG | `4 (P&R Handler)` | `1 (Isolation)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `18`（持球创造者自由发挥） |
+| **Eugene Evans** | SG | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `0 (None)` | `False` | `88`（射手严格执行无球战术） |
+| **Garry Bell** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `18`（持球创造者自由发挥） |
 
 ---
 

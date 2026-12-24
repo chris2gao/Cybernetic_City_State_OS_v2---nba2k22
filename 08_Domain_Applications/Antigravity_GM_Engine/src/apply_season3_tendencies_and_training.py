@@ -283,7 +283,9 @@ def execute_tendencies_and_training(
                 cur_tend[0] = 86 if (mr >= 84 or tp >= 80 or lay >= 84) else 82  # Shot (>=82)
                 cur_tend[65] = 86  # Touches (第二核心, >=80+)
                 cur_tend[64] = 68  # Dish
-                cur_tend[63] = 18  # 0x497 Play Discipline: 第二核心低纪律 (<=20)，鼓励自由创造
+                # 区分无球神射型 C2 (如克莱/雷吉米勒) 与持球创造型 C2 (如皮蓬/哈登/尤因)
+                is_offball_sniper_c2 = (tp >= 84 and bc < 78)
+                cur_tend[63] = 86 if is_offball_sniper_c2 else 18  # 0x497 Play Discipline
                 if tp >= 80:
                     cur_tend[36] = min(75, max(cur_tend[36], 60))
                 cur_tend[69] = 40

@@ -21,19 +21,20 @@
 * **主要轮换席深度 (Key Rotation)**：包含 Tyler Herro, Quentin Grimes, Dexter Montgomery, Gary Trent Jr., Larry Krystkowiak 等核心功能球员。
 
 ### 1.2 建队思路定调
-* **主建队路线**：**【字母哥+利拉德超绝双核挡拆突分流】**。
+* **赢球哲学原型 (`Archetype`)**：`BALANCED_SPACE_FLOW`
+* **主建队路线**：**【均衡空间团队流】围绕 Alvin Robertson、Saddiq Bey、Jay Humphries 均匀分享球权，兼顾挡拆、无球跑位与外线空位**。
 * **教练战术体系建议**：
-  - **PreferredSystem / ActiveSystem**：`Pace & Space`
-  - **进攻重点 POE 1–3**：`Pick & Roll Offense (挡拆进攻)` → `Space The Floor (拉开空间投射)` → `Play Through Star (围绕巨头核心发起)`
-  - **Freelance 1–4 优先级**：`21 (PACE)` / `5 (FOUR_OUT)` → `16 (WARRIORS)` → `18 (FLOW)` → `24 (SEVEN_SECONDS)`
-  - **教练节奏与战术倾向**：`RunPlayTendency: 75`（战术纪律严明且防僵化），`Tempo: 55–60`。
+  - **PreferredSystem / ActiveSystem**：`Balanced`
+  - **模拟侧重进攻重点 (`POE_Offense`)**：`POE_Offense = 5` — **Neutral Offense (中立进攻)** | `POE_Offense_3 = 12 (Limit Transition 极速退防)`
+  - **Freelance 1–4 优先级**：`21 (PACE) → 5 (FOUR_OUT) → 16 (WARRIORS) → 18 (FLOW)`
+  - **教练节奏与战术倾向**：`RunPlayTendency: 75`（甜蜜点 `[70, 76]`），`Tempo: 56–62`，`BenchDepth: 9 / BenchUtilization: 60`。
 
 ### 1.3 有效三分空间指数评估 (Effective Spacing Score Gate)
 * **首发五人射手结构**：首发阵容中共有 **2/5** 名有效三分射手（3PT 能力值 ≥ 78）。
 * **战术配比空间指数**：
-  - 战术手册中三分战术 (Cat 12) + 挡拆外弹三分 (Cat 4) 数量：**15 / 38**。
-  - 占比得分：**39.5%**（按原生目录核算）。
-* **空间门禁结论**：**【有效三分空间指数门禁: PASS 达标】**。
+  - 战术手册中三分战术 (Cat 12) + 挡拆外弹三分 (Cat 4) 数量：**11 / 38**。
+  - 占比得分：**28.9%**（按原生目录核算）。
+* **空间门禁结论**：**【非五外空间体系 (Balanced)，按阵地/防守逻辑配比: PASS】**。
 
 ---
 
@@ -99,72 +100,72 @@
 ### 4.1 常规主力槽（Regular Slots 0–29，共 28 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 0 | `'06 ISO 2 SIDE` | 单打 | Alvin Robertson/Casey Gordon 主力体系联动执行 |
-| 1 | `'08 ISO 3 FIST` | 单打 | Alvin Robertson/Casey Gordon 主力体系联动执行 |
-| 2 | `FIST 14 STS DOWN` | 挡拆战术选项 | Alvin Robertson/Casey Gordon 主力体系联动执行 |
-| 3 | `FIST 5 SHORT 4 CNR` | 挡拆战术选项 | Alvin Robertson/Casey Gordon 主力体系联动执行 |
-| 4 | `FIST 5OUT 4` | 挡拆战术选项 | Alvin Robertson/Casey Gordon 主力体系联动执行 |
-| 5 | `FIST 14 SERIES 6` | 挡拆战术选项 | Alvin Robertson/Casey Gordon 主力体系联动执行 |
-| 6 | `FIST 15 POP` | 挡拆外弹三分 | Alvin Robertson/Casey Gordon 主力体系联动执行 |
-| 7 | `FIST 15 5OUT SPREAD` | 挡拆外弹三分 | Alvin Robertson/Casey Gordon 主力体系联动执行 |
-| 8 | `FIST 14 POP CNR` | 挡拆外弹三分 | Alvin Robertson/Casey Gordon 主力体系联动执行 |
-| 9 | `FIST 14 HORNS FLAT` | 挡拆外弹三分 | Alvin Robertson/Casey Gordon 主力体系联动执行 |
-| 10 | `FIST 14 SIDE STS` | 挡拆外弹三分 | Alvin Robertson/Saddiq Bey 核心持球与空间终结配合 |
-| 11 | `FIST 14 POP` | 挡拆外弹中投 | Alvin Robertson/Saddiq Bey 核心持球与空间终结配合 |
-| 12 | `FIST 15 SLIP` | 挡拆战术 | Alvin Robertson/Saddiq Bey 核心持球与空间终结配合 |
-| 13 | `CUT 15 SLIP` | 挡拆战术 | Alvin Robertson/Saddiq Bey 核心持球与空间终结配合 |
-| 14 | `FIST 15 GIVE HORNS` | 挡拆战术 | Alvin Robertson/Saddiq Bey 核心持球与空间终结配合 |
-| 15 | `GIVE 23 PISTOL` | 手递手 | Alvin Robertson/Saddiq Bey 核心持球与空间终结配合 |
-| 16 | `GIVE 42 HORNS FIST` | 手递手 | Alvin Robertson/Saddiq Bey 核心持球与空间终结配合 |
-| 17 | `FLOPPY` | 三分 | Alvin Robertson/Saddiq Bey 核心持球与空间终结配合 |
-| 18 | `QUICK 12 HAMMER` | 三分 | Alvin Robertson/Saddiq Bey 核心持球与空间终结配合 |
-| 19 | `QUICK 12 FLARE` | 三分 | Alvin Robertson/Saddiq Bey 核心持球与空间终结配合 |
-| 20 | `QUICK 12 STS` | 三分 | Saddiq Bey 与外线射手群阵地战术 |
-| 21 | `QUICK 12 ELEVATOR` | 三分 | Saddiq Bey 与外线射手群阵地战术 |
-| 22 | `QUICK 14 HAMMER` | 三分 | Saddiq Bey 与外线射手群阵地战术 |
-| 23 | `CUT 15 HORNS ALLEY` | 切入 | Saddiq Bey 与外线射手群阵地战术 |
-| 24 | `CUT 14 ALLEY` | 切入 | Saddiq Bey 与外线射手群阵地战术 |
-| 25 | `CUT 15 RETURN ALLEY` | 切入 | Saddiq Bey 与外线射手群阵地战术 |
-| 26 | `ISO 5OUT 4` | 单打 | Saddiq Bey 与外线射手群阵地战术 |
-| 27 | `ISO 1 GO SIDE` | 单打 | Saddiq Bey 与外线射手群阵地战术 |
+| 0 | `FIST 45 CNR 5OUT` | 挡拆选项 (P&R Option) | 团队简洁高容错挡拆选项 |
+| 1 | `FIST 51 5OUT STS` | 挡拆选项 (P&R Option) | 团队简洁高容错挡拆选项 |
+| 2 | `FIST 5OUT 4` | 挡拆选项 (P&R Option) | 团队简洁高容错挡拆选项 |
+| 3 | `FIST "1-4" SHORT` | 挡拆选项 (P&R Option) | 团队简洁高容错挡拆选项 |
+| 4 | `FIST 4 SHORT` | 挡拆选项 (P&R Option) | 团队简洁高容错挡拆选项 |
+| 5 | `FIST 5 SHORT` | 挡拆选项 (P&R Option) | 团队简洁高容错挡拆选项 |
+| 6 | `FIST 25 SLIP 5OUT` | 挡拆 (Pick & Roll) | 简洁顺下与空接 |
+| 7 | `CUT 15 SLIP` | 挡拆 (Pick & Roll) | 简洁顺下与空接 |
+| 8 | `FIST 15 SLIP` | 挡拆 (Pick & Roll) | 简洁顺下与空接 |
+| 9 | `FIST 21 SLIP` | 挡拆 (Pick & Roll) | 简洁顺下与空接 |
+| 10 | `FIST 15 5OUT SPREAD` | 外弹三分 (Pick & Fade 3PT) | 外弹三分基础空间 |
+| 11 | `FIST 5OUT 11` | 外弹三分 (Pick & Fade 3PT) | 外弹三分基础空间 |
+| 12 | `FIST 5OUT 5` | 外弹三分 (Pick & Fade 3PT) | 外弹三分基础空间 |
+| 13 | `FIST 1 POP` | 外弹三分 (Pick & Fade 3PT) | 外弹三分基础空间 |
+| 14 | `GIVE 51 5OUT` | 手递手 (Handoff) | 团队手递手传导 |
+| 15 | `GIVE 52 5OUT` | 手递手 (Handoff) | 团队手递手传导 |
+| 16 | `GIVE 5OUT` | 手递手 (Handoff) | 团队手递手传导 |
+| 17 | `GIVE 5OUT 2` | 手递手 (Handoff) | 团队手递手传导 |
+| 18 | `'00 CUT 3 RIP ALLEY` | 切入 (Cutter) | 防守反击后无球空切 |
+| 19 | `CUT 13 ALLEY` | 切入 (Cutter) | 防守反击后无球空切 |
+| 20 | `CUT 14 ALLEY` | 切入 (Cutter) | 防守反击后无球空切 |
+| 21 | `CUT 15 HOOK ALLEY` | 切入 (Cutter) | 防守反击后无球空切 |
+| 22 | `QUICK 5OUT FLOPPY` | 三分 (3PT) | 简化无球掩护三分 |
+| 23 | `FIST 21 FLARE` | 三分 (3PT) | 简化无球掩护三分 |
+| 24 | `FLOPPY` | 三分 (3PT) | 简化无球掩护三分 |
+| 25 | `QUICK 12 FLARE` | 三分 (3PT) | 简化无球掩护三分 |
+| 26 | `QUICK 13 FLARE` | 三分 (3PT) | 简化无球掩护三分 |
+| 27 | `QUICK 13 HORNS FLARE 2` | 三分 (3PT) | 简化无球掩护三分 |
 | 28–29 | *(Empty)* | *(None)* | 保留空槽保持清爽 |
 
 ### 4.2 替补与衔接段槽（Bench Slots 30–49，共 10 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 30 | `FIST 15` | 挡拆战术选项 | Tyler Herro 领衔替补阵容衔接段战术 |
-| 31 | `FIST 1 POP` | 挡拆外弹三分 | Tyler Herro 领衔替补阵容衔接段战术 |
-| 32 | `FIST 4 OUT SHORT` | 挡拆外弹三分 | Tyler Herro 领衔替补阵容衔接段战术 |
-| 33 | `FIST 14 DOWN` | 挡拆战术 | Tyler Herro 领衔替补阵容衔接段战术 |
-| 34 | `FIST 15 DOWN SPREAD` | 挡拆战术 | Tyler Herro 领衔替补阵容衔接段战术 |
-| 35 | `QUICK 12 DOWN ELEVATOR` | 三分 | Tyler Herro 领衔替补阵容衔接段战术 |
-| 36 | `CUT 5 OUT` | 切入 | 【全队通用容灾】五外无球后门空切，核心伤停时保底稳定袭筐 |
-| 37 | `21 DELAY GIVE` | 手递手 | 【全队通用容灾】弧顶延迟发牌手递手，避免陷入停球盲目单打 |
-| 38 | `FLOPPY` | 三分 | 【全队通用容灾】经典双底线掩护射手兜出，高容错制造空位三分 |
-| 39 | `FIST 15` | 挡拆战术选项 | 【全队通用容灾】基础高位 1-5 挡拆多选项，全员可用破僵局 |
+| 30 | `GIVE 5OUT 3` | 手递手 (Handoff) | Tyler Herro 替补手递手简单发起 |
+| 31 | `GIVE 5OUT 4` | 手递手 (Handoff) | Tyler Herro 替补手递手简单发起 |
+| 32 | `GIVE 5OUT 5` | 手递手 (Handoff) | Tyler Herro 替补手递手简单发起 |
+| 33 | `GIVE 5OUT 6` | 手递手 (Handoff) | Tyler Herro 替补手递手简单发起 |
+| 34 | `GIVE 5OUT 7` | 手递手 (Handoff) | Tyler Herro 替补手递手简单发起 |
+| 35 | `GIVE 5OUT 8` | 手递手 (Handoff) | Tyler Herro 替补手递手简单发起 |
+| 36 | `CUT 5 OUT` | 切入 (Cutter) | 核心伤停通用容灾: 无球空切兜底 |
+| 37 | `21 DELAY GIVE` | 手递手 (Handoff) | 核心伤停通用容灾: 拖车手递手发起 |
+| 38 | `FLOPPY` | 三分 (3PT) | 核心伤停通用容灾: 双底线兜出无球三分 |
+| 39 | `FIST 15` | 挡拆选项 (P&R Option) | 核心伤停通用容灾: 简化基础挡拆 |
 | 40–49 | *(Empty)* | *(None)* | 保留空槽保持清爽 |
 
 ### 4.3 末段关键球槽（Endgame Slots 50–59，共 6 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 关键时刻决胜意图 |
 | :---: | :--- | :--- | :--- |
-| 50 | `ISO 1 FIST END` | 单打 | 决胜回合关键球：假挡拆诱导换防后，字母哥/米德尔顿点名单打 |
-| 51 | `ISO 1 GO END` | 单打 | 终场推转换快速一条龙拉开强攻绝杀，字母哥不可阻挡强杀 |
-| 52 | `ISO 1 END` | 单打 | 极致极简五外清空一对一生吃绝杀 |
-| 53 | `FIST 5 END` | 挡拆战术 | 终场最后一攻经典 1-5 号位高位挡拆决胜（霍勒迪+字母哥/大洛） |
-| 54 | `PUNCH 32 FIST END` | 后卫背身单打 | 终场米德尔顿错位背打转外线绝杀射手 |
-| 55 | `HIGH 4 PINCH END` | 高位背身单打 | 字母哥高位轴心发牌，防对手末段夹击破联防 |
+| 50 | `FIST 5 END` | 末段关键球 (Endgame) | Alvin Robertson/Saddiq Bey 决胜时刻专属终结 |
+| 51 | `HIGH 4 PINCH END` | 末段关键球 (Endgame) | Alvin Robertson/Saddiq Bey 决胜时刻专属终结 |
+| 52 | `ISO 1 END` | 末段关键球 (Endgame) | Alvin Robertson/Saddiq Bey 决胜时刻专属终结 |
+| 53 | `ISO 1 FIST END` | 末段关键球 (Endgame) | Alvin Robertson/Saddiq Bey 决胜时刻专属终结 |
+| 54 | `ISO 1 GO END` | 末段关键球 (Endgame) | Alvin Robertson/Saddiq Bey 决胜时刻专属终结 |
+| 55 | `PUNCH 14 SLIP END` | 末段关键球 (Endgame) | Alvin Robertson/Saddiq Bey 决胜时刻专属终结 |
 | 56–59 | *(Empty)* | *(None)* | 保留空槽 |
 
 ### 4.4 收藏快捷槽推荐（Favorite Slots 60–67，共 8 槽）
 > 建议在游戏中设为本队最高频的 8 条核心战术：
-1. `ISO 5OUT 4`（核心快捷战术）
-2. `FIST 15 POP`（核心快捷战术）
-3. `FIST 14 STS DOWN`（核心快捷战术）
-4. `CUT 15 HORNS ALLEY`（核心快捷战术）
-5. `FIST 15 SLIP`（核心快捷战术）
-6. `QUICK 12 HAMMER`（核心快捷战术）
-7. `PUNCH 1 GO`（核心快捷战术）
-8. `PUNCH 13 BOX RIP`（核心快捷战术）
+1. `FIST 45 CNR 5OUT`（挡拆选项 (P&R Option)）
+2. `FIST 51 5OUT STS`（挡拆选项 (P&R Option)）
+3. `FIST 5OUT 4`（挡拆选项 (P&R Option)）
+4. `FIST "1-4" SHORT`（挡拆选项 (P&R Option)）
+5. `FIST 4 SHORT`（挡拆选项 (P&R Option)）
+6. `FIST 5 SHORT`（挡拆选项 (P&R Option)）
+7. `FIST 25 SLIP 5OUT`（挡拆 (Pick & Roll)）
+8. `CUT 15 SLIP`（挡拆 (Pick & Roll)）
 
 ---
 
@@ -174,16 +175,16 @@
 
 | 球员 | 位置 | PlayType 1 (主) | PlayType 2 (主) | PlayType 3 (辅) | PlayType 4 (辅) | Initiator | 战术纪律建议 |
 | :--- | :---: | :--- | :--- | :--- | :--- | :---: | :--- |
-| **Jay Humphries** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Alvin Robertson** | SG | `4 (P&R Handler)` | `1 (Isolation)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Saddiq Bey** | SF | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
-| **Ben Coleman** | PF | `8 (Post Low)` | `9 (Post High)` | `13 (Handoff Pass)` | `4 (P&R Handler)` | `True` | `88`（主力轮换战术纪律） |
-| **Casey Gordon** | C | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
-| **Tyler Herro** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Quentin Grimes** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Dexter Montgomery** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Gary Trent Jr.** | SG | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
-| **Larry Krystkowiak** | PF | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
+| **Jay Humphries** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `18`（持球创造者自由发挥） |
+| **Alvin Robertson** | SG | `4 (P&R Handler)` | `1 (Isolation)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `12`（C1核心自由发挥） |
+| **Saddiq Bey** | SF | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `18`（C2创造核心自由发挥） |
+| **Ben Coleman** | PF | `8 (Post Low)` | `9 (Post High)` | `13 (Handoff Pass)` | `4 (P&R Handler)` | `True` | `82`（角色球员严格执行战术） |
+| **Casey Gordon** | C | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `0 (None)` | `False` | `88`（射手严格执行无球战术） |
+| **Tyler Herro** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `88`（射手严格执行无球战术） |
+| **Quentin Grimes** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `88`（射手严格执行无球战术） |
+| **Dexter Montgomery** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `18`（持球创造者自由发挥） |
+| **Gary Trent Jr.** | SG | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `0 (None)` | `False` | `88`（射手严格执行无球战术） |
+| **Larry Krystkowiak** | PF | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `0 (None)` | `False` | `88`（射手严格执行无球战术） |
 
 ---
 

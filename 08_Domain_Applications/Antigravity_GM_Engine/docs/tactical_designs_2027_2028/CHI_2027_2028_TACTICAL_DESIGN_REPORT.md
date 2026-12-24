@@ -21,18 +21,19 @@
 * **主要轮换席深度 (Key Rotation)**：包含 Josh Giddey, Joshua Primo, Dennis Hopson, Dusty Humphries, Tre Jones 等核心功能球员。
 
 ### 1.2 建队思路定调
-* **主建队路线**：**【Michael Jordan 三角进攻强侧单打轴心 + 弱侧无球空切联动】**。
+* **赢球哲学原型 (`Archetype`)**：`SINGLE_ALPHA_TRIANGLE`
+* **主建队路线**：**【单核甜点区统治 + 三角威胁】以 Michael Jordan 绝对攻坚核心在肘区/腰位/中距离甜点区接球创造影响力，弱侧射手与三角切入惩戒包夹**。
 * **教练战术体系建议**：
   - **PreferredSystem / ActiveSystem**：`Triangle`
-  - **进攻重点 POE 1–3**：`Pick & Roll Offense (挡拆进攻)` → `Space The Floor (拉开空间投射)` → `Play Through Star (围绕巨头核心发起)`
-  - **Freelance 1–4 优先级**：`21 (PACE)` / `5 (FOUR_OUT)` → `16 (WARRIORS)` → `18 (FLOW)` → `24 (SEVEN_SECONDS)`
-  - **教练节奏与战术倾向**：`RunPlayTendency: 75`（战术纪律严明且防僵化），`Tempo: 55–60`。
+  - **模拟侧重进攻重点 (`POE_Offense`)**：`POE_Offense = 6` — **Run Offense Through Scorer (明星带动进攻)** | `POE_Offense_3 = 12 (Limit Transition 极速退防)`
+  - **Freelance 1–4 优先级**：`1 (TRI) → 2 (PINCH) → 21 (PACE) → 5 (FOUR_OUT)`
+  - **教练节奏与战术倾向**：`RunPlayTendency: 75`（甜蜜点 `[70, 76]`），`Tempo: 52–58`，`BenchDepth: 9 / BenchUtilization: 60`。
 
 ### 1.3 有效三分空间指数评估 (Effective Spacing Score Gate)
 * **首发五人射手结构**：首发阵容中共有 **1/5** 名有效三分射手（3PT 能力值 ≥ 78）。
 * **战术配比空间指数**：
-  - 战术手册中三分战术 (Cat 12) + 挡拆外弹三分 (Cat 4) 数量：**15 / 38**。
-  - 占比得分：**39.5%**（按原生目录核算）。
+  - 战术手册中三分战术 (Cat 12) + 挡拆外弹三分 (Cat 4) 数量：**9 / 38**。
+  - 占比得分：**23.7%**（按原生目录核算）。
 * **空间门禁结论**：**【非五外空间体系 (Triangle)，按阵地/防守逻辑配比: PASS】**。
 
 ---
@@ -99,72 +100,72 @@
 ### 4.1 常规主力槽（Regular Slots 0–29，共 28 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 0 | `PUNCH 42 TOP TRI` | 背身单打 | Michael Jordan/Stacey King 主力体系联动执行 |
-| 1 | `ISO 13 PUNCH` | 单打 | Michael Jordan/Stacey King 主力体系联动执行 |
-| 2 | `'00 PUNCH 14 FLOPPY` | 背身单打 | Michael Jordan/Stacey King 主力体系联动执行 |
-| 3 | `FIST 14 STS DOWN` | 挡拆战术选项 | Michael Jordan/Stacey King 主力体系联动执行 |
-| 4 | `FIST 5 SHORT 4 CNR` | 挡拆战术选项 | Michael Jordan/Stacey King 主力体系联动执行 |
-| 5 | `FIST 5OUT 4` | 挡拆战术选项 | Michael Jordan/Stacey King 主力体系联动执行 |
-| 6 | `FIST 14 SERIES 6` | 挡拆战术选项 | Michael Jordan/Stacey King 主力体系联动执行 |
-| 7 | `FIST 15` | 挡拆战术选项 | Michael Jordan/Stacey King 主力体系联动执行 |
-| 8 | `FIST 14 POP CNR` | 挡拆外弹三分 | Michael Jordan/Stacey King 主力体系联动执行 |
-| 9 | `FIST 15 POP` | 挡拆外弹三分 | Michael Jordan/Stacey King 主力体系联动执行 |
-| 10 | `FIST 14 HORNS FLAT` | 挡拆外弹三分 | Michael Jordan/Scottie Pippen 核心持球与空间终结配合 |
-| 11 | `FIST 14 SIDE STS` | 挡拆外弹三分 | Michael Jordan/Scottie Pippen 核心持球与空间终结配合 |
-| 12 | `FIST 15 5OUT SPREAD` | 挡拆外弹三分 | Michael Jordan/Scottie Pippen 核心持球与空间终结配合 |
-| 13 | `FIST 15 SLIP` | 挡拆战术 | Michael Jordan/Scottie Pippen 核心持球与空间终结配合 |
-| 14 | `CUT 15 SLIP` | 挡拆战术 | Michael Jordan/Scottie Pippen 核心持球与空间终结配合 |
-| 15 | `FIST 15 DOWN SPREAD` | 挡拆战术 | Michael Jordan/Scottie Pippen 核心持球与空间终结配合 |
-| 16 | `FLOPPY` | 三分 | Michael Jordan/Scottie Pippen 核心持球与空间终结配合 |
-| 17 | `QUICK 12 STS` | 三分 | Michael Jordan/Scottie Pippen 核心持球与空间终结配合 |
-| 18 | `QUICK 12 HAMMER` | 三分 | Michael Jordan/Scottie Pippen 核心持球与空间终结配合 |
-| 19 | `QUICK 12 FLARE` | 三分 | Michael Jordan/Scottie Pippen 核心持球与空间终结配合 |
-| 20 | `QUICK 12 ELEVATOR` | 三分 | Scottie Pippen 与外线射手群阵地战术 |
-| 21 | `QUICK 14 HAMMER` | 三分 | Scottie Pippen 与外线射手群阵地战术 |
-| 22 | `GIVE 23 PISTOL` | 手递手 | Scottie Pippen 与外线射手群阵地战术 |
-| 23 | `GIVE 42 HORNS FIST` | 手递手 | Scottie Pippen 与外线射手群阵地战术 |
-| 24 | `GIVE 53 FIST` | 手递手 | Scottie Pippen 与外线射手群阵地战术 |
-| 25 | `CUT 15 HORNS ALLEY` | 切入 | Scottie Pippen 与外线射手群阵地战术 |
-| 26 | `CUT 2 ALLEY` | 切入 | Scottie Pippen 与外线射手群阵地战术 |
-| 27 | `CUT 15 RETURN ALLEY` | 切入 | Scottie Pippen 与外线射手群阵地战术 |
+| 0 | `HIGH 21 UCLA TRI` | 高位背身 (Post High) | Michael Jordan 三角进攻强侧轴心甜点区拿球 |
+| 1 | `HIGH 24 BASE TRI` | 单打 (Isolation) | Michael Jordan 三角进攻强侧轴心甜点区拿球 |
+| 2 | `HIGH 24 TOP TRI` | 高位背身 (Post High) | Michael Jordan 三角进攻强侧轴心甜点区拿球 |
+| 3 | `HIGH 24 WING TRI` | 高位背身 (Post High) | Michael Jordan 三角进攻强侧轴心甜点区拿球 |
+| 4 | `HIGH 5 BASE TRI` | 低位背身 (Post Low) | Michael Jordan 三角进攻强侧轴心甜点区拿球 |
+| 5 | `PUNCH 3 IVERSON` | 后卫背身 (Guard Post) | Michael Jordan 借掩护上提甜点区急停/背身 |
+| 6 | `PUNCH SPURS ZIP 2` | 后卫背身 (Guard Post) | Michael Jordan 借掩护上提甜点区急停/背身 |
+| 7 | `QUICK "1-4" CURL` | 中投 (Mid Range) | Michael Jordan 借掩护上提甜点区急停/背身 |
+| 8 | `QUICK 13 CURL` | 中投 (Mid Range) | Michael Jordan 借掩护上提甜点区急停/背身 |
+| 9 | `QUICK 3 CURL` | 中投 (Mid Range) | Michael Jordan 借掩护上提甜点区急停/背身 |
+| 10 | `PUNCH 12 SPREAD` | 后卫背身 (Guard Post) | Michael Jordan 锋卫腰位背身错位单打 |
+| 11 | `PUNCH 12 SPREAD FIST` | 后卫背身 (Guard Post) | Michael Jordan 锋卫腰位背身错位单打 |
+| 12 | `PUNCH 13 SPREAD` | 后卫背身 (Guard Post) | Michael Jordan 锋卫腰位背身错位单打 |
+| 13 | `PUNCH 5OUT HAWK` | 后卫背身 (Guard Post) | Michael Jordan 锋卫腰位背身错位单打 |
+| 14 | `PUNCH_ELBOW_PIN` | 低位背身 (Post Low) | Michael Jordan 肘区/罚球线单挑与三威胁 |
+| 15 | `QUICK_ELBOW_PIN_35` | 中投 (Mid Range) | Michael Jordan 肘区/罚球线单挑与三威胁 |
+| 16 | `ISO 5OUT PINCH` | 单打 (Isolation) | Michael Jordan 肘区/罚球线单挑与三威胁 |
+| 17 | `QUICK 5OUT FLOPPY` | 三分 (3PT) | 弱侧射手拉开并惩罚对核心包夹 |
+| 18 | `FIST 21 FLARE` | 三分 (3PT) | 弱侧射手拉开并惩罚对核心包夹 |
+| 19 | `FLOPPY` | 三分 (3PT) | 弱侧射手拉开并惩罚对核心包夹 |
+| 20 | `QUICK 12 FLARE` | 三分 (3PT) | 弱侧射手拉开并惩罚对核心包夹 |
+| 21 | `QUICK 12 HAMMER` | 三分 (3PT) | 弱侧射手拉开并惩罚对核心包夹 |
+| 22 | `FIST 15 5OUT SPREAD` | 外弹三分 (Pick & Fade 3PT) | 挡拆外弹三分拓宽中距离甜点区 |
+| 23 | `FIST 5OUT 11` | 外弹三分 (Pick & Fade 3PT) | 挡拆外弹三分拓宽中距离甜点区 |
+| 24 | `FIST 5OUT 5` | 外弹三分 (Pick & Fade 3PT) | 挡拆外弹三分拓宽中距离甜点区 |
+| 25 | `CUT 4 RIP` | 切入 (Cutter) | 三角弱侧背掩护空切终结 |
+| 26 | `CUT UCLA 31 TRI` | 切入 (Cutter) | 三角弱侧背掩护空切终结 |
+| 27 | `PUNCH 15 RIP SLICE` | 低位背身 (Post Low) | 三角弱侧背掩护空切终结 |
 | 28–29 | *(Empty)* | *(None)* | 保留空槽保持清爽 |
 
 ### 4.2 替补与衔接段槽（Bench Slots 30–49，共 10 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 30 | `FIST 15 DIVE 4` | 挡拆战术选项 | Josh Giddey 领衔替补阵容衔接段战术 |
-| 31 | `FIST 1 POP` | 挡拆外弹三分 | Josh Giddey 领衔替补阵容衔接段战术 |
-| 32 | `FIST 14 DOWN` | 挡拆战术 | Josh Giddey 领衔替补阵容衔接段战术 |
-| 33 | `FIST 14 POP` | 挡拆外弹中投 | Josh Giddey 领衔替补阵容衔接段战术 |
-| 34 | `QUICK 12 DOWN ELEVATOR` | 三分 | Josh Giddey 领衔替补阵容衔接段战术 |
-| 35 | `QUICK 13 FLARE` | 三分 | Josh Giddey 领衔替补阵容衔接段战术 |
-| 36 | `CUT 5 OUT` | 切入 | 【全队通用容灾】五外无球后门空切，核心伤停时保底稳定袭筐 |
-| 37 | `21 DELAY GIVE` | 手递手 | 【全队通用容灾】弧顶延迟发牌手递手，避免陷入停球盲目单打 |
-| 38 | `FLOPPY` | 三分 | 【全队通用容灾】经典双底线掩护射手兜出，高容错制造空位三分 |
-| 39 | `FIST 15` | 挡拆战术选项 | 【全队通用容灾】基础高位 1-5 挡拆多选项，全员可用破僵局 |
+| 30 | `GIVE 51 5OUT` | 手递手 (Handoff) | Josh Giddey 替补手递手简单发起 |
+| 31 | `GIVE 52 5OUT` | 手递手 (Handoff) | Josh Giddey 替补手递手简单发起 |
+| 32 | `GIVE 5OUT` | 手递手 (Handoff) | Josh Giddey 替补手递手简单发起 |
+| 33 | `GIVE 5OUT 2` | 手递手 (Handoff) | Josh Giddey 替补手递手简单发起 |
+| 34 | `GIVE 5OUT 3` | 手递手 (Handoff) | Josh Giddey 替补手递手简单发起 |
+| 35 | `GIVE 5OUT 4` | 手递手 (Handoff) | Josh Giddey 替补手递手简单发起 |
+| 36 | `CUT 5 OUT` | 切入 (Cutter) | 核心伤停通用容灾: 无球空切兜底 |
+| 37 | `21 DELAY GIVE` | 手递手 (Handoff) | 核心伤停通用容灾: 拖车手递手发起 |
+| 38 | `FLOPPY` | 三分 (3PT) | 核心伤停通用容灾: 双底线兜出无球三分 |
+| 39 | `FIST 15` | 挡拆选项 (P&R Option) | 核心伤停通用容灾: 简化基础挡拆 |
 | 40–49 | *(Empty)* | *(None)* | 保留空槽保持清爽 |
 
 ### 4.3 末段关键球槽（Endgame Slots 50–59，共 6 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 关键时刻决胜意图 |
 | :---: | :--- | :--- | :--- |
-| 50 | `ISO 1 FIST END` | 单打 | 关键时刻决胜球：假挡拆诱导换防后，乔丹/拉文一对一点名对手防守短板 |
-| 51 | `ISO 1 GO END` | 单打 | 终场推转换快速拉开一条龙强突生吃绝杀 |
-| 52 | `FIST 5 END` | 挡拆战术 | 终场最后一攻经典 1-5 高位挡拆决胜（鲍尔/乔丹+武切维奇） |
-| 53 | `PUNCH 32 FIST END` | 后卫背身单打 | 乔丹/德罗赞关键时刻腰位背打吸引包夹，分外线射手决杀 |
-| 54 | `HIGH 4 PINCH END` | 高位背身单打 | 武切维奇/帕威高位轴心发牌，防对手末段夹击破联防 |
-| 55 | `ISO 1 END` | 单打 | 极致极简清空一对一生吃绝杀（迈克尔·乔丹专属单打绝杀） |
+| 50 | `FIST 5 END` | 末段关键球 (Endgame) | Michael Jordan/Scottie Pippen 决胜时刻专属终结 |
+| 51 | `HIGH 4 PINCH END` | 末段关键球 (Endgame) | Michael Jordan/Scottie Pippen 决胜时刻专属终结 |
+| 52 | `ISO 1 END` | 末段关键球 (Endgame) | Michael Jordan/Scottie Pippen 决胜时刻专属终结 |
+| 53 | `ISO 1 FIST END` | 末段关键球 (Endgame) | Michael Jordan/Scottie Pippen 决胜时刻专属终结 |
+| 54 | `ISO 1 GO END` | 末段关键球 (Endgame) | Michael Jordan/Scottie Pippen 决胜时刻专属终结 |
+| 55 | `PUNCH 14 SLIP END` | 末段关键球 (Endgame) | Michael Jordan/Scottie Pippen 决胜时刻专属终结 |
 | 56–59 | *(Empty)* | *(None)* | 保留空槽 |
 
 ### 4.4 收藏快捷槽推荐（Favorite Slots 60–67，共 8 槽）
 > 建议在游戏中设为本队最高频的 8 条核心战术：
-1. `FIST 14 STS DOWN`（核心快捷战术）
-2. `FIST 15 POP`（核心快捷战术）
-3. `FIST 14 POP CNR`（核心快捷战术）
-4. `QUICK 12 STS`（核心快捷战术）
-5. `QUICK 12 ELEVATOR`（核心快捷战术）
-6. `GIVE 23 PISTOL`（核心快捷战术）
-7. `ISO 1 GO SIDE`（核心快捷战术）
-8. `PUNCH 24 SLICE`（核心快捷战术）
+1. `HIGH 21 UCLA TRI`（高位背身 (Post High)）
+2. `HIGH 24 BASE TRI`（单打 (Isolation)）
+3. `HIGH 24 TOP TRI`（高位背身 (Post High)）
+4. `HIGH 24 WING TRI`（高位背身 (Post High)）
+5. `HIGH 5 BASE TRI`（低位背身 (Post Low)）
+6. `PUNCH 3 IVERSON`（后卫背身 (Guard Post)）
+7. `PUNCH SPURS ZIP 2`（后卫背身 (Guard Post)）
+8. `QUICK "1-4" CURL`（中投 (Mid Range)）
 
 ---
 
@@ -174,16 +175,16 @@
 
 | 球员 | 位置 | PlayType 1 (主) | PlayType 2 (主) | PlayType 3 (辅) | PlayType 4 (辅) | Initiator | 战术纪律建议 |
 | :--- | :---: | :--- | :--- | :--- | :--- | :---: | :--- |
-| **Bruno Petrovic** | PG | `4 (P&R Handler)` | `1 (Isolation)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Michael Jordan** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Scottie Pippen** | SF | `1 (Isolation)` | `14 (3 PT)` | `7 (P&R Roll Man)` | `10 (Guard Post)` | `False` | `80`（主力轮换战术纪律） |
-| **Horace Grant** | PF | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
-| **Stacey King** | C | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
-| **Josh Giddey** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Joshua Primo** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Dennis Hopson** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Dusty Humphries** | SG | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
-| **Tre Jones** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
+| **Bruno Petrovic** | PG | `4 (P&R Handler)` | `1 (Isolation)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（角色球员严格执行战术） |
+| **Michael Jordan** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `12`（C1核心自由发挥） |
+| **Scottie Pippen** | SF | `1 (Isolation)` | `14 (3 PT)` | `7 (P&R Roll Man)` | `10 (Guard Post)` | `False` | `18`（C2创造核心自由发挥） |
+| **Horace Grant** | PF | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `82`（角色球员严格执行战术） |
+| **Stacey King** | C | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `82`（角色球员严格执行战术） |
+| **Josh Giddey** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `18`（持球创造者自由发挥） |
+| **Joshua Primo** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `88`（射手严格执行无球战术） |
+| **Dennis Hopson** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `88`（射手严格执行无球战术） |
+| **Dusty Humphries** | SG | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `88`（射手严格执行无球战术） |
+| **Tre Jones** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `18`（持球创造者自由发挥） |
 
 ---
 

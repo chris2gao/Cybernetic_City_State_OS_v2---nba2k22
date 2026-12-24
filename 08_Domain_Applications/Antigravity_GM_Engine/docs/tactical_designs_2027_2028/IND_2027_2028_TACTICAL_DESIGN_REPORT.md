@@ -21,18 +21,19 @@
 * **主要轮换席深度 (Key Rotation)**：包含 Vern Fleming, Ayrton Viana, Kelly Oubre Jr., Aaron Nesmith, Chuck Person 等核心功能球员。
 
 ### 1.2 建队思路定调
-* **主建队路线**：**【Tyrese Haliburton 极速挡拆推进 + 外线炮台群七秒抢投】**。
+* **赢球哲学原型 (`Archetype`)**：`ALPHA_PNR_ENGINE`
+* **主建队路线**：**【持球大核五外挡拆】围绕 Tyrese Haliburton 顶级持球挡拆发动 5-Out / Horns / Short / Slip 阅读，带动外线炮台与顺下吃饼**。
 * **教练战术体系建议**：
-  - **PreferredSystem / ActiveSystem**：`Seven Seconds`
-  - **进攻重点 POE 1–3**：`Pick & Roll Offense (挡拆进攻)` → `Space The Floor (拉开空间投射)` → `Play Through Star (围绕巨头核心发起)`
-  - **Freelance 1–4 优先级**：`21 (PACE)` / `5 (FOUR_OUT)` → `16 (WARRIORS)` → `18 (FLOW)` → `24 (SEVEN_SECONDS)`
-  - **教练节奏与战术倾向**：`RunPlayTendency: 75`（战术纪律严明且防僵化），`Tempo: 55–60`。
+  - **PreferredSystem / ActiveSystem**：`Pace & Space`
+  - **模拟侧重进攻重点 (`POE_Offense`)**：`POE_Offense = 4` — **Pick & Roll Offense (挡拆进攻)** | `POE_Offense_3 = 12 (Limit Transition 极速退防)`
+  - **Freelance 1–4 优先级**：`21 (PACE) → 5 (FOUR_OUT) → 24 (SEVEN_SECONDS) → 16 (WARRIORS)`
+  - **教练节奏与战术倾向**：`RunPlayTendency: 75`（甜蜜点 `[70, 76]`），`Tempo: 60–68`，`BenchDepth: 9 / BenchUtilization: 60`。
 
 ### 1.3 有效三分空间指数评估 (Effective Spacing Score Gate)
 * **首发五人射手结构**：首发阵容中共有 **4/5** 名有效三分射手（3PT 能力值 ≥ 78）。
 * **战术配比空间指数**：
-  - 战术手册中三分战术 (Cat 12) + 挡拆外弹三分 (Cat 4) 数量：**16 / 44**。
-  - 占比得分：**36.4%**（按原生目录核算）。
+  - 战术手册中三分战术 (Cat 12) + 挡拆外弹三分 (Cat 4) 数量：**15 / 38**。
+  - 占比得分：**39.5%**（按原生目录核算）。
 * **空间门禁结论**：**【有效三分空间指数门禁: PASS 达标】**。
 
 ---
@@ -94,87 +95,77 @@
 ## 4. 68 槽战术手册终极装填清单
 
 > 全部战术名称 100% 精确对齐实机可用目录 `native_plays_complete_catalog_v1.json`。  
-> **容量结构**：常规主力槽（0–27）+ 替补槽（30–39）共 **44 条 UI 可见主战术**；末段槽 10 条；空槽保持为 0。
+> **容量结构**：常规主力槽（0–27）+ 替补槽（30–39）共 **38 条 UI 可见主战术**；末段槽 6 条；空槽保持为 0。
 
-### 4.1 常规主力槽（Regular Slots 0–29，共 27 槽占用）
+### 4.1 常规主力槽（Regular Slots 0–29，共 28 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 0 | `FIST 15 5OUT SPREAD` | 挡拆外弹三分 | Tyrese Haliburton/Rik Smits 主力体系联动执行 |
-| 1 | `'00 PUNCH 15` | 背身单打 | Tyrese Haliburton/Rik Smits 主力体系联动执行 |
-| 2 | `'04 PUNCH 14 SPREAD` | 背身单打 | Tyrese Haliburton/Rik Smits 主力体系联动执行 |
-| 3 | `'06 PUNCH 15 FIST` | 背身单打 | Tyrese Haliburton/Rik Smits 主力体系联动执行 |
-| 4 | `CUT 2 DIVE 4 OUT` | 切入 | Tyrese Haliburton/Rik Smits 主力体系联动执行 |
-| 5 | `FIST 15 POP` | 挡拆外弹三分 | Tyrese Haliburton/Rik Smits 主力体系联动执行 |
-| 6 | `FIST 14 POP CNR` | 挡拆外弹三分 | Tyrese Haliburton/Rik Smits 主力体系联动执行 |
-| 7 | `FIST 5 SHORT 4 CNR` | 挡拆战术选项 | Tyrese Haliburton/Rik Smits 主力体系联动执行 |
-| 8 | `FIST 14 HORNS FLAT` | 挡拆外弹三分 | Tyrese Haliburton/Rik Smits 主力体系联动执行 |
-| 9 | `FIST 14 STS DOWN` | 挡拆战术选项 | Tyrese Haliburton/Rik Smits 主力体系联动执行 |
-| 10 | `FIST 5OUT 4` | 挡拆战术选项 | Tyrese Haliburton/Pascal Siakam 核心持球与空间终结配合 |
-| 11 | `FIST 15 SLIP` | 挡拆战术 | Tyrese Haliburton/Pascal Siakam 核心持球与空间终结配合 |
-| 12 | `CUT 15 SLIP` | 挡拆战术 | Tyrese Haliburton/Pascal Siakam 核心持球与空间终结配合 |
-| 13 | `FIST 15 GIVE` | 挡拆战术 | Tyrese Haliburton/Pascal Siakam 核心持球与空间终结配合 |
-| 14 | `FIST 14 SIDE STS` | 挡拆外弹三分 | Tyrese Haliburton/Pascal Siakam 核心持球与空间终结配合 |
-| 15 | `FLOPPY` | 三分 | Tyrese Haliburton/Pascal Siakam 核心持球与空间终结配合 |
-| 16 | `QUICK 12 HAMMER` | 三分 | Tyrese Haliburton/Pascal Siakam 核心持球与空间终结配合 |
-| 17 | `QUICK 12 FLARE` | 三分 | Tyrese Haliburton/Pascal Siakam 核心持球与空间终结配合 |
-| 18 | `QUICK 12 STS` | 三分 | Tyrese Haliburton/Pascal Siakam 核心持球与空间终结配合 |
-| 19 | `QUICK 3 RIP 5OUT` | 三分 | Tyrese Haliburton/Pascal Siakam 核心持球与空间终结配合 |
-| 20 | `GIVE 52 5OUT` | 手递手 | Pascal Siakam 与外线射手群阵地战术 |
-| 21 | `GIVE 42 HORNS FIST` | 手递手 | Pascal Siakam 与外线射手群阵地战术 |
-| 22 | `GIVE 53 FIST JOKER` | 手递手 | Pascal Siakam 与外线射手群阵地战术 |
-| 23 | `CUT 15 HORNS ALLEY` | 切入 | Pascal Siakam 与外线射手群阵地战术 |
-| 24 | `FIST 1 POP` | 挡拆外弹三分 | Pascal Siakam 与外线射手群阵地战术 |
-| 25 | `QUICK 12 ELEVATOR` | 三分 | Pascal Siakam 与外线射手群阵地战术 |
-| 26 | `QUICK 13 FLARE` | 三分 | Pascal Siakam 与外线射手群阵地战术 |
+| 0 | `FIST 51 5OUT STS` | 挡拆选项 (P&R Option) | Tyrese Haliburton 持球大核五外挡拆多分支阅读 |
+| 1 | `FIST 45 CNR 5OUT` | 挡拆选项 (P&R Option) | Tyrese Haliburton 持球大核五外挡拆多分支阅读 |
+| 2 | `FIST 5OUT 4` | 挡拆选项 (P&R Option) | Tyrese Haliburton 持球大核五外挡拆多分支阅读 |
+| 3 | `FIST "1-4" SHORT` | 挡拆选项 (P&R Option) | Tyrese Haliburton 持球大核五外挡拆多分支阅读 |
+| 4 | `FIST 14 STS DOWN` | 挡拆选项 (P&R Option) | Tyrese Haliburton 持球大核五外挡拆多分支阅读 |
+| 5 | `FIST 25 SLIP 5OUT` | 挡拆 (Pick & Roll) | Tyrese Haliburton+Rik Smits 顺下吃饼/滑切 |
+| 6 | `FIST 25 5OUT` | 挡拆 (Pick & Roll) | Tyrese Haliburton+Rik Smits 顺下吃饼/滑切 |
+| 7 | `FIST 25 5OUT DOWN` | 挡拆 (Pick & Roll) | Tyrese Haliburton+Rik Smits 顺下吃饼/滑切 |
+| 8 | `FIST 15 5OUT SPREAD` | 外弹三分 (Pick & Fade 3PT) | 外弹三分拉开五外突破跑道 |
+| 9 | `FIST 5OUT 11` | 外弹三分 (Pick & Fade 3PT) | 外弹三分拉开五外突破跑道 |
+| 10 | `FIST 5OUT 5` | 外弹三分 (Pick & Fade 3PT) | 外弹三分拉开五外突破跑道 |
+| 11 | `FIST 1 POP` | 外弹三分 (Pick & Fade 3PT) | 外弹三分拉开五外突破跑道 |
+| 12 | `FIST 12 GET` | 外弹三分 (Pick & Fade 3PT) | 外弹三分拉开五外突破跑道 |
+| 13 | `FIST 12 POP` | 外弹三分 (Pick & Fade 3PT) | 外弹三分拉开五外突破跑道 |
+| 14 | `ISO 5OUT` | 单打 (Isolation) | Tyrese Haliburton 清空单侧硬解 |
+| 15 | `ISO 5OUT 2` | 单打 (Isolation) | Tyrese Haliburton 清空单侧硬解 |
+| 16 | `ISO 5OUT 3` | 单打 (Isolation) | Tyrese Haliburton 清空单侧硬解 |
+| 17 | `GIVE 51 5OUT` | 手递手 (Handoff) | 手递手换防点名 |
+| 18 | `GIVE 52 5OUT` | 手递手 (Handoff) | 手递手换防点名 |
+| 19 | `GIVE 5OUT` | 手递手 (Handoff) | 手递手换防点名 |
+| 20 | `QUICK 5OUT FLOPPY` | 三分 (3PT) | 底角与侧翼三分接应核心分球 |
+| 21 | `FIST 21 FLARE` | 三分 (3PT) | 底角与侧翼三分接应核心分球 |
+| 22 | `FLOPPY` | 三分 (3PT) | 底角与侧翼三分接应核心分球 |
+| 23 | `QUICK 12 FLARE` | 三分 (3PT) | 底角与侧翼三分接应核心分球 |
+| 24 | `QUICK 12 HAMMER` | 三分 (3PT) | 底角与侧翼三分接应核心分球 |
+| 25 | `QUICK 12 HAMMER SNAP` | 三分 (3PT) | 底角与侧翼三分接应核心分球 |
+| 26 | `QUICK 13 FLARE` | 三分 (3PT) | 底角与侧翼三分接应核心分球 |
+| 27 | `QUICK 13 HORNS FLARE 2` | 三分 (3PT) | 底角与侧翼三分接应核心分球 |
 | 28–29 | *(Empty)* | *(None)* | 保留空槽保持清爽 |
 
-### 4.2 替补与衔接段槽（Bench Slots 30–49，共 17 槽占用）
+### 4.2 替补与衔接段槽（Bench Slots 30–49，共 10 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 30 | `FIST 15` | 挡拆战术选项 | Vern Fleming 领衔替补阵容衔接段战术 |
-| 32 | `FIST 4 OUT SHORT` | 挡拆外弹三分 | Vern Fleming 领衔替补阵容衔接段战术 |
-| 33 | `FIST 15 POP` | 挡拆外弹三分 | Vern Fleming 领衔替补阵容衔接段战术 |
-| 34 | `FIST 15 DOWN SPREAD` | 挡拆战术 | Vern Fleming 领衔替补阵容衔接段战术 |
-| 35 | `FIST 14 POP` | 挡拆外弹中投 | Vern Fleming 领衔替补阵容衔接段战术 |
-| 36 | `CUT 5 OUT` | 切入 | 【全队通用容灾】五外无球后门空切，核心伤停时保底稳定袭筐 |
-| 37 | `21 DELAY GIVE` | 手递手 | 【全队通用容灾】弧顶延迟发牌手递手，避免陷入停球盲目单打 |
-| 38 | `FLOPPY` | 三分 | 【全队通用容灾】经典双底线掩护射手兜出，高容错制造空位三分 |
-| 39 | `FIST 15` | 挡拆战术选项 | 【全队通用容灾】基础高位 1-5 挡拆多选项，全员可用破僵局 |
-| 40 | `GIVE 53 FIST` | 手递手 | Vern Fleming 领衔替补阵容衔接段战术 |
-| 41 | `GIVE 51 5OUT` | 手递手 | Vern Fleming 领衔替补阵容衔接段战术 |
-| 42 | `GIVE 35 ELBOW PITCH` | 手递手 | Vern Fleming 领衔替补阵容衔接段战术 |
-| 43 | `HIGH 5OUT` | 高位背身单打 | Vern Fleming 领衔替补阵容衔接段战术 |
-| 44 | `PUNCH 3 HAMMER` | 后卫背身单打 | Vern Fleming 领衔替补阵容衔接段战术 |
-| 47 | `QUICK 13 CURL` | 中投 | Vern Fleming 领衔替补阵容衔接段战术 |
-| 48 | `CUT 2 DIVE 4 OUT` | 切入 | Vern Fleming 领衔替补阵容衔接段战术 |
-| 49 | `CUT 14 ALLEY` | 切入 | Vern Fleming 领衔替补阵容衔接段战术 |
+| 30 | `GIVE 5OUT 2` | 手递手 (Handoff) | Vern Fleming 替补手递手简单发起 |
+| 31 | `GIVE 5OUT 3` | 手递手 (Handoff) | Vern Fleming 替补手递手简单发起 |
+| 32 | `GIVE 5OUT 4` | 手递手 (Handoff) | Vern Fleming 替补手递手简单发起 |
+| 33 | `GIVE 5OUT 5` | 手递手 (Handoff) | Vern Fleming 替补手递手简单发起 |
+| 34 | `GIVE 5OUT 6` | 手递手 (Handoff) | Vern Fleming 替补手递手简单发起 |
+| 35 | `GIVE 5OUT 7` | 手递手 (Handoff) | Vern Fleming 替补手递手简单发起 |
+| 36 | `CUT 5 OUT` | 切入 (Cutter) | 核心伤停通用容灾: 无球空切兜底 |
+| 37 | `21 DELAY GIVE` | 手递手 (Handoff) | 核心伤停通用容灾: 拖车手递手发起 |
+| 38 | `FLOPPY` | 三分 (3PT) | 核心伤停通用容灾: 双底线兜出无球三分 |
+| 39 | `FIST 15` | 挡拆选项 (P&R Option) | 核心伤停通用容灾: 简化基础挡拆 |
 | 40–49 | *(Empty)* | *(None)* | 保留空槽保持清爽 |
 
-### 4.3 末段关键球槽（Endgame Slots 50–59，共 10 槽占用）
+### 4.3 末段关键球槽（Endgame Slots 50–59，共 6 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 关键时刻决胜意图 |
 | :---: | :--- | :--- | :--- |
-| 50 | `ISO 1 FIST END` | 单打 | 哈利伯顿关键球：先假挡拆换防后单打 |
-| 51 | `ISO 1 GO END` | 单打 | 哈利伯顿：高速清空单挑强吃 |
-| 52 | `5OUT BIG TOP ISO 4` | 单打 | 西亚卡姆：五外点名对方最弱防守人 |
-| 53 | `FIST 5 END` | 挡拆战术 | 最后回合经典 1-5 高位挡拆 |
-| 54 | `FIST 5 SHORT 4 CNR` | 挡拆战术选项 | 抗末段上线包夹：短顺下 4v3 分底角 |
-| 55 | `FIST 15 SLIP` | 挡拆战术 | 抗末段无限换防：假掩护直接滑切绝杀 |
-| 56 | `PUNCH 32 FIST END` | 后卫背身单打 | 狄龙/西卡错位背身+转挡拆 |
-| 57 | `HIGH 4 PINCH END` | 高位背身单打 | 西卡高位轴心发牌防包夹 |
-| 58 | `QUICK LAST SECOND "3"` | 最后时刻绝杀 | 最后几秒直接制造三分绝杀机会 |
-| 59 | `QUICK ".2" BASE 3 "3"` | 最后时刻绝杀 | 0.2 秒底线发球接球直接三分绝杀 |
+| 50 | `FIST 5 END` | 末段关键球 (Endgame) | Tyrese Haliburton/Pascal Siakam 决胜时刻专属终结 |
+| 51 | `HIGH 4 PINCH END` | 末段关键球 (Endgame) | Tyrese Haliburton/Pascal Siakam 决胜时刻专属终结 |
+| 52 | `ISO 1 END` | 末段关键球 (Endgame) | Tyrese Haliburton/Pascal Siakam 决胜时刻专属终结 |
+| 53 | `ISO 1 FIST END` | 末段关键球 (Endgame) | Tyrese Haliburton/Pascal Siakam 决胜时刻专属终结 |
+| 54 | `ISO 1 GO END` | 末段关键球 (Endgame) | Tyrese Haliburton/Pascal Siakam 决胜时刻专属终结 |
+| 55 | `PUNCH 14 SLIP END` | 末段关键球 (Endgame) | Tyrese Haliburton/Pascal Siakam 决胜时刻专属终结 |
 | 56–59 | *(Empty)* | *(None)* | 保留空槽 |
 
 ### 4.4 收藏快捷槽推荐（Favorite Slots 60–67，共 8 槽）
 > 建议在游戏中设为本队最高频的 8 条核心战术：
-1. `FIST 15 POP`（核心快捷战术）
-2. `FIST 14 POP CNR`（核心快捷战术）
-3. `FIST 5 SHORT 4 CNR`（核心快捷战术）
-4. `FIST 14 HORNS FLAT`（核心快捷战术）
-5. `FIST 14 STS DOWN`（核心快捷战术）
-6. `FIST 5OUT 4`（核心快捷战术）
-7. `FIST 15 SLIP`（核心快捷战术）
-8. `CUT 15 SLIP`（核心快捷战术）
+1. `FIST 51 5OUT STS`（挡拆选项 (P&R Option)）
+2. `FIST 45 CNR 5OUT`（挡拆选项 (P&R Option)）
+3. `FIST 5OUT 4`（挡拆选项 (P&R Option)）
+4. `FIST "1-4" SHORT`（挡拆选项 (P&R Option)）
+5. `FIST 14 STS DOWN`（挡拆选项 (P&R Option)）
+6. `FIST 25 SLIP 5OUT`（挡拆 (Pick & Roll)）
+7. `FIST 25 5OUT`（挡拆 (Pick & Roll)）
+8. `FIST 25 5OUT DOWN`（挡拆 (Pick & Roll)）
 
 ---
 
@@ -184,16 +175,16 @@
 
 | 球员 | 位置 | PlayType 1 (主) | PlayType 2 (主) | PlayType 3 (辅) | PlayType 4 (辅) | Initiator | 战术纪律建议 |
 | :--- | :---: | :--- | :--- | :--- | :--- | :---: | :--- |
-| **Tyrese Haliburton** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Reggie Miller** | SG | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
-| **Detlef Schrempf** | SF | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
-| **Pascal Siakam** | PF | `8 (Post Low)` | `14 (3 PT)` | `13 (Handoff Pass)` | `4 (P&R Handler)` | `True` | `88`（主力轮换战术纪律） |
-| **Rik Smits** | C | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
-| **Vern Fleming** | PG | `4 (P&R Handler)` | `1 (Isolation)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Ayrton Viana** | PG | `4 (P&R Handler)` | `1 (Isolation)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Kelly Oubre Jr.** | SF | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
-| **Aaron Nesmith** | SF | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
-| **Chuck Person** | SF | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
+| **Tyrese Haliburton** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `12`（C1核心自由发挥） |
+| **Reggie Miller** | SG | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `0 (None)` | `False` | `88`（射手严格执行无球战术） |
+| **Detlef Schrempf** | SF | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `88`（射手严格执行无球战术） |
+| **Pascal Siakam** | PF | `8 (Post Low)` | `14 (3 PT)` | `13 (Handoff Pass)` | `4 (P&R Handler)` | `True` | `18`（C2创造核心自由发挥） |
+| **Rik Smits** | C | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `82`（角色球员严格执行战术） |
+| **Vern Fleming** | PG | `4 (P&R Handler)` | `1 (Isolation)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `18`（持球创造者自由发挥） |
+| **Ayrton Viana** | PG | `4 (P&R Handler)` | `1 (Isolation)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（角色球员严格执行战术） |
+| **Kelly Oubre Jr.** | SF | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `88`（射手严格执行无球战术） |
+| **Aaron Nesmith** | SF | `14 (3 PT)` | `11 (Cutter)` | `4 (P&R Handler)` | `0 (None)` | `False` | `88`（射手严格执行无球战术） |
+| **Chuck Person** | SF | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `0 (None)` | `False` | `88`（射手严格执行无球战术） |
 
 ---
 

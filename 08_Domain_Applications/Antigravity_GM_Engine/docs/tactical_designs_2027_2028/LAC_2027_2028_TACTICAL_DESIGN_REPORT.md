@@ -21,18 +21,19 @@
 * **主要轮换席深度 (Key Rotation)**：包含 Marshall Davis, Winston Garland, Isaiah Stewart, Chris Childs, Isaiah Jackson 等核心功能球员。
 
 ### 1.2 建队思路定调
-* **主建队路线**：**【卡椒+哈登三核挡拆单挑与错位点名流】**。
+* **赢球哲学原型 (`Archetype`)**：`DUAL_STAR_INSIDE_OUT`
+* **主建队路线**：**【双核内外联动】Darius Garland 外线持球牵制 + Benoit Benjamin 内线高低位终结，挡拆短顺下与错位单打双轴驱动**。
 * **教练战术体系建议**：
   - **PreferredSystem / ActiveSystem**：`Perimeter Centric`
-  - **进攻重点 POE 1–3**：`Pick & Roll Offense (挡拆进攻)` → `Space The Floor (拉开空间投射)` → `Play Through Star (围绕巨头核心发起)`
-  - **Freelance 1–4 优先级**：`21 (PACE)` / `5 (FOUR_OUT)` → `16 (WARRIORS)` → `18 (FLOW)` → `24 (SEVEN_SECONDS)`
-  - **教练节奏与战术倾向**：`RunPlayTendency: 75`（战术纪律严明且防僵化），`Tempo: 55–60`。
+  - **模拟侧重进攻重点 (`POE_Offense`)**：`POE_Offense = 4` — **Pick & Roll Offense (挡拆进攻)** | `POE_Offense_3 = 12 (Limit Transition 极速退防)`
+  - **Freelance 1–4 优先级**：`21 (PACE) → 5 (FOUR_OUT) → 16 (WARRIORS) → 18 (FLOW)`
+  - **教练节奏与战术倾向**：`RunPlayTendency: 75`（甜蜜点 `[70, 76]`），`Tempo: 56–64`，`BenchDepth: 9 / BenchUtilization: 60`。
 
 ### 1.3 有效三分空间指数评估 (Effective Spacing Score Gate)
 * **首发五人射手结构**：首发阵容中共有 **1/5** 名有效三分射手（3PT 能力值 ≥ 78）。
 * **战术配比空间指数**：
-  - 战术手册中三分战术 (Cat 12) + 挡拆外弹三分 (Cat 4) 数量：**16 / 39**。
-  - 占比得分：**41.0%**（按原生目录核算）。
+  - 战术手册中三分战术 (Cat 12) + 挡拆外弹三分 (Cat 4) 数量：**14 / 38**。
+  - 占比得分：**36.8%**（按原生目录核算）。
 * **空间门禁结论**：**【有效三分空间指数门禁: PASS 达标】**。
 
 ---
@@ -94,78 +95,77 @@
 ## 4. 68 槽战术手册终极装填清单
 
 > 全部战术名称 100% 精确对齐实机可用目录 `native_plays_complete_catalog_v1.json`。  
-> **容量结构**：常规主力槽（0–27）+ 替补槽（30–39）共 **39 条 UI 可见主战术**；末段槽 6 条；空槽保持为 0。
+> **容量结构**：常规主力槽（0–27）+ 替补槽（30–39）共 **38 条 UI 可见主战术**；末段槽 6 条；空槽保持为 0。
 
 ### 4.1 常规主力槽（Regular Slots 0–29，共 28 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 0 | `'06 ISO 2 SIDE` | 单打 | Darius Garland/Benoit Benjamin 主力体系联动执行 |
-| 1 | `'08 ISO 3 FIST` | 单打 | Darius Garland/Benoit Benjamin 主力体系联动执行 |
-| 2 | `FIST 14 STS DOWN` | 挡拆战术选项 | Darius Garland/Benoit Benjamin 主力体系联动执行 |
-| 3 | `FIST 5 SHORT 4 CNR` | 挡拆战术选项 | Darius Garland/Benoit Benjamin 主力体系联动执行 |
-| 4 | `FIST 5OUT 4` | 挡拆战术选项 | Darius Garland/Benoit Benjamin 主力体系联动执行 |
-| 5 | `FIST 14 SERIES 6` | 挡拆战术选项 | Darius Garland/Benoit Benjamin 主力体系联动执行 |
-| 6 | `FIST 15` | 挡拆战术选项 | Darius Garland/Benoit Benjamin 主力体系联动执行 |
-| 7 | `FIST 14 POP CNR` | 挡拆外弹三分 | Darius Garland/Benoit Benjamin 主力体系联动执行 |
-| 8 | `FIST 14 HORNS FLAT` | 挡拆外弹三分 | Darius Garland/Benoit Benjamin 主力体系联动执行 |
-| 9 | `FIST 14 SIDE STS` | 挡拆外弹三分 | Darius Garland/Benoit Benjamin 主力体系联动执行 |
-| 10 | `FIST 15 5OUT SPREAD` | 挡拆外弹三分 | Darius Garland/Benoit Benjamin 核心持球与空间终结配合 |
-| 11 | `FIST 15 POP` | 挡拆外弹三分 | Darius Garland/Benoit Benjamin 核心持球与空间终结配合 |
-| 12 | `FIST 15 SLIP` | 挡拆战术 | Darius Garland/Benoit Benjamin 核心持球与空间终结配合 |
-| 13 | `CUT 15 SLIP` | 挡拆战术 | Darius Garland/Benoit Benjamin 核心持球与空间终结配合 |
-| 14 | `FIST 15 DOWN SPREAD` | 挡拆战术 | Darius Garland/Benoit Benjamin 核心持球与空间终结配合 |
-| 15 | `FIST 15 GIVE HORNS` | 挡拆战术 | Darius Garland/Benoit Benjamin 核心持球与空间终结配合 |
-| 16 | `QUICK 12 STS` | 三分 | Darius Garland/Benoit Benjamin 核心持球与空间终结配合 |
-| 17 | `QUICK 12 HAMMER` | 三分 | Darius Garland/Benoit Benjamin 核心持球与空间终结配合 |
-| 18 | `QUICK 12 FLARE` | 三分 | Darius Garland/Benoit Benjamin 核心持球与空间终结配合 |
-| 19 | `QUICK 12 ELEVATOR` | 三分 | Darius Garland/Benoit Benjamin 核心持球与空间终结配合 |
-| 20 | `FLOPPY` | 三分 | Benoit Benjamin 与外线射手群阵地战术 |
-| 21 | `QUICK 14 HAMMER` | 三分 | Benoit Benjamin 与外线射手群阵地战术 |
-| 22 | `GIVE 23 PISTOL` | 手递手 | Benoit Benjamin 与外线射手群阵地战术 |
-| 23 | `GIVE 42 HORNS FIST` | 手递手 | Benoit Benjamin 与外线射手群阵地战术 |
-| 24 | `GIVE 12 FLIP` | 手递手 | Benoit Benjamin 与外线射手群阵地战术 |
-| 25 | `CUT 15 HORNS ALLEY` | 切入 | Benoit Benjamin 与外线射手群阵地战术 |
-| 26 | `CUT 2 ALLEY` | 切入 | Benoit Benjamin 与外线射手群阵地战术 |
-| 27 | `CUT 15 RETURN ALLEY` | 切入 | Benoit Benjamin 与外线射手群阵地战术 |
+| 0 | `FIST 45 CNR 5OUT` | 挡拆选项 (P&R Option) | Darius Garland+Benoit Benjamin 双核高位挡拆多选项 |
+| 1 | `FIST 51 5OUT STS` | 挡拆选项 (P&R Option) | Darius Garland+Benoit Benjamin 双核高位挡拆多选项 |
+| 2 | `FIST 5OUT 4` | 挡拆选项 (P&R Option) | Darius Garland+Benoit Benjamin 双核高位挡拆多选项 |
+| 3 | `FIST "1-4" SHORT` | 挡拆选项 (P&R Option) | Darius Garland+Benoit Benjamin 双核高位挡拆多选项 |
+| 4 | `FIST 4 SHORT` | 挡拆选项 (P&R Option) | Darius Garland+Benoit Benjamin 双核高位挡拆多选项 |
+| 5 | `FIST 25 SLIP 5OUT` | 挡拆 (Pick & Roll) | Benoit Benjamin 顺下吃饼/假掩护滑切 |
+| 6 | `CUT 15 SLIP` | 挡拆 (Pick & Roll) | Benoit Benjamin 顺下吃饼/假掩护滑切 |
+| 7 | `FIST 15 SLIP` | 挡拆 (Pick & Roll) | Benoit Benjamin 顺下吃饼/假掩护滑切 |
+| 8 | `FIST 21 SLIP` | 挡拆 (Pick & Roll) | Benoit Benjamin 顺下吃饼/假掩护滑切 |
+| 9 | `FIST 15 5OUT SPREAD` | 外弹三分 (Pick & Fade 3PT) | 外弹三分拉开禁区双核空间 |
+| 10 | `FIST 5OUT 11` | 外弹三分 (Pick & Fade 3PT) | 外弹三分拉开禁区双核空间 |
+| 11 | `FIST 5OUT 5` | 外弹三分 (Pick & Fade 3PT) | 外弹三分拉开禁区双核空间 |
+| 12 | `FIST 1 POP` | 外弹三分 (Pick & Fade 3PT) | 外弹三分拉开禁区双核空间 |
+| 13 | `HIGH 5OUT` | 高位背身 (Post High) | Benoit Benjamin 低位/高位背身单打牵制 |
+| 14 | `PUNCH 5OUT` | 低位背身 (Post Low) | Benoit Benjamin 低位/高位背身单打牵制 |
+| 15 | `PUNCH 5OUT 2` | 低位背身 (Post Low) | Benoit Benjamin 低位/高位背身单打牵制 |
+| 16 | `PUNCH 5OUT 3` | 低位背身 (Post Low) | Benoit Benjamin 低位/高位背身单打牵制 |
+| 17 | `GIVE 51 5OUT` | 手递手 (Handoff) | 双核手递手无缝交接发起 |
+| 18 | `GIVE 52 5OUT` | 手递手 (Handoff) | 双核手递手无缝交接发起 |
+| 19 | `QUICK 5OUT` | 三分 (3PT) | 空间指数门禁保障 (>=35%) |
+| 20 | `QUICK 3 RIP 5OUT` | 三分 (3PT) | 空间指数门禁保障 (>=35%) |
+| 21 | `QUICK 4 STS FLARE` | 三分 (3PT) | 弱侧射手群接应双核分球 |
+| 22 | `QUICK 5OUT FLOPPY` | 三分 (3PT) | 弱侧射手群接应双核分球 |
+| 23 | `FIST 21 FLARE` | 三分 (3PT) | 弱侧射手群接应双核分球 |
+| 24 | `FLOPPY` | 三分 (3PT) | 弱侧射手群接应双核分球 |
+| 25 | `QUICK 12 FIST STS` | 三分 (3PT) | 弱侧射手群接应双核分球 |
+| 26 | `QUICK 12 FLARE` | 三分 (3PT) | 弱侧射手群接应双核分球 |
+| 27 | `QUICK 12 HAMMER` | 三分 (3PT) | 弱侧射手群接应双核分球 |
 | 28–29 | *(Empty)* | *(None)* | 保留空槽保持清爽 |
 
-### 4.2 替补与衔接段槽（Bench Slots 30–49，共 11 槽占用）
+### 4.2 替补与衔接段槽（Bench Slots 30–49，共 10 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 30 | `FIST 1 POP` | 挡拆外弹三分 | Marshall Davis 领衔替补阵容衔接段战术 |
-| 31 | `FIST 14 DOWN` | 挡拆战术 | Marshall Davis 领衔替补阵容衔接段战术 |
-| 32 | `QUICK 12 DOWN ELEVATOR` | 三分 | Marshall Davis 领衔替补阵容衔接段战术 |
-| 33 | `QUICK 13 FLARE` | 三分 | Marshall Davis 领衔替补阵容衔接段战术 |
-| 34 | `QUICK 12 PINDOWN` | 三分 | Marshall Davis 领衔替补阵容衔接段战术 |
-| 35 | `GIVE 53 FIST` | 手递手 | Marshall Davis 领衔替补阵容衔接段战术 |
-| 36 | `CUT 5 OUT` | 切入 | 【全队通用容灾】五外无球后门空切，核心伤停时保底稳定袭筐 |
-| 37 | `21 DELAY GIVE` | 手递手 | 【全队通用容灾】弧顶延迟发牌手递手，避免陷入停球盲目单打 |
-| 38 | `FLOPPY` | 三分 | 【全队通用容灾】经典双底线掩护射手兜出，高容错制造空位三分 |
-| 39 | `FIST 15` | 挡拆战术选项 | 【全队通用容灾】基础高位 1-5 挡拆多选项，全员可用破僵局 |
-| 40 | `QUICK 13 CURL` | 中投 | Marshall Davis 领衔替补阵容衔接段战术 |
+| 30 | `GIVE 5OUT 3` | 手递手 (Handoff) | Marshall Davis 替补手递手简单发起 |
+| 31 | `GIVE 5OUT 4` | 手递手 (Handoff) | Marshall Davis 替补手递手简单发起 |
+| 32 | `GIVE 5OUT 5` | 手递手 (Handoff) | Marshall Davis 替补手递手简单发起 |
+| 33 | `GIVE 5OUT 6` | 手递手 (Handoff) | Marshall Davis 替补手递手简单发起 |
+| 34 | `GIVE 5OUT 7` | 手递手 (Handoff) | Marshall Davis 替补手递手简单发起 |
+| 35 | `GIVE 5OUT 8` | 手递手 (Handoff) | Marshall Davis 替补手递手简单发起 |
+| 36 | `CUT 5 OUT` | 切入 (Cutter) | 核心伤停通用容灾: 无球空切兜底 |
+| 37 | `21 DELAY GIVE` | 手递手 (Handoff) | 核心伤停通用容灾: 拖车手递手发起 |
+| 38 | `FLOPPY` | 三分 (3PT) | 核心伤停通用容灾: 双底线兜出无球三分 |
+| 39 | `FIST 15` | 挡拆选项 (P&R Option) | 核心伤停通用容灾: 简化基础挡拆 |
 | 40–49 | *(Empty)* | *(None)* | 保留空槽保持清爽 |
 
 ### 4.3 末段关键球槽（Endgame Slots 50–59，共 6 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 关键时刻决胜意图 |
 | :---: | :--- | :--- | :--- |
-| 50 | `ISO 1 FIST END` | 单打 | 决胜时刻假挡拆诱导换防，卡椒单挑对位防守弱点 |
-| 51 | `ISO 1 GO END` | 单打 | 终场威少/卡椒高速清空强突一条龙 |
-| 52 | `ISO 1 END` | 单打 | 极致五外拉开，莱昂纳德弧顶单打绝杀中投 |
-| 53 | `FIST 5 END` | 挡拆战术 | 终场最后一攻经典 1-5 号位高位挡拆决胜 |
-| 54 | `PUNCH 32 FIST END` | 后卫背身单打 | 终场卡椒错位背打吸引夹击，分外线绝杀三分 |
-| 55 | `HIGH 4 PINCH END` | 高位背身单打 | 巴图姆/莱昂纳德高位轴心发牌破末段夹击 |
+| 50 | `FIST 5 END` | 末段关键球 (Endgame) | Darius Garland/Benoit Benjamin 决胜时刻专属终结 |
+| 51 | `HIGH 4 PINCH END` | 末段关键球 (Endgame) | Darius Garland/Benoit Benjamin 决胜时刻专属终结 |
+| 52 | `ISO 1 END` | 末段关键球 (Endgame) | Darius Garland/Benoit Benjamin 决胜时刻专属终结 |
+| 53 | `ISO 1 FIST END` | 末段关键球 (Endgame) | Darius Garland/Benoit Benjamin 决胜时刻专属终结 |
+| 54 | `ISO 1 GO END` | 末段关键球 (Endgame) | Darius Garland/Benoit Benjamin 决胜时刻专属终结 |
+| 55 | `PUNCH 14 SLIP END` | 末段关键球 (Endgame) | Darius Garland/Benoit Benjamin 决胜时刻专属终结 |
 | 56–59 | *(Empty)* | *(None)* | 保留空槽 |
 
 ### 4.4 收藏快捷槽推荐（Favorite Slots 60–67，共 8 槽）
 > 建议在游戏中设为本队最高频的 8 条核心战术：
-1. `FIST 14 STS DOWN`（核心快捷战术）
-2. `FIST 14 POP CNR`（核心快捷战术）
-3. `FIST 15 5OUT SPREAD`（核心快捷战术）
-4. `FIST 15 SLIP`（核心快捷战术）
-5. `QUICK 12 STS`（核心快捷战术）
-6. `QUICK 12 ELEVATOR`（核心快捷战术）
-7. `GIVE 23 PISTOL`（核心快捷战术）
-8. `ISO 5OUT 3`（核心快捷战术）
+1. `FIST 45 CNR 5OUT`（挡拆选项 (P&R Option)）
+2. `FIST 51 5OUT STS`（挡拆选项 (P&R Option)）
+3. `FIST 5OUT 4`（挡拆选项 (P&R Option)）
+4. `FIST "1-4" SHORT`（挡拆选项 (P&R Option)）
+5. `FIST 4 SHORT`（挡拆选项 (P&R Option)）
+6. `FIST 25 SLIP 5OUT`（挡拆 (Pick & Roll)）
+7. `CUT 15 SLIP`（挡拆 (Pick & Roll)）
+8. `FIST 15 SLIP`（挡拆 (Pick & Roll)）
 
 ---
 
@@ -175,16 +175,16 @@
 
 | 球员 | 位置 | PlayType 1 (主) | PlayType 2 (主) | PlayType 3 (辅) | PlayType 4 (辅) | Initiator | 战术纪律建议 |
 | :--- | :---: | :--- | :--- | :--- | :--- | :---: | :--- |
-| **Darius Garland** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Ron Harper** | SG | `4 (P&R Handler)` | `1 (Isolation)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Ken Norman** | SF | `1 (Isolation)` | `4 (P&R Handler)` | `7 (P&R Roll Man)` | `10 (Guard Post)` | `False` | `80`（主力轮换战术纪律） |
-| **Danny Manning** | PF | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
-| **Benoit Benjamin** | C | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
-| **Marshall Davis** | PG | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
-| **Winston Garland** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Isaiah Stewart** | C | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `0 (None)` | `False` | `85`（主力轮换战术纪律） |
-| **Chris Childs** | PG | `11 (Cutter)` | `4 (P&R Handler)` | `11 (Cutter)` | `0 (None)` | `False` | `80`（主力轮换战术纪律） |
-| **Isaiah Jackson** | C | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
+| **Darius Garland** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `12`（C1核心自由发挥） |
+| **Ron Harper** | SG | `4 (P&R Handler)` | `1 (Isolation)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `18`（持球创造者自由发挥） |
+| **Ken Norman** | SF | `1 (Isolation)` | `4 (P&R Handler)` | `7 (P&R Roll Man)` | `10 (Guard Post)` | `False` | `82`（角色球员严格执行战术） |
+| **Danny Manning** | PF | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `82`（角色球员严格执行战术） |
+| **Benoit Benjamin** | C | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `18`（C2创造核心自由发挥） |
+| **Marshall Davis** | PG | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `0 (None)` | `False` | `88`（射手严格执行无球战术） |
+| **Winston Garland** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `18`（持球创造者自由发挥） |
+| **Isaiah Stewart** | C | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `0 (None)` | `False` | `88`（射手严格执行无球战术） |
+| **Chris Childs** | PG | `11 (Cutter)` | `4 (P&R Handler)` | `11 (Cutter)` | `0 (None)` | `False` | `82`（角色球员严格执行战术） |
+| **Isaiah Jackson** | C | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `82`（角色球员严格执行战术） |
 
 ---
 

@@ -17,7 +17,15 @@ NBA 2K22 Season 3 (2023-2024) 全联盟 30 队战术体系与手册设计报告�
 import json
 import re
 import sqlite3
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from archetype_playbook_engine import (
+    classify_winning_philosophy,
+    build_dynamic_68_slot_playbook,
+    POE_OFFENSE_NAMES,
+)
 
 ROOT = Path(r"E:\workspace\Cybernetic_City_State_OS_v2 - nba2k22\08_Domain_Applications\Antigravity_GM_Engine")
 DB_PATH = Path(r"C:\nba2k22\saves\MyLEAGUE0005\league_state.sqlite")
@@ -455,43 +463,21 @@ def build_team_season3_report(abbr: str, snapshot_id: str, s3_players: list, s2_
     center_name = lineup.get("C", starters[-1])["name"]
     sixth_name = remaining[0]["name"] if remaining else star2
 
-    default_system, default_style = determine_team_system(abbr, star1_obj, starters, cfg_system, cfg_style)
-
     rotation = starters + remaining[:5]
     bench = remaining[:5]
 
-    raw_reg = list(s2_playbook.get("regular", []))
-    sig_plays = SYSTEM_SIGNATURE_PLAYS.get(default_system, [])
-    if sig_plays:
-        existing_reg = {p[1] for p in raw_reg}
-        prepended = []
-        for pname, pcat, pdesc in sig_plays:
-            if pname in catalog and catalog[pname].get("in_ui_playbook_pool", False) and pname not in existing_reg:
-                prepended.append((len(prepended), pname, pcat, f"{star1}/{star2} {pdesc}"))
-                existing_reg.add(pname)
-        raw_reg = prepended + raw_reg
+    profile = classify_winning_philosophy(starters, rotation)
+    default_system = profile["system"]
+    default_style = profile["style"]
+    poe_off_id = profile["poe_offense"]
+    poe_off_label = POE_OFFENSE_NAMES[poe_off_id]
+    freelance_str = profile["freelance"]
+    tempo_str = profile["tempo"]
 
-    reg_plays, all_bench = enforce_spacing_and_clean_slots(
-        raw_reg,
-        s2_playbook.get("bench", []),
-        default_system,
-        catalog,
-        star1,
-        star2,
-        center_name,
-        sixth_name,
+    # Build ALL 68 slots fresh from native UI-usable pool (ZERO Season 2 template inheritance)
+    reg_plays, all_bench, end_plays, fav_plays = build_dynamic_68_slot_playbook(
+        profile, starters, rotation, catalog
     )
-    end_plays = s2_playbook.get("endgame", [])
-    fav_plays = list(s2_playbook.get("favorite", []))
-
-    if len(fav_plays) < 8:
-        seen = {s[1] for s in fav_plays}
-        for p in reg_plays:
-            if p[1] not in seen:
-                fav_plays.append((len(fav_plays) + 60, p[1], "核心快捷战术"))
-                seen.add(p[1])
-                if len(fav_plays) >= 8:
-                    break
 
     def is_spacing_play(play_name: str) -> bool:
         resolved = "CUT 2 DIVE 4 OUT" if play_name == "CUT 5 OUT" else ("FIST 15 DELAY GIVE" if play_name == "21 DELAY GIVE" else play_name)
@@ -520,18 +506,36 @@ def build_team_season3_report(abbr: str, snapshot_id: str, s3_players: list, s2_
             ball >= 72 or pas >= 78 or pbadges.get("PostPlaymaker", 0) >= 3 or pbadges.get("Dimer", 0) >= 3
         )
 
-        if pos in ("PG", "SG") and ball >= 78:
-            pt1, pt2, pt3, pt4, init, disc = "4 (P&R Handler)", ("14 (3 PT)" if p3 >= 76 else "1 (Isolation)"), "11 (Cutter)", "12 (Handoff Rec)", "True", "82"
-        elif is_playmaking_big:
-            pt1, pt2, pt3, pt4, init, disc = "8 (Post Low)", ("14 (3 PT)" if p3 >= 76 else "9 (Post High)"), "13 (Handoff Pass)", "4 (P&R Handler)", "True", "88"
-        elif p3 >= 80:
-            pt1, pt2, pt3, pt4, init, disc = "14 (3 PT)", "11 (Cutter)", ("4 (P&R Handler)" if ball >= 72 else "12 (Handoff Rec)"), "0 (None)", ("True" if ball >= 80 and idx < 2 else "False"), "85"
-        elif pos in ("PF", "C"):
-            pt1, pt2, pt3, pt4, init, disc = "7 (P&R Roll Man)", ("14 (3 PT)" if p3 >= 76 else "8 (Post Low)"), "11 (Cutter)", "13 (Handoff Pass)", "False", "88"
+        is_c1_row = (pname == star1)
+        is_c2_row = (pname == star2)
+        is_creator_row = (ball >= 84 or (pos == "PG" and ball >= 80))
+        if is_c1_row:
+            disc = "12"
+            disc_note = "C1核心自由发挥"
+        elif is_c2_row:
+            if p3 >= 84 and ball < 78:
+                disc, disc_note = "86", "C2无球神射严格跑战术"
+            else:
+                disc, disc_note = "18", "C2创造核心自由发挥"
+        elif is_creator_row:
+            disc, disc_note = "18", "持球创造者自由发挥"
+        elif p3 >= 78:
+            disc, disc_note = "88", "射手严格执行无球战术"
         else:
-            pt1, pt2, pt3, pt4, init, disc = ("1 (Isolation)" if idx < 3 else "11 (Cutter)"), ("14 (3 PT)" if p3 >= 75 else "4 (P&R Handler)"), ("7 (P&R Roll Man)" if pos in ("SF", "PF") else "11 (Cutter)"), ("10 (Guard Post)" if pos in ("SG", "SF") else "0 (None)"), ("True" if idx < 2 and ball >= 75 else "False"), "80"
+            disc, disc_note = "82", "角色球员严格执行战术"
 
-        player_rows.append(f"| **{pname}** | {pos} | `{pt1}` | `{pt2}` | `{pt3}` | `{pt4}` | `{init}` | `{disc}`（主力轮换战术纪律） |")
+        if pos in ("PG", "SG") and ball >= 78:
+            pt1, pt2, pt3, pt4, init = "4 (P&R Handler)", ("14 (3 PT)" if p3 >= 76 else "1 (Isolation)"), "11 (Cutter)", "12 (Handoff Rec)", "True"
+        elif is_playmaking_big:
+            pt1, pt2, pt3, pt4, init = "8 (Post Low)", ("14 (3 PT)" if p3 >= 76 else "9 (Post High)"), "13 (Handoff Pass)", "4 (P&R Handler)", "True"
+        elif p3 >= 80:
+            pt1, pt2, pt3, pt4, init = "14 (3 PT)", "11 (Cutter)", ("4 (P&R Handler)" if ball >= 72 else "12 (Handoff Rec)"), "0 (None)", ("True" if ball >= 80 and idx < 2 else "False")
+        elif pos in ("PF", "C"):
+            pt1, pt2, pt3, pt4, init = "7 (P&R Roll Man)", ("14 (3 PT)" if p3 >= 76 else "8 (Post Low)"), "11 (Cutter)", "13 (Handoff Pass)", "False"
+        else:
+            pt1, pt2, pt3, pt4, init = ("1 (Isolation)" if idx < 3 else "11 (Cutter)"), ("14 (3 PT)" if p3 >= 75 else "4 (P&R Handler)"), ("7 (P&R Roll Man)" if pos in ("SF", "PF") else "11 (Cutter)"), ("10 (Guard Post)" if pos in ("SG", "SF") else "0 (None)"), ("True" if idx < 2 and ball >= 75 else "False")
+
+        player_rows.append(f"| **{pname}** | {pos} | `{pt1}` | `{pt2}` | `{pt3}` | `{pt4}` | `{init}` | `{disc}`（{disc_note}） |")
 
     reg_rows = "\n".join([f"| {s[0]} | `{s[1]}` | {s[2]} | {s[3]} |" for s in reg_plays])
     bench_rows = "\n".join([f"| {s[0]} | `{s[1]}` | {s[2]} | {s[3]} |" for s in all_bench])
@@ -562,12 +566,13 @@ def build_team_season3_report(abbr: str, snapshot_id: str, s3_players: list, s2_
 * **主要轮换席深度 (Key Rotation)**：包含 {', '.join([p['name'] for p in bench[:5]])} 等核心功能球员。
 
 ### 1.2 建队思路定调
-* **主建队路线**：**【{default_style}】**。
+* **赢球哲学原型 (`Archetype`)**：`{profile['archetype_id']}`
+* **主建队路线**：**{default_style}**。
 * **教练战术体系建议**：
   - **PreferredSystem / ActiveSystem**：`{default_system}`
-  - **进攻重点 POE 1–3**：`Pick & Roll Offense (挡拆进攻)` → `Space The Floor (拉开空间投射)` → `Play Through Star (围绕巨头核心发起)`
-  - **Freelance 1–4 优先级**：`21 (PACE)` / `5 (FOUR_OUT)` → `16 (WARRIORS)` → `18 (FLOW)` → `24 (SEVEN_SECONDS)`
-  - **教练节奏与战术倾向**：`RunPlayTendency: 75`（战术纪律严明且防僵化），`Tempo: 55–60`。
+  - **模拟侧重进攻重点 (`POE_Offense`)**：`POE_Offense = {poe_off_id}` — **{poe_off_label}** | `POE_Offense_3 = 12 (Limit Transition 极速退防)`
+  - **Freelance 1–4 优先级**：`{freelance_str}`
+  - **教练节奏与战术倾向**：`RunPlayTendency: 75`（甜蜜点 `[70, 76]`），`Tempo: {tempo_str}`，`BenchDepth: 9 / BenchUtilization: 60`。
 
 ### 1.3 有效三分空间指数评估 (Effective Spacing Score Gate)
 * **首发五人射手结构**：首发阵容中共有 **{len(shooters_starting)}/5** 名有效三分射手（3PT 能力值 ≥ 78）。

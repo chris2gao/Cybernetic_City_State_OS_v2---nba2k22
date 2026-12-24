@@ -70,9 +70,13 @@ def parse_sim_focus_from_report(report_path: Path):
         "poe_defense_rebound": 19,     # Crash Defensive Boards
     }
 
-    # 从 Section 1.2 调整 POE
-    if "Triangle" in doc:
-        poe["poe_offense"] = 2         # Play Through Star
+    # 从 Section 1.2 精准解析 POE_Offense (1..6) 与体系
+    m_poe_off = re.search(r"POE_Offense\s*=\s*([1-6])", doc)
+    if m_poe_off:
+        poe["poe_offense"] = int(m_poe_off.group(1))
+        poe["poe_offense_tempo"] = 9 if ("Seven Seconds" in doc or "Pace & Space" in doc) else 8
+    elif "Triangle" in doc:
+        poe["poe_offense"] = 6         # Run Offense Through Scorer (明星带动进攻)
         poe["poe_offense_tempo"] = 8   # Neutral Tempo
     elif "Post Centric" in doc or "Low Post" in doc or "Post Up" in doc:
         poe["poe_offense"] = 3

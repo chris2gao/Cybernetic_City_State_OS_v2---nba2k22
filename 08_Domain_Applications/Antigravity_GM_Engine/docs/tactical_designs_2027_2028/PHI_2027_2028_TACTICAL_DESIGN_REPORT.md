@@ -21,19 +21,20 @@
 * **主要轮换席深度 (Key Rotation)**：包含 Tyrese Maxey, Johnny Dawkins, Kay Felder, Kenton Edelin, Ray Hall 等核心功能球员。
 
 ### 1.2 建队思路定调
-* **主建队路线**：**【现代持球大核驱动 + 空间阵地流】**。
+* **赢球哲学原型 (`Archetype`)**：`POST_HUB_OR_DOMINANT_BIG`
+* **主建队路线**：**【内线策应/低位统治核心】围绕 Charles Barkley 高低位引力发牌，结合 Joker/High/Punch Rip Hammer 与射手外线拉开惩罚包夹**。
 * **教练战术体系建议**：
-  - **PreferredSystem / ActiveSystem**：`Pace & Space`
-  - **进攻重点 POE 1–3**：`Pick & Roll Offense (挡拆进攻)` → `Space The Floor (拉开空间投射)` → `Play Through Star (围绕巨头核心发起)`
-  - **Freelance 1–4 优先级**：`21 (PACE)` / `5 (FOUR_OUT)` → `16 (WARRIORS)` → `18 (FLOW)` → `24 (SEVEN_SECONDS)`
-  - **教练节奏与战术倾向**：`RunPlayTendency: 75`（战术纪律严明且防僵化），`Tempo: 55–60`。
+  - **PreferredSystem / ActiveSystem**：`Post Centric`
+  - **模拟侧重进攻重点 (`POE_Offense`)**：`POE_Offense = 3` — **Feed the Post (打低位内线)** | `POE_Offense_3 = 12 (Limit Transition 极速退防)`
+  - **Freelance 1–4 优先级**：`21 (PACE) → 16 (WARRIORS) → 5 (FOUR_OUT) → 18 (FLOW)`
+  - **教练节奏与战术倾向**：`RunPlayTendency: 75`（甜蜜点 `[70, 76]`），`Tempo: 52–60`，`BenchDepth: 9 / BenchUtilization: 60`。
 
 ### 1.3 有效三分空间指数评估 (Effective Spacing Score Gate)
 * **首发五人射手结构**：首发阵容中共有 **2/5** 名有效三分射手（3PT 能力值 ≥ 78）。
 * **战术配比空间指数**：
-  - 战术手册中三分战术 (Cat 12) + 挡拆外弹三分 (Cat 4) 数量：**14 / 38**。
-  - 占比得分：**36.8%**（按原生目录核算）。
-* **空间门禁结论**：**【有效三分空间指数门禁: PASS 达标】**。
+  - 战术手册中三分战术 (Cat 12) + 挡拆外弹三分 (Cat 4) 数量：**11 / 38**。
+  - 占比得分：**28.9%**（按原生目录核算）。
+* **空间门禁结论**：**【非五外空间体系 (Post Centric)，按阵地/防守逻辑配比: PASS】**。
 
 ---
 
@@ -99,72 +100,72 @@
 ### 4.1 常规主力槽（Regular Slots 0–29，共 28 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 0 | `'00 PUNCH 15` | 背身单打 | Charles Barkley/Joel Embiid 主力体系联动执行 |
-| 1 | `'04 PUNCH 14 SPREAD` | 背身单打 | Charles Barkley/Joel Embiid 主力体系联动执行 |
-| 2 | `'06 PUNCH 15 FIST` | 背身单打 | Charles Barkley/Joel Embiid 主力体系联动执行 |
-| 3 | `CUT 2 DIVE 4 OUT` | 切入 | Charles Barkley/Joel Embiid 主力体系联动执行 |
-| 4 | `PUNCH 15 SPREAD` | 低位背身单打 | Charles Barkley/Joel Embiid 主力体系联动执行 |
-| 5 | `PUNCH 15 FLARE` | 低位背身单打 | Charles Barkley/Joel Embiid 主力体系联动执行 |
-| 6 | `PUNCH 15 RIP SLICE` | 低位背身单打 | Charles Barkley/Joel Embiid 主力体系联动执行 |
-| 7 | `PUNCH 15 FIST` | 低位背身单打 | Charles Barkley/Joel Embiid 主力体系联动执行 |
-| 8 | `HIGH 15 SPREAD` | 高位背身单打 | Charles Barkley/Joel Embiid 主力体系联动执行 |
-| 9 | `HIGH 15 CLEAR` | 高位背身单打 | Charles Barkley/Joel Embiid 主力体系联动执行 |
-| 10 | `FIST 15 HIGH` | 挡拆战术选项 | Charles Barkley/Joel Embiid 核心持球与空间终结配合 |
-| 11 | `FIST 15 ELBOW` | 挡拆战术选项 | Charles Barkley/Joel Embiid 核心持球与空间终结配合 |
-| 12 | `FIST 15 DIVE 4` | 挡拆战术选项 | Charles Barkley/Joel Embiid 核心持球与空间终结配合 |
-| 13 | `FIST 15 POP` | 挡拆外弹三分 | Charles Barkley/Joel Embiid 核心持球与空间终结配合 |
-| 14 | `FIST 15 POP ANGLE` | 挡拆外弹三分 | Charles Barkley/Joel Embiid 核心持球与空间终结配合 |
-| 15 | `FIST 14 POP CNR` | 挡拆外弹三分 | Charles Barkley/Joel Embiid 核心持球与空间终结配合 |
-| 16 | `FIST 5 SHORT 4 CNR` | 挡拆战术选项 | Charles Barkley/Joel Embiid 核心持球与空间终结配合 |
-| 17 | `CUT 15 SLIP` | 挡拆战术 | Charles Barkley/Joel Embiid 核心持球与空间终结配合 |
-| 18 | `FIST 12 POP` | 挡拆外弹三分 | Charles Barkley/Joel Embiid 核心持球与空间终结配合 |
-| 19 | `QUICK 12 STS` | 三分 | Charles Barkley/Joel Embiid 核心持球与空间终结配合 |
-| 20 | `QUICK 12 FLARE` | 三分 | Joel Embiid 与外线射手群阵地战术 |
-| 21 | `QUICK 12 HAMMER` | 三分 | Joel Embiid 与外线射手群阵地战术 |
-| 22 | `FIST 15 5OUT SPREAD` | 挡拆外弹三分 | Joel Embiid 与外线射手群阵地战术 |
-| 23 | `FIST POP 14` | 挡拆外弹三分 | Joel Embiid 与外线射手群阵地战术 |
-| 24 | `FIST 1 POP` | 挡拆外弹三分 | Joel Embiid 与外线射手群阵地战术 |
-| 25 | `QUICK 12 ELEVATOR` | 三分 | Joel Embiid 与外线射手群阵地战术 |
-| 26 | `QUICK 13 FLARE` | 三分 | Joel Embiid 与外线射手群阵地战术 |
-| 27 | `FLOPPY` | 三分 | Joel Embiid 与外线射手群阵地战术 |
+| 0 | `FIST 4 DOWN JOKER` | 外弹中投 (Pick & Fade Mid) | Charles Barkley 高低位策应招牌战术 |
+| 1 | `GIVE 53 FIST JOKER` | 手递手 (Handoff) | Charles Barkley 高低位策应招牌战术 |
+| 2 | `HIGH 5OUT` | 高位背身 (Post High) | Charles Barkley 高位肘区策应中轴发牌 |
+| 3 | `'94 HIGH 14 HORNS` | 高位背身 (Post High) | Charles Barkley 高位肘区策应中轴发牌 |
+| 4 | `PUNCH 4 RIP HAMMER` | 低位背身 (Post Low) | Charles Barkley 低位深位背身吸夹击辐射外线 |
+| 5 | `PUNCH 5OUT` | 低位背身 (Post Low) | Charles Barkley 低位深位背身吸夹击辐射外线 |
+| 6 | `PUNCH 5OUT 2` | 低位背身 (Post Low) | Charles Barkley 低位深位背身吸夹击辐射外线 |
+| 7 | `PUNCH 5OUT 3` | 低位背身 (Post Low) | Charles Barkley 低位深位背身吸夹击辐射外线 |
+| 8 | `GIVE 51 5OUT` | 手递手 (Handoff) | Charles Barkley 与外线射手手递手 DHO 联动 |
+| 9 | `GIVE 52 5OUT` | 手递手 (Handoff) | Charles Barkley 与外线射手手递手 DHO 联动 |
+| 10 | `GIVE 5OUT` | 手递手 (Handoff) | Charles Barkley 与外线射手手递手 DHO 联动 |
+| 11 | `GIVE 5OUT 2` | 手递手 (Handoff) | Charles Barkley 与外线射手手递手 DHO 联动 |
+| 12 | `FIST 15 5OUT SPREAD` | 外弹三分 (Pick & Fade 3PT) | 内线外弹三分与空间双核拉开 |
+| 13 | `FIST 5OUT 11` | 外弹三分 (Pick & Fade 3PT) | 内线外弹三分与空间双核拉开 |
+| 14 | `FIST 5OUT 5` | 外弹三分 (Pick & Fade 3PT) | 内线外弹三分与空间双核拉开 |
+| 15 | `FIST 1 POP` | 外弹三分 (Pick & Fade 3PT) | 内线外弹三分与空间双核拉开 |
+| 16 | `QUICK 5OUT FLOPPY` | 三分 (3PT) | 围绕内线核心包夹惩戒底角/侧翼三分 |
+| 17 | `FIST 21 FLARE` | 三分 (3PT) | 围绕内线核心包夹惩戒底角/侧翼三分 |
+| 18 | `FLOPPY` | 三分 (3PT) | 围绕内线核心包夹惩戒底角/侧翼三分 |
+| 19 | `QUICK 12 FLARE` | 三分 (3PT) | 围绕内线核心包夹惩戒底角/侧翼三分 |
+| 20 | `QUICK 12 HAMMER` | 三分 (3PT) | 围绕内线核心包夹惩戒底角/侧翼三分 |
+| 21 | `QUICK 12 HAMMER SNAP` | 三分 (3PT) | 围绕内线核心包夹惩戒底角/侧翼三分 |
+| 22 | `'00 CUT 3 RIP ALLEY` | 切入 (Cutter) | 无球空切篮下惩罚绕前防守 |
+| 23 | `CUT 13 ALLEY` | 切入 (Cutter) | 无球空切篮下惩罚绕前防守 |
+| 24 | `CUT 14 ALLEY` | 切入 (Cutter) | 无球空切篮下惩罚绕前防守 |
+| 25 | `CUT 15 HOOK ALLEY` | 切入 (Cutter) | 无球空切篮下惩罚绕前防守 |
+| 26 | `FIST 15 SPREAD 4 LIFT` | 挡拆选项 (P&R Option) | 空间与挡拆补充 |
+| 27 | `FIST 45 CNR 5OUT` | 挡拆选项 (P&R Option) | 空间与挡拆补充 |
 | 28–29 | *(Empty)* | *(None)* | 保留空槽保持清爽 |
 
 ### 4.2 替补与衔接段槽（Bench Slots 30–49，共 10 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 30 | `FIST 15` | 挡拆战术选项 | Tyrese Maxey 领衔替补阵容衔接段战术 |
-| 31 | `FIST 12 PISTOL` | 挡拆战术 | Tyrese Maxey 领衔替补阵容衔接段战术 |
-| 32 | `CUT 15 MID ALLEY` | 切入 | Tyrese Maxey 领衔替补阵容衔接段战术 |
-| 33 | `PUNCH 25 QUICK` | 低位背身单打 | Tyrese Maxey 领衔替补阵容衔接段战术 |
-| 34 | `PUNCH 12 SPREAD` | 后卫背身单打 | Tyrese Maxey 领衔替补阵容衔接段战术 |
-| 35 | `QUICK 13 CURL` | 中投 | Tyrese Maxey 领衔替补阵容衔接段战术 |
-| 36 | `CUT 5 OUT` | 切入 | 【全队通用容灾】五外无球后门空切，核心伤停时保底稳定袭筐 |
-| 37 | `21 DELAY GIVE` | 手递手 | 【全队通用容灾】弧顶延迟发牌手递手，避免陷入停球盲目单打 |
-| 38 | `FLOPPY` | 三分 | 【全队通用容灾】经典双底线掩护射手兜出，高容错制造空位三分 |
-| 39 | `FIST 15` | 挡拆战术选项 | 【全队通用容灾】基础高位 1-5 挡拆多选项，全员可用破僵局 |
+| 30 | `GIVE 5OUT 3` | 手递手 (Handoff) | Tyrese Maxey 替补手递手简单发起 |
+| 31 | `GIVE 5OUT 4` | 手递手 (Handoff) | Tyrese Maxey 替补手递手简单发起 |
+| 32 | `GIVE 5OUT 5` | 手递手 (Handoff) | Tyrese Maxey 替补手递手简单发起 |
+| 33 | `GIVE 5OUT 6` | 手递手 (Handoff) | Tyrese Maxey 替补手递手简单发起 |
+| 34 | `GIVE 5OUT 7` | 手递手 (Handoff) | Tyrese Maxey 替补手递手简单发起 |
+| 35 | `GIVE 5OUT 8` | 手递手 (Handoff) | Tyrese Maxey 替补手递手简单发起 |
+| 36 | `CUT 5 OUT` | 切入 (Cutter) | 核心伤停通用容灾: 无球空切兜底 |
+| 37 | `21 DELAY GIVE` | 手递手 (Handoff) | 核心伤停通用容灾: 拖车手递手发起 |
+| 38 | `FLOPPY` | 三分 (3PT) | 核心伤停通用容灾: 双底线兜出无球三分 |
+| 39 | `FIST 15` | 挡拆选项 (P&R Option) | 核心伤停通用容灾: 简化基础挡拆 |
 | 40–49 | *(Empty)* | *(None)* | 保留空槽保持清爽 |
 
 ### 4.3 末段关键球槽（Endgame Slots 50–59，共 6 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 关键时刻决胜意图 |
 | :---: | :--- | :--- | :--- |
-| 50 | `ISO 1 FIST END` | 单打 | 哈登/恩比德：最后时刻绝杀，假掩护换防点名单打对位弱点 |
-| 51 | `ISO 1 GO END` | 单打 | 哈登/马克西：最后几秒清空弧顶无极变向压哨单挑强突 |
-| 52 | `FIST 5 END` | 挡拆战术 | 哈登+恩比德：最后时刻最稳胜率 1-5 高位挡拆决胜 |
-| 53 | `PUNCH 14 SLIP END` | 低位背身单打 | 恩比德/巴克利：低位接球强攻绝杀或假打滑切 |
-| 54 | `HIGH 4 PINCH END` | 高位背身单打 | 巴克利/哈里斯：高位肘区轴心防夹击终极中投出手 |
-| 55 | `PUNCH 32 FIST END` | 后卫背身单打 | 哈登/哈里斯：侧翼背身错位吃小个或转挡拆决胜 |
+| 50 | `FIST 5 END` | 末段关键球 (Endgame) | Charles Barkley/Joel Embiid 决胜时刻专属终结 |
+| 51 | `HIGH 4 PINCH END` | 末段关键球 (Endgame) | Charles Barkley/Joel Embiid 决胜时刻专属终结 |
+| 52 | `ISO 1 END` | 末段关键球 (Endgame) | Charles Barkley/Joel Embiid 决胜时刻专属终结 |
+| 53 | `ISO 1 FIST END` | 末段关键球 (Endgame) | Charles Barkley/Joel Embiid 决胜时刻专属终结 |
+| 54 | `ISO 1 GO END` | 末段关键球 (Endgame) | Charles Barkley/Joel Embiid 决胜时刻专属终结 |
+| 55 | `PUNCH 14 SLIP END` | 末段关键球 (Endgame) | Charles Barkley/Joel Embiid 决胜时刻专属终结 |
 | 56–59 | *(Empty)* | *(None)* | 保留空槽 |
 
 ### 4.4 收藏快捷槽推荐（Favorite Slots 60–67，共 8 槽）
 > 建议在游戏中设为本队最高频的 8 条核心战术：
-1. `PUNCH 15 SPREAD`（核心快捷战术）
-2. `FIST 15 HIGH`（核心快捷战术）
-3. `FIST 15 POP`（核心快捷战术）
-4. `HIGH 15 SPREAD`（核心快捷战术）
-5. `PUNCH 14`（核心快捷战术）
-6. `PUNCH 24 SLICE`（核心快捷战术）
-7. `FLOPPY`（核心快捷战术）
-8. `ISO 1 SPREAD`（核心快捷战术）
+1. `FIST 4 DOWN JOKER`（外弹中投 (Pick & Fade Mid)）
+2. `GIVE 53 FIST JOKER`（手递手 (Handoff)）
+3. `HIGH 5OUT`（高位背身 (Post High)）
+4. `'94 HIGH 14 HORNS`（高位背身 (Post High)）
+5. `PUNCH 4 RIP HAMMER`（低位背身 (Post Low)）
+6. `PUNCH 5OUT`（低位背身 (Post Low)）
+7. `PUNCH 5OUT 2`（低位背身 (Post Low)）
+8. `PUNCH 5OUT 3`（低位背身 (Post Low)）
 
 ---
 
@@ -174,16 +175,16 @@
 
 | 球员 | 位置 | PlayType 1 (主) | PlayType 2 (主) | PlayType 3 (辅) | PlayType 4 (辅) | Initiator | 战术纪律建议 |
 | :--- | :---: | :--- | :--- | :--- | :--- | :---: | :--- |
-| **Anfernee Simons** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Jaylen Brown** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Ron Anderson** | SF | `1 (Isolation)` | `14 (3 PT)` | `7 (P&R Roll Man)` | `10 (Guard Post)` | `False` | `80`（主力轮换战术纪律） |
-| **Charles Barkley** | PF | `8 (Post Low)` | `9 (Post High)` | `13 (Handoff Pass)` | `4 (P&R Handler)` | `True` | `88`（主力轮换战术纪律） |
-| **Joel Embiid** | C | `8 (Post Low)` | `14 (3 PT)` | `13 (Handoff Pass)` | `4 (P&R Handler)` | `True` | `88`（主力轮换战术纪律） |
-| **Tyrese Maxey** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Johnny Dawkins** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Kay Felder** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `82`（主力轮换战术纪律） |
-| **Kenton Edelin** | PF | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
-| **Ray Hall** | PF | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `88`（主力轮换战术纪律） |
+| **Anfernee Simons** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `18`（持球创造者自由发挥） |
+| **Jaylen Brown** | SG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `88`（射手严格执行无球战术） |
+| **Ron Anderson** | SF | `1 (Isolation)` | `14 (3 PT)` | `7 (P&R Roll Man)` | `10 (Guard Post)` | `False` | `82`（角色球员严格执行战术） |
+| **Charles Barkley** | PF | `8 (Post Low)` | `9 (Post High)` | `13 (Handoff Pass)` | `4 (P&R Handler)` | `True` | `12`（C1核心自由发挥） |
+| **Joel Embiid** | C | `8 (Post Low)` | `14 (3 PT)` | `13 (Handoff Pass)` | `4 (P&R Handler)` | `True` | `18`（C2创造核心自由发挥） |
+| **Tyrese Maxey** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `18`（持球创造者自由发挥） |
+| **Johnny Dawkins** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `18`（持球创造者自由发挥） |
+| **Kay Felder** | PG | `4 (P&R Handler)` | `14 (3 PT)` | `11 (Cutter)` | `12 (Handoff Rec)` | `True` | `18`（持球创造者自由发挥） |
+| **Kenton Edelin** | PF | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `82`（角色球员严格执行战术） |
+| **Ray Hall** | PF | `7 (P&R Roll Man)` | `8 (Post Low)` | `11 (Cutter)` | `13 (Handoff Pass)` | `False` | `82`（角色球员严格执行战术） |
 
 ---
 
