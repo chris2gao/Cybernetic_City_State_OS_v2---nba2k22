@@ -194,3 +194,19 @@
 1. **Top 6 vs Bottom 6 对照**：Top 6（`NYK 61-21`, `MIN 59-23`, `NOP 57-25`, `PHI 55-27`, `CHI 52-30`, `UTA 51-31`）平均胜率 **`.681`**、`PPG 111.5 / OPP 104.0 (+7.5)`、`FG% 48.0%`、`3P% 35.3%`、**`APG 34.1`**，且 `Run` 全部落在 `[72, 76]`、`BenchDepth = 9`、`POEOffense3 = 12 (Limit Transition)`；Bottom 6 平均胜率 **`.293`**、`PPG 99.9 / OPP 109.8 (-9.9)`、`FG% 44.0%`、`3P% 34.5%`、**`APG 29.8`**（差 `-4.3` 助攻）。
 2. **教练回退再次精准命中垫底两队**：倒数第 1 **`CHA (12-70)`** 与倒数第 2 **`LAC (24-58)`** 均出现隐性回退（`ActiveSystem=0 (Balanced)`, **`RunPlayTendency=50`**, `BenchDepth=10`）；倒数第 4 **`PHX (24-58)`** 为 `BenchUtilization=95` 过度稀释核心时间。
 3. **倾向规则补齐**：证实此前 `0x497 Play Discipline` 未受控（Top 6 均值高达 `C1=62.2 / C2=83.7`），现已在 `Doc 85` 与 `apply_season3_tendencies_and_training.py` 固化 **`C1/C2` 双 `Shot/Touches >= 80+`** 与 **`Play Discipline` 双向分化（核心/创造者 `<=20`，战术依赖球员 `82~88`）**。
+
+---
+
+### 7.10 2026-12-24 强制知识库驱动与反同质化硬门禁（严禁抄模板与偷懒沿用旧底板）
+
+1. **禁止继承往季底板、禁止抄示例模板、禁止队名硬编码**：
+   - 年度单队战术任务必须由 [archetype_playbook_engine.py](../src/archetype_playbook_engine.py) 直接读取仓库真实知识库：
+     - `web_gm/knowledge/plays/play_pool_v1.json`（10 大 `fit_profiles` / 1,392 条已分类战术）
+     - `web_gm/knowledge/plays/native_plays_complete_catalog_v1.json`（1,300 条 UI 可见战术 + 5 位 `allowed_positions` 位置掩码）
+     - `web_gm/knowledge/tactics_v1.json`（12 张结构化战术卡与反制条件）
+     - `web_gm/knowledge/bpti/system_cards_v1.json`（6 张 BPTI 赢球机制卡）
+2. **连续 10 维需求向量 + 全维度教练滑块连续派生**：
+   - 按各队当季 10 人轮换的真实属性、80 项徽章与位置计算连续 10 维配额（合计 28 条 Regular 槽），并同步连续派生 `ActiveSystem`、`POE_Offense (1..6)`、`Freelance 1–4`、`Tempo`、`RunPlayTendency ∈ [70, 76]`、`BenchDepth / BenchUtilization`、`ZoneUsage`、`HelpDefense`。
+3. **反同质化硬验收门禁（不达标即判定任务失败）**：
+   - **`UNIQUE Regular-28 手册数 == 30 / 30`**（`0` 对完全相同球队组合）；
+   - **平均两两 Jaccard 相似度 `< 0.30`**（2026-12-24 Season 7 实测从旧模板版 `0.505` / `7/30` 独特手册降至 **`0.057` / `30/30` 独特手册**）。

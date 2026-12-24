@@ -21,13 +21,14 @@
 * **主要轮换席深度 (Key Rotation)**：包含 Jimmy Butler, De'Anthony Melton, Moses Moody, Landry Shamet, Mitch Richmond 等核心功能球员。
 
 ### 1.2 建队思路定调
-* **赢球哲学原型 (`Archetype`)**：`BALANCED_SPACE_FLOW`
+* **赢球哲学原型 (`Archetype`)**：`BALANCED_SPACE_FLOW` | **BPTI 机制底座**：`R1-P-ADAPTIVE_PRE2021`
 * **主建队路线**：**【均衡空间团队流】围绕 Chris Mullin、Kristaps Porzingis、Josh Mack 均匀分享球权，兼顾挡拆、无球跑位与外线空位**。
-* **教练战术体系建议**：
+* **知识库 10 维连续配额 (`play_pool_v1.json` 28 槽分配)**：`OFFSCREEN_SHOT:8 / ISOLATION:4 / HANDOFF:3 / PICK_AND_ROLL:2 / POST_ATTACK:2 / CUTTING:2 / PICK_AND_POP:2 / SHORT_ROLL_HUB:2 / SPLIT_CONNECTION:2 / HIGH_POST_HUB:1`
+* **教练战术体系建议（全维度按本队阵容连续派生）**：
   - **PreferredSystem / ActiveSystem**：`Pace & Space`
   - **模拟侧重进攻重点 (`POE_Offense`)**：`POE_Offense = 4` — **Pick & Roll Offense (挡拆进攻)** | `POE_Offense_3 = 12 (Limit Transition 极速退防)`
   - **Freelance 1–4 优先级**：`21 (PACE) → 5 (FOUR_OUT) → 16 (WARRIORS) → 18 (FLOW)`
-  - **教练节奏与战术倾向**：`RunPlayTendency: 75`（甜蜜点 `[70, 76]`），`Tempo: 56–62`，`BenchDepth: 9 / BenchUtilization: 60`。
+  - **教练节奏与轮换滑块**：`RunPlayTendency: 73`（甜蜜点 `[70, 76]`），`Tempo: 56–62`，`BenchDepth: 9 / BenchUtilization: 66`，`ZoneUsage: 5 / HelpDefense: 55`。
 
 ### 1.3 有效三分空间指数评估 (Effective Spacing Score Gate)
 * **首发五人射手结构**：首发阵容中共有 **3/5** 名有效三分射手（3PT 能力值 ≥ 78）。
@@ -100,45 +101,45 @@
 ### 4.1 常规主力槽（Regular Slots 0–29，共 28 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 0 | `FIST 45 CNR 5OUT` | 挡拆选项 (P&R Option) | 团队简洁高容错挡拆选项 |
-| 1 | `FIST 51 5OUT STS` | 挡拆选项 (P&R Option) | 团队简洁高容错挡拆选项 |
-| 2 | `FIST 5OUT 4` | 挡拆选项 (P&R Option) | 团队简洁高容错挡拆选项 |
-| 3 | `FIST "1-4" SHORT` | 挡拆选项 (P&R Option) | 团队简洁高容错挡拆选项 |
-| 4 | `FIST 4 SHORT` | 挡拆选项 (P&R Option) | 团队简洁高容错挡拆选项 |
-| 5 | `FIST 5 SHORT` | 挡拆选项 (P&R Option) | 团队简洁高容错挡拆选项 |
-| 6 | `FIST 25 SLIP 5OUT` | 挡拆 (Pick & Roll) | 简洁顺下与空接 |
-| 7 | `CUT 15 SLIP` | 挡拆 (Pick & Roll) | 简洁顺下与空接 |
-| 8 | `FIST 15 SLIP` | 挡拆 (Pick & Roll) | 简洁顺下与空接 |
-| 9 | `FIST 21 SLIP` | 挡拆 (Pick & Roll) | 简洁顺下与空接 |
-| 10 | `FIST 15 5OUT SPREAD` | 外弹三分 (Pick & Fade 3PT) | 外弹三分基础空间 |
-| 11 | `FIST 5OUT 11` | 外弹三分 (Pick & Fade 3PT) | 外弹三分基础空间 |
-| 12 | `FIST 5OUT 5` | 外弹三分 (Pick & Fade 3PT) | 外弹三分基础空间 |
-| 13 | `FIST 1 POP` | 外弹三分 (Pick & Fade 3PT) | 外弹三分基础空间 |
-| 14 | `GIVE 51 5OUT` | 手递手 (Handoff) | 团队手递手传导 |
-| 15 | `GIVE 52 5OUT` | 手递手 (Handoff) | 团队手递手传导 |
-| 16 | `GIVE 5OUT` | 手递手 (Handoff) | 团队手递手传导 |
-| 17 | `GIVE 5OUT 2` | 手递手 (Handoff) | 团队手递手传导 |
-| 18 | `'00 CUT 3 RIP ALLEY` | 切入 (Cutter) | 防守反击后无球空切 |
-| 19 | `QUICK 5OUT 2` | 三分 (3PT) | 空间指数门禁保障 (>=35%) |
-| 20 | `QUICK 5OUT` | 三分 (3PT) | 空间指数门禁保障 (>=35%) |
-| 21 | `QUICK 3 RIP 5OUT` | 三分 (3PT) | 空间指数门禁保障 (>=35%) |
-| 22 | `QUICK 5OUT FLOPPY` | 三分 (3PT) | 简化无球掩护三分 |
-| 23 | `FIST 21 FLARE` | 三分 (3PT) | 简化无球掩护三分 |
-| 24 | `FLOPPY` | 三分 (3PT) | 简化无球掩护三分 |
-| 25 | `QUICK 12 FLARE` | 三分 (3PT) | 简化无球掩护三分 |
-| 26 | `QUICK 13 FLARE` | 三分 (3PT) | 简化无球掩护三分 |
-| 27 | `QUICK 13 HORNS FLARE 2` | 三分 (3PT) | 简化无球掩护三分 |
+| 0 | `QUICK 14 HORNS GIVE` | 三分 (3PT) | 无球掩护投射 [pos:1/2/4/5] 适配 Chris Mullin/Kristaps Porzingis 阵容画像 |
+| 1 | `QUICK HORNS 2 FLIP` | 三分 (3PT) | 无球掩护投射 [pos:1/2/3/4/5] 适配 Chris Mullin/Kristaps Porzingis 阵容画像 |
+| 2 | `QUICK 4 STS FLARE` | 三分 (3PT) | 无球掩护投射 [pos:1/2/4/5] 适配 Chris Mullin/Kristaps Porzingis 阵容画像 |
+| 3 | `QUICK_RIP_ANGLE_STS_3` | 三分 (3PT) | 无球掩护投射 [pos:1/2/3/4/5] 适配 Chris Mullin/Kristaps Porzingis 阵容画像 |
+| 4 | `QUICK 32 GIVE DBL` | 三分 (3PT) | 无球掩护投射 [pos:1/2/3/4/5] 适配 Chris Mullin/Kristaps Porzingis 阵容画像 |
+| 5 | `W QUICK 3 HORNS` | 三分 (3PT) | 无球掩护投射 [pos:1/2/3/4/5] 适配 Chris Mullin/Kristaps Porzingis 阵容画像 |
+| 6 | `QUICK 4 HAMMER` | 三分 (3PT) | 无球掩护投射 [pos:1/2/3/4/5] 适配 Chris Mullin/Kristaps Porzingis 阵容画像 |
+| 7 | `QUICK POINT 2` | 三分 (3PT) | 无球掩护投射 [pos:1/2/3/4/5] 适配 Chris Mullin/Kristaps Porzingis 阵容画像 |
+| 8 | `ISO 5OUT 3` | 单打 (Isolation) | 单挑硬解 [pos:1/2/3/4/5] 适配 Chris Mullin/Kristaps Porzingis 阵容画像 |
+| 9 | `ISO 5OUT` | 单打 (Isolation) | 单挑硬解 [pos:1/2/3/4/5] 适配 Chris Mullin/Kristaps Porzingis 阵容画像 |
+| 10 | `ISO 5OUT 4` | 单打 (Isolation) | 单挑硬解 [pos:1/2/3/4/5] 适配 Chris Mullin/Kristaps Porzingis 阵容画像 |
+| 11 | `ISO 32 QUICK` | 单打 (Isolation) | 单挑硬解 [pos:1/2/3/5] 适配 Chris Mullin/Kristaps Porzingis 阵容画像 |
+| 12 | `GIVE 5OUT 6` | 手递手 (Handoff) | 手递手配合 [pos:1/2/3/4/5] 适配 Chris Mullin/Kristaps Porzingis 阵容画像 |
+| 13 | `GIVE 53 HORNS FIST` | 手递手 (Handoff) | 手递手配合 [pos:1/3/4/5] 适配 Chris Mullin/Kristaps Porzingis 阵容画像 |
+| 14 | `GIVE 5OUT NUG 52` | 手递手 (Handoff) | 手递手配合 [pos:1/2/3/4/5] 适配 Chris Mullin/Kristaps Porzingis 阵容画像 |
+| 15 | `W FIST 26 STS` | 挡拆 (Pick & Roll) | 持球挡拆 [pos:1/2/3/4/5] 适配 Chris Mullin/Kristaps Porzingis 阵容画像 |
+| 16 | `FIST 45 GIVE` | 挡拆选项 (P&R Option) | 持球挡拆 [pos:1/3/4/5] 适配 Chris Mullin/Kristaps Porzingis 阵容画像 |
+| 17 | `PUNCH 24 RIP "1-4"` | 低位背身 (Post Low) | 低位/背身单打 [pos:1/2/3/4/5] 适配 Chris Mullin/Kristaps Porzingis 阵容画像 |
+| 18 | `PUNCH HORNS L 5` | 低位背身 (Post Low) | 低位/背身单打 [pos:1/2/3/4/5] 适配 Chris Mullin/Kristaps Porzingis 阵容画像 |
+| 19 | `CUT 15 SLIP` | 挡拆 (Pick & Roll) | 无球空切 [pos:1/2/3/4/5] 适配 Chris Mullin/Kristaps Porzingis 阵容画像 |
+| 20 | `CUT 23` | 切入 (Cutter) | 无球空切 [pos:1/2/3/4/5] 适配 Chris Mullin/Kristaps Porzingis 阵容画像 |
+| 21 | `FIST 25 GIVE POP` | 外弹中投 (Pick & Fade Mid) | 挡拆外弹 [pos:1/2/3/4/5] 适配 Chris Mullin/Kristaps Porzingis 阵容画像 |
+| 22 | `FIST 15 WEDGE POP` | 挡拆 (Pick & Roll) | 挡拆外弹 [pos:1/2/3/4/5] 适配 Chris Mullin/Kristaps Porzingis 阵容画像 |
+| 23 | `FIST_GIVE_DOUBLE_25` | 挡拆选项 (P&R Option) | 短顺下二次发牌 [pos:1/2/3/4/5] 适配 Chris Mullin/Kristaps Porzingis 阵容画像 |
+| 24 | `FIST 4 OUT STS` | 外弹三分 (Pick & Fade 3PT) | 空间指数门禁保障 (>=35%) |
+| 25 | `QUICK HORNS SPLIT` | 三分 (3PT) | 弱侧分球连接 [pos:1/3/4] 适配 Chris Mullin/Kristaps Porzingis 阵容画像 |
+| 26 | `FIST 5OUT 5` | 外弹三分 (Pick & Fade 3PT) | 空间指数门禁保障 (>=35%) |
+| 27 | `FIST 41 ELBOW RIP` | 外弹三分 (Pick & Fade 3PT) | 高位策应中轴 [pos:1/3/4/5] 适配 Chris Mullin/Kristaps Porzingis 阵容画像 |
 | 28–29 | *(Empty)* | *(None)* | 保留空槽保持清爽 |
 
 ### 4.2 替补与衔接段槽（Bench Slots 30–49，共 10 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 30 | `GIVE 5OUT 3` | 手递手 (Handoff) | Jimmy Butler 替补手递手简单发起 |
-| 31 | `GIVE 5OUT 4` | 手递手 (Handoff) | Jimmy Butler 替补手递手简单发起 |
-| 32 | `GIVE 5OUT 5` | 手递手 (Handoff) | Jimmy Butler 替补手递手简单发起 |
-| 33 | `GIVE 5OUT 6` | 手递手 (Handoff) | Jimmy Butler 替补手递手简单发起 |
-| 34 | `GIVE 5OUT 7` | 手递手 (Handoff) | Jimmy Butler 替补手递手简单发起 |
-| 35 | `GIVE 5OUT 8` | 手递手 (Handoff) | Jimmy Butler 替补手递手简单发起 |
+| 30 | `FIST 5 SHORT FLARE` | 挡拆 (Pick & Roll) | Jimmy Butler 替补简洁高容错战术 |
+| 31 | `FIST 21 DELAY 4` | 挡拆选项 (P&R Option) | Jimmy Butler 替补简洁高容错战术 |
+| 32 | `CUT 5 GIVE ALLEY` | 切入 (Cutter) | Jimmy Butler 替补简洁高容错战术 |
+| 33 | `FIST 15 GIVE 21` | 挡拆 (Pick & Roll) | Jimmy Butler 替补简洁高容错战术 |
+| 34 | `QUICK 12 HAMMER SNAP` | 三分 (3PT) | Jimmy Butler 替补简洁高容错战术 |
+| 35 | `FIST 25 ELBOW` | 挡拆 (Pick & Roll) | Jimmy Butler 替补简洁高容错战术 |
 | 36 | `CUT 5 OUT` | 切入 (Cutter) | 核心伤停通用容灾: 无球空切兜底 |
 | 37 | `21 DELAY GIVE` | 手递手 (Handoff) | 核心伤停通用容灾: 拖车手递手发起 |
 | 38 | `FLOPPY` | 三分 (3PT) | 核心伤停通用容灾: 双底线兜出无球三分 |
@@ -149,23 +150,23 @@
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 关键时刻决胜意图 |
 | :---: | :--- | :--- | :--- |
 | 50 | `FIST 5 END` | 末段关键球 (Endgame) | Chris Mullin/Kristaps Porzingis 决胜时刻专属终结 |
-| 51 | `HIGH 4 PINCH END` | 末段关键球 (Endgame) | Chris Mullin/Kristaps Porzingis 决胜时刻专属终结 |
-| 52 | `ISO 1 END` | 末段关键球 (Endgame) | Chris Mullin/Kristaps Porzingis 决胜时刻专属终结 |
-| 53 | `ISO 1 FIST END` | 末段关键球 (Endgame) | Chris Mullin/Kristaps Porzingis 决胜时刻专属终结 |
-| 54 | `ISO 1 GO END` | 末段关键球 (Endgame) | Chris Mullin/Kristaps Porzingis 决胜时刻专属终结 |
-| 55 | `PUNCH 14 SLIP END` | 末段关键球 (Endgame) | Chris Mullin/Kristaps Porzingis 决胜时刻专属终结 |
+| 51 | `ISO 1 FIST END` | 末段关键球 (Endgame) | Chris Mullin/Kristaps Porzingis 决胜时刻专属终结 |
+| 52 | `PUNCH 14 SLIP END` | 末段关键球 (Endgame) | Chris Mullin/Kristaps Porzingis 决胜时刻专属终结 |
+| 53 | `ISO 1 GO END` | 末段关键球 (Endgame) | Chris Mullin/Kristaps Porzingis 决胜时刻专属终结 |
+| 54 | `ISO 1 END` | 末段关键球 (Endgame) | Chris Mullin/Kristaps Porzingis 决胜时刻专属终结 |
+| 55 | `PUNCH 32 FIST END` | 末段关键球 (Endgame) | Chris Mullin/Kristaps Porzingis 决胜时刻专属终结 |
 | 56–59 | *(Empty)* | *(None)* | 保留空槽 |
 
 ### 4.4 收藏快捷槽推荐（Favorite Slots 60–67，共 8 槽）
 > 建议在游戏中设为本队最高频的 8 条核心战术：
-1. `FIST 45 CNR 5OUT`（挡拆选项 (P&R Option)）
-2. `FIST 51 5OUT STS`（挡拆选项 (P&R Option)）
-3. `FIST 5OUT 4`（挡拆选项 (P&R Option)）
-4. `FIST "1-4" SHORT`（挡拆选项 (P&R Option)）
-5. `FIST 4 SHORT`（挡拆选项 (P&R Option)）
-6. `FIST 5 SHORT`（挡拆选项 (P&R Option)）
-7. `FIST 25 SLIP 5OUT`（挡拆 (Pick & Roll)）
-8. `CUT 15 SLIP`（挡拆 (Pick & Roll)）
+1. `QUICK 14 HORNS GIVE`（三分 (3PT)）
+2. `QUICK HORNS 2 FLIP`（三分 (3PT)）
+3. `QUICK 4 STS FLARE`（三分 (3PT)）
+4. `QUICK_RIP_ANGLE_STS_3`（三分 (3PT)）
+5. `QUICK 32 GIVE DBL`（三分 (3PT)）
+6. `W QUICK 3 HORNS`（三分 (3PT)）
+7. `QUICK 4 HAMMER`（三分 (3PT)）
+8. `QUICK POINT 2`（三分 (3PT)）
 
 ---
 

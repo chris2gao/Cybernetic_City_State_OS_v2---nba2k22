@@ -21,19 +21,20 @@
 * **主要轮换席深度 (Key Rotation)**：包含 Josh Giddey, Joshua Primo, Dennis Hopson, Dusty Humphries, Tre Jones 等核心功能球员。
 
 ### 1.2 建队思路定调
-* **赢球哲学原型 (`Archetype`)**：`SINGLE_ALPHA_TRIANGLE`
-* **主建队路线**：**【单核甜点区统治 + 三角威胁】以 Michael Jordan 绝对攻坚核心在肘区/腰位/中距离甜点区接球创造影响力，弱侧射手与三角切入惩戒包夹**。
-* **教练战术体系建议**：
+* **赢球哲学原型 (`Archetype`)**：`SINGLE_ALPHA_TRIANGLE` | **BPTI 机制底座**：`R1-P-TRIANGLE_PRE2021`
+* **主建队路线**：**【单核甜点区统治 + 三角威胁】以 Michael Jordan 为绝对攻坚核心（BPTI: R1-P-TRIANGLE_PRE2021），甜点区接球辐射弱侧三角切入与射手**。
+* **知识库 10 维连续配额 (`play_pool_v1.json` 28 槽分配)**：`ISOLATION:7 / PICK_AND_ROLL:5 / OFFSCREEN_SHOT:4 / CUTTING:4 / POST_ATTACK:3 / HANDOFF:1 / HIGH_POST_HUB:1 / PICK_AND_POP:1 / SHORT_ROLL_HUB:1 / SPLIT_CONNECTION:1`
+* **教练战术体系建议（全维度按本队阵容连续派生）**：
   - **PreferredSystem / ActiveSystem**：`Triangle`
   - **模拟侧重进攻重点 (`POE_Offense`)**：`POE_Offense = 6` — **Run Offense Through Scorer (明星带动进攻)** | `POE_Offense_3 = 12 (Limit Transition 极速退防)`
   - **Freelance 1–4 优先级**：`1 (TRI) → 2 (PINCH) → 21 (PACE) → 5 (FOUR_OUT)`
-  - **教练节奏与战术倾向**：`RunPlayTendency: 75`（甜蜜点 `[70, 76]`），`Tempo: 52–58`，`BenchDepth: 9 / BenchUtilization: 60`。
+  - **教练节奏与轮换滑块**：`RunPlayTendency: 73`（甜蜜点 `[70, 76]`），`Tempo: 52–58`，`BenchDepth: 9 / BenchUtilization: 66`，`ZoneUsage: 6 / HelpDefense: 58`。
 
 ### 1.3 有效三分空间指数评估 (Effective Spacing Score Gate)
 * **首发五人射手结构**：首发阵容中共有 **1/5** 名有效三分射手（3PT 能力值 ≥ 78）。
 * **战术配比空间指数**：
-  - 战术手册中三分战术 (Cat 12) + 挡拆外弹三分 (Cat 4) 数量：**9 / 38**。
-  - 占比得分：**23.7%**（按原生目录核算）。
+  - 战术手册中三分战术 (Cat 12) + 挡拆外弹三分 (Cat 4) 数量：**8 / 38**。
+  - 占比得分：**21.1%**（按原生目录核算）。
 * **空间门禁结论**：**【非五外空间体系 (Triangle)，按阵地/防守逻辑配比: PASS】**。
 
 ---
@@ -100,45 +101,45 @@
 ### 4.1 常规主力槽（Regular Slots 0–29，共 28 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 0 | `HIGH 21 UCLA TRI` | 高位背身 (Post High) | Michael Jordan 三角进攻强侧轴心甜点区拿球 |
-| 1 | `HIGH 24 BASE TRI` | 单打 (Isolation) | Michael Jordan 三角进攻强侧轴心甜点区拿球 |
-| 2 | `HIGH 24 TOP TRI` | 高位背身 (Post High) | Michael Jordan 三角进攻强侧轴心甜点区拿球 |
-| 3 | `HIGH 24 WING TRI` | 高位背身 (Post High) | Michael Jordan 三角进攻强侧轴心甜点区拿球 |
-| 4 | `HIGH 5 BASE TRI` | 低位背身 (Post Low) | Michael Jordan 三角进攻强侧轴心甜点区拿球 |
-| 5 | `PUNCH 3 IVERSON` | 后卫背身 (Guard Post) | Michael Jordan 借掩护上提甜点区急停/背身 |
-| 6 | `PUNCH SPURS ZIP 2` | 后卫背身 (Guard Post) | Michael Jordan 借掩护上提甜点区急停/背身 |
-| 7 | `QUICK "1-4" CURL` | 中投 (Mid Range) | Michael Jordan 借掩护上提甜点区急停/背身 |
-| 8 | `QUICK 13 CURL` | 中投 (Mid Range) | Michael Jordan 借掩护上提甜点区急停/背身 |
-| 9 | `QUICK 3 CURL` | 中投 (Mid Range) | Michael Jordan 借掩护上提甜点区急停/背身 |
-| 10 | `PUNCH 12 SPREAD` | 后卫背身 (Guard Post) | Michael Jordan 锋卫腰位背身错位单打 |
-| 11 | `PUNCH 12 SPREAD FIST` | 后卫背身 (Guard Post) | Michael Jordan 锋卫腰位背身错位单打 |
-| 12 | `PUNCH 13 SPREAD` | 后卫背身 (Guard Post) | Michael Jordan 锋卫腰位背身错位单打 |
-| 13 | `PUNCH 5OUT HAWK` | 后卫背身 (Guard Post) | Michael Jordan 锋卫腰位背身错位单打 |
-| 14 | `PUNCH_ELBOW_PIN` | 低位背身 (Post Low) | Michael Jordan 肘区/罚球线单挑与三威胁 |
-| 15 | `QUICK_ELBOW_PIN_35` | 中投 (Mid Range) | Michael Jordan 肘区/罚球线单挑与三威胁 |
-| 16 | `ISO 5OUT PINCH` | 单打 (Isolation) | Michael Jordan 肘区/罚球线单挑与三威胁 |
-| 17 | `QUICK 5OUT FLOPPY` | 三分 (3PT) | 弱侧射手拉开并惩罚对核心包夹 |
-| 18 | `FIST 21 FLARE` | 三分 (3PT) | 弱侧射手拉开并惩罚对核心包夹 |
-| 19 | `FLOPPY` | 三分 (3PT) | 弱侧射手拉开并惩罚对核心包夹 |
-| 20 | `QUICK 12 FLARE` | 三分 (3PT) | 弱侧射手拉开并惩罚对核心包夹 |
-| 21 | `QUICK 12 HAMMER` | 三分 (3PT) | 弱侧射手拉开并惩罚对核心包夹 |
-| 22 | `FIST 15 5OUT SPREAD` | 外弹三分 (Pick & Fade 3PT) | 挡拆外弹三分拓宽中距离甜点区 |
-| 23 | `FIST 5OUT 11` | 外弹三分 (Pick & Fade 3PT) | 挡拆外弹三分拓宽中距离甜点区 |
-| 24 | `FIST 5OUT 5` | 外弹三分 (Pick & Fade 3PT) | 挡拆外弹三分拓宽中距离甜点区 |
-| 25 | `CUT 4 RIP` | 切入 (Cutter) | 三角弱侧背掩护空切终结 |
-| 26 | `CUT UCLA 31 TRI` | 切入 (Cutter) | 三角弱侧背掩护空切终结 |
-| 27 | `PUNCH 15 RIP SLICE` | 低位背身 (Post Low) | 三角弱侧背掩护空切终结 |
+| 0 | `ISO PINCH` | 单打 (Isolation) | 单挑硬解 [pos:1/2/3/4/5] 适配 Michael Jordan/Scottie Pippen 阵容画像 |
+| 1 | `ISO 24 BASE TRI` | 单打 (Isolation) | 单挑硬解 [pos:1/2/3/4/5] 适配 Michael Jordan/Scottie Pippen 阵容画像 |
+| 2 | `ISO 12 SPLIT` | 单打 (Isolation) | 单挑硬解 [pos:1/2/3/5] 适配 Michael Jordan/Scottie Pippen 阵容画像 |
+| 3 | `ISO 1 ICE` | 单打 (Isolation) | 单挑硬解 [pos:1/2/3/4] 适配 Michael Jordan/Scottie Pippen 阵容画像 |
+| 4 | `ISO SPREAD 1` | 单打 (Isolation) | 单挑硬解 [pos:1/2/3/5] 适配 Michael Jordan/Scottie Pippen 阵容画像 |
+| 5 | `ISO 32 QUICK` | 单打 (Isolation) | 单挑硬解 [pos:1/2/3/5] 适配 Michael Jordan/Scottie Pippen 阵容画像 |
+| 6 | `ISO 2 BASE TRI` | 单打 (Isolation) | 单挑硬解 [pos:1/2/3/4/5] 适配 Michael Jordan/Scottie Pippen 阵容画像 |
+| 7 | `FIST UCLA 35 TRI` | 挡拆 (Pick & Roll) | 持球挡拆 [pos:1/2/3/5] 适配 Michael Jordan/Scottie Pippen 阵容画像 |
+| 8 | `FIST 15 CURL` | 挡拆 (Pick & Roll) | 持球挡拆 [pos:1/2/3/4/5] 适配 Michael Jordan/Scottie Pippen 阵容画像 |
+| 9 | `FIST_IVERSON_35` | 挡拆 (Pick & Roll) | 持球挡拆 [pos:1/2/3/4/5] 适配 Michael Jordan/Scottie Pippen 阵容画像 |
+| 10 | `FIST ANGLE HAMMER` | 挡拆 (Pick & Roll) | 持球挡拆 [pos:1/2/3/4/5] 适配 Michael Jordan/Scottie Pippen 阵容画像 |
+| 11 | `FIST 25 GHOST` | 外弹三分 (Pick & Fade 3PT) | 持球挡拆 [pos:1/2/3/4/5] 适配 Michael Jordan/Scottie Pippen 阵容画像 |
+| 12 | `QUICK "1-4" CURL` | 中投 (Mid Range) | 无球掩护投射 [pos:1/2/3/4/5] 适配 Michael Jordan/Scottie Pippen 阵容画像 |
+| 13 | `QUICK 3 CURL` | 中投 (Mid Range) | 无球掩护投射 [pos:2/3/4/5] 适配 Michael Jordan/Scottie Pippen 阵容画像 |
+| 14 | `QUICK 3 CURL DOWN` | 三分 (3PT) | 无球掩护投射 [pos:1/2/3/4/5] 适配 Michael Jordan/Scottie Pippen 阵容画像 |
+| 15 | `QUICK 35 TRI` | 中投 (Mid Range) | 无球掩护投射 [pos:1/2/3/4/5] 适配 Michael Jordan/Scottie Pippen 阵容画像 |
+| 16 | `CUT LOOP 42 DIVE` | 切入 (Cutter) | 无球空切 [pos:1/2/3/4/5] 适配 Michael Jordan/Scottie Pippen 阵容画像 |
+| 17 | `CUT 12 DIVE` | 切入 (Cutter) | 无球空切 [pos:1/2/3/4/5] 适配 Michael Jordan/Scottie Pippen 阵容画像 |
+| 18 | `CUT 15 HOOK ALLEY` | 切入 (Cutter) | 无球空切 [pos:1/2/3/4/5] 适配 Michael Jordan/Scottie Pippen 阵容画像 |
+| 19 | `CUT 5 HORNS DIVE` | 切入 (Cutter) | 无球空切 [pos:1/3/4/5] 适配 Michael Jordan/Scottie Pippen 阵容画像 |
+| 20 | `PUNCH 21 UCLA TRI` | 后卫背身 (Guard Post) | 低位/背身单打 [pos:1/2/3/4/5] 适配 Michael Jordan/Scottie Pippen 阵容画像 |
+| 21 | `PUNCH_IVERSON_2` | 低位背身 (Post Low) | 低位/背身单打 [pos:1/2/3/4/5] 适配 Michael Jordan/Scottie Pippen 阵容画像 |
+| 22 | `PUNCH 3 HAMMER` | 后卫背身 (Guard Post) | 低位/背身单打 [pos:1/2/3/4/5] 适配 Michael Jordan/Scottie Pippen 阵容画像 |
+| 23 | `GIVE 3 CURL` | 手递手 (Handoff) | 手递手配合 [pos:1/2/3/4/5] 适配 Michael Jordan/Scottie Pippen 阵容画像 |
+| 24 | `HIGH 21 UCLA TRI` | 高位背身 (Post High) | 高位策应中轴 [pos:1/2/3/4/5] 适配 Michael Jordan/Scottie Pippen 阵容画像 |
+| 25 | `FIST 14 POP` | 外弹中投 (Pick & Fade Mid) | 挡拆外弹 [pos:1/2/3/4/5] 适配 Michael Jordan/Scottie Pippen 阵容画像 |
+| 26 | `QUICK_STAGGER_FIST_DOUBLE` | 挡拆选项 (P&R Option) | 短顺下二次发牌 [pos:1/2/3/4/5] 适配 Michael Jordan/Scottie Pippen 阵容画像 |
+| 27 | `QUICK 51 SPLIT` | 三分 (3PT) | 弱侧分球连接 [pos:1/2/3/4/5] 适配 Michael Jordan/Scottie Pippen 阵容画像 |
 | 28–29 | *(Empty)* | *(None)* | 保留空槽保持清爽 |
 
 ### 4.2 替补与衔接段槽（Bench Slots 30–49，共 10 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 30 | `GIVE 51 5OUT` | 手递手 (Handoff) | Josh Giddey 替补手递手简单发起 |
-| 31 | `GIVE 52 5OUT` | 手递手 (Handoff) | Josh Giddey 替补手递手简单发起 |
-| 32 | `GIVE 5OUT` | 手递手 (Handoff) | Josh Giddey 替补手递手简单发起 |
-| 33 | `GIVE 5OUT 2` | 手递手 (Handoff) | Josh Giddey 替补手递手简单发起 |
-| 34 | `GIVE 5OUT 3` | 手递手 (Handoff) | Josh Giddey 替补手递手简单发起 |
-| 35 | `GIVE 5OUT 4` | 手递手 (Handoff) | Josh Giddey 替补手递手简单发起 |
+| 30 | `FIST 25 GIVE 43` | 挡拆 (Pick & Roll) | Josh Giddey 替补简洁高容错战术 |
+| 31 | `QUICK IVER BOX 2` | 三分 (3PT) | Josh Giddey 替补简洁高容错战术 |
+| 32 | `FIST 5OUT 5` | 外弹三分 (Pick & Fade 3PT) | Josh Giddey 替补简洁高容错战术 |
+| 33 | `W QUICK 35 CIRCLE` | 三分 (3PT) | Josh Giddey 替补简洁高容错战术 |
+| 34 | `FIST 24 TOP TRI` | 挡拆选项 (P&R Option) | Josh Giddey 替补简洁高容错战术 |
+| 35 | `QUICK 3 SCISSOR` | 三分 (3PT) | Josh Giddey 替补简洁高容错战术 |
 | 36 | `CUT 5 OUT` | 切入 (Cutter) | 核心伤停通用容灾: 无球空切兜底 |
 | 37 | `21 DELAY GIVE` | 手递手 (Handoff) | 核心伤停通用容灾: 拖车手递手发起 |
 | 38 | `FLOPPY` | 三分 (3PT) | 核心伤停通用容灾: 双底线兜出无球三分 |
@@ -149,23 +150,23 @@
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 关键时刻决胜意图 |
 | :---: | :--- | :--- | :--- |
 | 50 | `FIST 5 END` | 末段关键球 (Endgame) | Michael Jordan/Scottie Pippen 决胜时刻专属终结 |
-| 51 | `HIGH 4 PINCH END` | 末段关键球 (Endgame) | Michael Jordan/Scottie Pippen 决胜时刻专属终结 |
-| 52 | `ISO 1 END` | 末段关键球 (Endgame) | Michael Jordan/Scottie Pippen 决胜时刻专属终结 |
-| 53 | `ISO 1 FIST END` | 末段关键球 (Endgame) | Michael Jordan/Scottie Pippen 决胜时刻专属终结 |
-| 54 | `ISO 1 GO END` | 末段关键球 (Endgame) | Michael Jordan/Scottie Pippen 决胜时刻专属终结 |
-| 55 | `PUNCH 14 SLIP END` | 末段关键球 (Endgame) | Michael Jordan/Scottie Pippen 决胜时刻专属终结 |
+| 51 | `PUNCH 32 FIST END` | 末段关键球 (Endgame) | Michael Jordan/Scottie Pippen 决胜时刻专属终结 |
+| 52 | `PUNCH 14 SLIP END` | 末段关键球 (Endgame) | Michael Jordan/Scottie Pippen 决胜时刻专属终结 |
+| 53 | `QUICK 12 END` | 末段关键球 (Endgame) | Michael Jordan/Scottie Pippen 决胜时刻专属终结 |
+| 54 | `HIGH 4 PINCH END` | 末段关键球 (Endgame) | Michael Jordan/Scottie Pippen 决胜时刻专属终结 |
+| 55 | `ISO 1 END` | 末段关键球 (Endgame) | Michael Jordan/Scottie Pippen 决胜时刻专属终结 |
 | 56–59 | *(Empty)* | *(None)* | 保留空槽 |
 
 ### 4.4 收藏快捷槽推荐（Favorite Slots 60–67，共 8 槽）
 > 建议在游戏中设为本队最高频的 8 条核心战术：
-1. `HIGH 21 UCLA TRI`（高位背身 (Post High)）
-2. `HIGH 24 BASE TRI`（单打 (Isolation)）
-3. `HIGH 24 TOP TRI`（高位背身 (Post High)）
-4. `HIGH 24 WING TRI`（高位背身 (Post High)）
-5. `HIGH 5 BASE TRI`（低位背身 (Post Low)）
-6. `PUNCH 3 IVERSON`（后卫背身 (Guard Post)）
-7. `PUNCH SPURS ZIP 2`（后卫背身 (Guard Post)）
-8. `QUICK "1-4" CURL`（中投 (Mid Range)）
+1. `ISO PINCH`（单打 (Isolation)）
+2. `ISO 24 BASE TRI`（单打 (Isolation)）
+3. `ISO 12 SPLIT`（单打 (Isolation)）
+4. `ISO 1 ICE`（单打 (Isolation)）
+5. `ISO SPREAD 1`（单打 (Isolation)）
+6. `ISO 32 QUICK`（单打 (Isolation)）
+7. `ISO 2 BASE TRI`（单打 (Isolation)）
+8. `FIST UCLA 35 TRI`（挡拆 (Pick & Roll)）
 
 ---
 

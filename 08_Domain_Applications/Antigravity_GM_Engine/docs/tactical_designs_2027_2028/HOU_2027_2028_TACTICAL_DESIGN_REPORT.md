@@ -21,13 +21,14 @@
 * **主要轮换席深度 (Key Rotation)**：包含 Vernon Maxwell, Bogdan Bogdanovic, Otis Thorpe, Marcus Smart, Alperen Sengun 等核心功能球员。
 
 ### 1.2 建队思路定调
-* **赢球哲学原型 (`Archetype`)**：`DUAL_STAR_INSIDE_OUT`
-* **主建队路线**：**【双核内外联动】Ja Morant 外线持球牵制 + Hakeem Olajuwon 内线高低位终结，挡拆短顺下与错位单打双轴驱动**。
-* **教练战术体系建议**：
+* **赢球哲学原型 (`Archetype`)**：`DUAL_STAR_INSIDE_OUT` | **BPTI 机制底座**：`R1-P-ADAPTIVE_PRE2021`
+* **主建队路线**：**【双核内外联动】Ja Morant 外线牵制 + Hakeem Olajuwon 内线高低位终结，挡拆与低位双轴驱动**。
+* **知识库 10 维连续配额 (`play_pool_v1.json` 28 槽分配)**：`PICK_AND_ROLL:5 / ISOLATION:5 / OFFSCREEN_SHOT:4 / CUTTING:4 / HANDOFF:2 / HIGH_POST_HUB:2 / PICK_AND_POP:2 / SHORT_ROLL_HUB:2 / POST_ATTACK:1 / SPLIT_CONNECTION:1`
+* **教练战术体系建议（全维度按本队阵容连续派生）**：
   - **PreferredSystem / ActiveSystem**：`Pace & Space`
   - **模拟侧重进攻重点 (`POE_Offense`)**：`POE_Offense = 4` — **Pick & Roll Offense (挡拆进攻)** | `POE_Offense_3 = 12 (Limit Transition 极速退防)`
   - **Freelance 1–4 优先级**：`21 (PACE) → 5 (FOUR_OUT) → 16 (WARRIORS) → 18 (FLOW)`
-  - **教练节奏与战术倾向**：`RunPlayTendency: 75`（甜蜜点 `[70, 76]`），`Tempo: 56–64`，`BenchDepth: 9 / BenchUtilization: 60`。
+  - **教练节奏与轮换滑块**：`RunPlayTendency: 73`（甜蜜点 `[70, 76]`），`Tempo: 58–64`，`BenchDepth: 9 / BenchUtilization: 63`，`ZoneUsage: 5 / HelpDefense: 56`。
 
 ### 1.3 有效三分空间指数评估 (Effective Spacing Score Gate)
 * **首发五人射手结构**：首发阵容中共有 **3/5** 名有效三分射手（3PT 能力值 ≥ 78）。
@@ -100,45 +101,45 @@
 ### 4.1 常规主力槽（Regular Slots 0–29，共 28 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 0 | `FIST 45 CNR 5OUT` | 挡拆选项 (P&R Option) | Ja Morant+Hakeem Olajuwon 双核高位挡拆多选项 |
-| 1 | `FIST 51 5OUT STS` | 挡拆选项 (P&R Option) | Ja Morant+Hakeem Olajuwon 双核高位挡拆多选项 |
-| 2 | `FIST 5OUT 4` | 挡拆选项 (P&R Option) | Ja Morant+Hakeem Olajuwon 双核高位挡拆多选项 |
-| 3 | `FIST "1-4" SHORT` | 挡拆选项 (P&R Option) | Ja Morant+Hakeem Olajuwon 双核高位挡拆多选项 |
-| 4 | `FIST 4 SHORT` | 挡拆选项 (P&R Option) | Ja Morant+Hakeem Olajuwon 双核高位挡拆多选项 |
-| 5 | `FIST 25 SLIP 5OUT` | 挡拆 (Pick & Roll) | Hakeem Olajuwon 顺下吃饼/假掩护滑切 |
-| 6 | `CUT 15 SLIP` | 挡拆 (Pick & Roll) | Hakeem Olajuwon 顺下吃饼/假掩护滑切 |
-| 7 | `FIST 15 SLIP` | 挡拆 (Pick & Roll) | Hakeem Olajuwon 顺下吃饼/假掩护滑切 |
-| 8 | `FIST 21 SLIP` | 挡拆 (Pick & Roll) | Hakeem Olajuwon 顺下吃饼/假掩护滑切 |
-| 9 | `FIST 15 5OUT SPREAD` | 外弹三分 (Pick & Fade 3PT) | 外弹三分拉开禁区双核空间 |
-| 10 | `FIST 5OUT 11` | 外弹三分 (Pick & Fade 3PT) | 外弹三分拉开禁区双核空间 |
-| 11 | `FIST 5OUT 5` | 外弹三分 (Pick & Fade 3PT) | 外弹三分拉开禁区双核空间 |
-| 12 | `FIST 1 POP` | 外弹三分 (Pick & Fade 3PT) | 外弹三分拉开禁区双核空间 |
-| 13 | `HIGH 5OUT` | 高位背身 (Post High) | Hakeem Olajuwon 低位/高位背身单打牵制 |
-| 14 | `PUNCH 5OUT` | 低位背身 (Post Low) | Hakeem Olajuwon 低位/高位背身单打牵制 |
-| 15 | `PUNCH 5OUT 2` | 低位背身 (Post Low) | Hakeem Olajuwon 低位/高位背身单打牵制 |
-| 16 | `PUNCH 5OUT 3` | 低位背身 (Post Low) | Hakeem Olajuwon 低位/高位背身单打牵制 |
-| 17 | `GIVE 51 5OUT` | 手递手 (Handoff) | 双核手递手无缝交接发起 |
-| 18 | `GIVE 52 5OUT` | 手递手 (Handoff) | 双核手递手无缝交接发起 |
-| 19 | `QUICK 5OUT` | 三分 (3PT) | 空间指数门禁保障 (>=35%) |
-| 20 | `QUICK 3 RIP 5OUT` | 三分 (3PT) | 空间指数门禁保障 (>=35%) |
-| 21 | `QUICK 4 STS FLARE` | 三分 (3PT) | 弱侧射手群接应双核分球 |
-| 22 | `QUICK 5OUT FLOPPY` | 三分 (3PT) | 弱侧射手群接应双核分球 |
-| 23 | `FIST 21 FLARE` | 三分 (3PT) | 弱侧射手群接应双核分球 |
-| 24 | `FLOPPY` | 三分 (3PT) | 弱侧射手群接应双核分球 |
-| 25 | `QUICK 12 FIST STS` | 三分 (3PT) | 弱侧射手群接应双核分球 |
-| 26 | `QUICK 12 FLARE` | 三分 (3PT) | 弱侧射手群接应双核分球 |
-| 27 | `QUICK 12 HAMMER` | 三分 (3PT) | 弱侧射手群接应双核分球 |
+| 0 | `FIST 15 FLARE` | 挡拆 (Pick & Roll) | 持球挡拆 [pos:1/2/3/4/5] 适配 Ja Morant/Hakeem Olajuwon 阵容画像 |
+| 1 | `FIST 5OUT 9` | 挡拆 (Pick & Roll) | 持球挡拆 [pos:1/2/3/5] 适配 Ja Morant/Hakeem Olajuwon 阵容画像 |
+| 2 | `FIST 83 GIVE 31` | 外弹三分 (Pick & Fade 3PT) | 持球挡拆 [pos:1/2/3/4/5] 适配 Ja Morant/Hakeem Olajuwon 阵容画像 |
+| 3 | `FIST 14 SIDE STS` | 外弹三分 (Pick & Fade 3PT) | 持球挡拆 [pos:1/2/3/4/5] 适配 Ja Morant/Hakeem Olajuwon 阵容画像 |
+| 4 | `FIST 24 GIVE SWING` | 挡拆选项 (P&R Option) | 持球挡拆 [pos:1/2/3/4/5] 适配 Ja Morant/Hakeem Olajuwon 阵容画像 |
+| 5 | `ISO 52 HORNS GIVE` | 单打 (Isolation) | 单挑硬解 [pos:1/2/4/5] 适配 Ja Morant/Hakeem Olajuwon 阵容画像 |
+| 6 | `ISO 5OUT 7` | 单打 (Isolation) | 单挑硬解 [pos:1/2/3/4/5] 适配 Ja Morant/Hakeem Olajuwon 阵容画像 |
+| 7 | `ISO 1 SWING` | 单打 (Isolation) | 单挑硬解 [pos:1/2/3/4/5] 适配 Ja Morant/Hakeem Olajuwon 阵容画像 |
+| 8 | `ISO POINT` | 单打 (Isolation) | 单挑硬解 [pos:1/3/4/5] 适配 Ja Morant/Hakeem Olajuwon 阵容画像 |
+| 9 | `ISO 1 GO` | 单打 (Isolation) | 单挑硬解 [pos:1/2/5] 适配 Ja Morant/Hakeem Olajuwon 阵容画像 |
+| 10 | `QUICK 4 HORNS FLARE` | 三分 (3PT) | 无球掩护投射 [pos:1/2/4/5] 适配 Ja Morant/Hakeem Olajuwon 阵容画像 |
+| 11 | `QUICK_RIP_ANGLE_STS_3` | 三分 (3PT) | 无球掩护投射 [pos:1/2/3/4/5] 适配 Ja Morant/Hakeem Olajuwon 阵容画像 |
+| 12 | `QUICK 14 HORNS GIVE` | 三分 (3PT) | 无球掩护投射 [pos:1/2/4/5] 适配 Ja Morant/Hakeem Olajuwon 阵容画像 |
+| 13 | `QUICK 4 STS FLARE` | 三分 (3PT) | 无球掩护投射 [pos:1/2/4/5] 适配 Ja Morant/Hakeem Olajuwon 阵容画像 |
+| 14 | `CUT ALLEY 12 GIVE` | 切入 (Cutter) | 无球空切 [pos:1/2/4/5] 适配 Ja Morant/Hakeem Olajuwon 阵容画像 |
+| 15 | `CUT 5 GIVE ALLEY` | 切入 (Cutter) | 无球空切 [pos:1/2/3/4/5] 适配 Ja Morant/Hakeem Olajuwon 阵容画像 |
+| 16 | `CUT 5 HORNS DIVE` | 切入 (Cutter) | 无球空切 [pos:1/3/4/5] 适配 Ja Morant/Hakeem Olajuwon 阵容画像 |
+| 17 | `CUT 15 SLIP` | 挡拆 (Pick & Roll) | 无球空切 [pos:1/2/3/4/5] 适配 Ja Morant/Hakeem Olajuwon 阵容画像 |
+| 18 | `GIVE 42 HORNS FIST` | 手递手 (Handoff) | 手递手配合 [pos:1/2/4/5] 适配 Ja Morant/Hakeem Olajuwon 阵容画像 |
+| 19 | `GIVE 43 SERIES` | 手递手 (Handoff) | 手递手配合 [pos:1/2/3/4/5] 适配 Ja Morant/Hakeem Olajuwon 阵容画像 |
+| 20 | `PUNCH 45 ELBOW RIP` | 低位背身 (Post Low) | 高位策应中轴 [pos:1/2/3/4/5] 适配 Ja Morant/Hakeem Olajuwon 阵容画像 |
+| 21 | `FIST 41 ELBOW RIP` | 外弹三分 (Pick & Fade 3PT) | 高位策应中轴 [pos:1/3/4/5] 适配 Ja Morant/Hakeem Olajuwon 阵容画像 |
+| 22 | `FIST 4 POP` | 外弹三分 (Pick & Fade 3PT) | 挡拆外弹 [pos:1/2/3/4/5] 适配 Ja Morant/Hakeem Olajuwon 阵容画像 |
+| 23 | `W FIST 15 POP SLIP` | 外弹三分 (Pick & Fade 3PT) | 挡拆外弹 [pos:1/2/3/4/5] 适配 Ja Morant/Hakeem Olajuwon 阵容画像 |
+| 24 | `QUICK_STAGGER_FIST_DOUBLE` | 挡拆选项 (P&R Option) | 短顺下二次发牌 [pos:1/2/3/4/5] 适配 Ja Morant/Hakeem Olajuwon 阵容画像 |
+| 25 | `FIST 5 SHORT ROLL` | 挡拆 (Pick & Roll) | 短顺下二次发牌 [pos:1/2/3/4/5] 适配 Ja Morant/Hakeem Olajuwon 阵容画像 |
+| 26 | `QUICK GIVE HAMMER` | 三分 (3PT) | 空间指数门禁保障 (>=35%) |
+| 27 | `QUICK HORNS SPLIT` | 三分 (3PT) | 弱侧分球连接 [pos:1/3/4] 适配 Ja Morant/Hakeem Olajuwon 阵容画像 |
 | 28–29 | *(Empty)* | *(None)* | 保留空槽保持清爽 |
 
 ### 4.2 替补与衔接段槽（Bench Slots 30–49，共 10 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 30 | `GIVE 5OUT 3` | 手递手 (Handoff) | Vernon Maxwell 替补手递手简单发起 |
-| 31 | `GIVE 5OUT 4` | 手递手 (Handoff) | Vernon Maxwell 替补手递手简单发起 |
-| 32 | `GIVE 5OUT 5` | 手递手 (Handoff) | Vernon Maxwell 替补手递手简单发起 |
-| 33 | `GIVE 5OUT 6` | 手递手 (Handoff) | Vernon Maxwell 替补手递手简单发起 |
-| 34 | `GIVE 5OUT 7` | 手递手 (Handoff) | Vernon Maxwell 替补手递手简单发起 |
-| 35 | `GIVE 5OUT 8` | 手递手 (Handoff) | Vernon Maxwell 替补手递手简单发起 |
+| 30 | `FIST 25 QUICK 2` | 挡拆选项 (P&R Option) | Vernon Maxwell 替补简洁高容错战术 |
+| 31 | `GIVE HORNS FLIP 53` | 手递手 (Handoff) | Vernon Maxwell 替补简洁高容错战术 |
+| 32 | `FIST 5 SIDE HIGH` | 挡拆 (Pick & Roll) | Vernon Maxwell 替补简洁高容错战术 |
+| 33 | `QUICK PISTON SNAP` | 三分 (3PT) | Vernon Maxwell 替补简洁高容错战术 |
+| 34 | `FIST 15 ANGLE` | 挡拆 (Pick & Roll) | Vernon Maxwell 替补简洁高容错战术 |
+| 35 | `QUICK_ELBOW_SLIP_32` | 三分 (3PT) | Vernon Maxwell 替补简洁高容错战术 |
 | 36 | `CUT 5 OUT` | 切入 (Cutter) | 核心伤停通用容灾: 无球空切兜底 |
 | 37 | `21 DELAY GIVE` | 手递手 (Handoff) | 核心伤停通用容灾: 拖车手递手发起 |
 | 38 | `FLOPPY` | 三分 (3PT) | 核心伤停通用容灾: 双底线兜出无球三分 |
@@ -148,24 +149,24 @@
 ### 4.3 末段关键球槽（Endgame Slots 50–59，共 6 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 关键时刻决胜意图 |
 | :---: | :--- | :--- | :--- |
-| 50 | `FIST 5 END` | 末段关键球 (Endgame) | Ja Morant/Hakeem Olajuwon 决胜时刻专属终结 |
+| 50 | `ISO 1 FIST END` | 末段关键球 (Endgame) | Ja Morant/Hakeem Olajuwon 决胜时刻专属终结 |
 | 51 | `HIGH 4 PINCH END` | 末段关键球 (Endgame) | Ja Morant/Hakeem Olajuwon 决胜时刻专属终结 |
-| 52 | `ISO 1 END` | 末段关键球 (Endgame) | Ja Morant/Hakeem Olajuwon 决胜时刻专属终结 |
-| 53 | `ISO 1 FIST END` | 末段关键球 (Endgame) | Ja Morant/Hakeem Olajuwon 决胜时刻专属终结 |
-| 54 | `ISO 1 GO END` | 末段关键球 (Endgame) | Ja Morant/Hakeem Olajuwon 决胜时刻专属终结 |
-| 55 | `PUNCH 14 SLIP END` | 末段关键球 (Endgame) | Ja Morant/Hakeem Olajuwon 决胜时刻专属终结 |
+| 52 | `ISO 1 GO END` | 末段关键球 (Endgame) | Ja Morant/Hakeem Olajuwon 决胜时刻专属终结 |
+| 53 | `PUNCH 14 SLIP END` | 末段关键球 (Endgame) | Ja Morant/Hakeem Olajuwon 决胜时刻专属终结 |
+| 54 | `ISO 1 END` | 末段关键球 (Endgame) | Ja Morant/Hakeem Olajuwon 决胜时刻专属终结 |
+| 55 | `FIST 5 END` | 末段关键球 (Endgame) | Ja Morant/Hakeem Olajuwon 决胜时刻专属终结 |
 | 56–59 | *(Empty)* | *(None)* | 保留空槽 |
 
 ### 4.4 收藏快捷槽推荐（Favorite Slots 60–67，共 8 槽）
 > 建议在游戏中设为本队最高频的 8 条核心战术：
-1. `FIST 45 CNR 5OUT`（挡拆选项 (P&R Option)）
-2. `FIST 51 5OUT STS`（挡拆选项 (P&R Option)）
-3. `FIST 5OUT 4`（挡拆选项 (P&R Option)）
-4. `FIST "1-4" SHORT`（挡拆选项 (P&R Option)）
-5. `FIST 4 SHORT`（挡拆选项 (P&R Option)）
-6. `FIST 25 SLIP 5OUT`（挡拆 (Pick & Roll)）
-7. `CUT 15 SLIP`（挡拆 (Pick & Roll)）
-8. `FIST 15 SLIP`（挡拆 (Pick & Roll)）
+1. `FIST 15 FLARE`（挡拆 (Pick & Roll)）
+2. `FIST 5OUT 9`（挡拆 (Pick & Roll)）
+3. `FIST 83 GIVE 31`（外弹三分 (Pick & Fade 3PT)）
+4. `FIST 14 SIDE STS`（外弹三分 (Pick & Fade 3PT)）
+5. `FIST 24 GIVE SWING`（挡拆选项 (P&R Option)）
+6. `ISO 52 HORNS GIVE`（单打 (Isolation)）
+7. `ISO 5OUT 7`（单打 (Isolation)）
+8. `ISO 1 SWING`（单打 (Isolation)）
 
 ---
 

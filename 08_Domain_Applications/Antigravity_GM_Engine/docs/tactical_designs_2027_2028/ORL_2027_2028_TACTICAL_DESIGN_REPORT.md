@@ -21,19 +21,20 @@
 * **主要轮换席深度 (Key Rotation)**：包含 Nate Johnston, Scott Skiles, Sam Vincent, Franz Wagner, Jevon Carter 等核心功能球员。
 
 ### 1.2 建队思路定调
-* **赢球哲学原型 (`Archetype`)**：`ALPHA_PNR_ENGINE`
-* **主建队路线**：**【高速挡拆反击流】依托 Jalen Suggs 推进速度打早攻挡拆与空接切入，规避阵地空间不足**。
-* **教练战术体系建议**：
+* **赢球哲学原型 (`Archetype`)**：`ALPHA_PNR_ENGINE` | **BPTI 机制底座**：`R1-P-PNR_PRE2021`
+* **主建队路线**：**【高速挡拆反击流】依托 Jalen Suggs 推进速度打早攻挡拆与空接切入，规避阵地空间短板**。
+* **知识库 10 维连续配额 (`play_pool_v1.json` 28 槽分配)**：`OFFSCREEN_SHOT:7 / PICK_AND_ROLL:5 / ISOLATION:5 / CUTTING:4 / HANDOFF:2 / HIGH_POST_HUB:2 / SPLIT_CONNECTION:2 / SHORT_ROLL_HUB:1`
+* **教练战术体系建议（全维度按本队阵容连续派生）**：
   - **PreferredSystem / ActiveSystem**：`Seven Seconds`
   - **模拟侧重进攻重点 (`POE_Offense`)**：`POE_Offense = 4` — **Pick & Roll Offense (挡拆进攻)** | `POE_Offense_3 = 12 (Limit Transition 极速退防)`
   - **Freelance 1–4 优先级**：`24 (SEVEN_SECONDS) → 21 (PACE) → 5 (FOUR_OUT) → 16 (WARRIORS)`
-  - **教练节奏与战术倾向**：`RunPlayTendency: 75`（甜蜜点 `[70, 76]`），`Tempo: 62–70`，`BenchDepth: 9 / BenchUtilization: 60`。
+  - **教练节奏与轮换滑块**：`RunPlayTendency: 72`（甜蜜点 `[70, 76]`），`Tempo: 63–70`，`BenchDepth: 9 / BenchUtilization: 66`，`ZoneUsage: 8 / HelpDefense: 55`。
 
 ### 1.3 有效三分空间指数评估 (Effective Spacing Score Gate)
 * **首发五人射手结构**：首发阵容中共有 **2/5** 名有效三分射手（3PT 能力值 ≥ 78）。
 * **战术配比空间指数**：
-  - 战术手册中三分战术 (Cat 12) + 挡拆外弹三分 (Cat 4) 数量：**15 / 38**。
-  - 占比得分：**39.5%**（按原生目录核算）。
+  - 战术手册中三分战术 (Cat 12) + 挡拆外弹三分 (Cat 4) 数量：**14 / 38**。
+  - 占比得分：**36.8%**（按原生目录核算）。
 * **空间门禁结论**：**【有效三分空间指数门禁: PASS 达标】**。
 
 ---
@@ -100,45 +101,45 @@
 ### 4.1 常规主力槽（Regular Slots 0–29，共 28 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 0 | `FIST 51 5OUT STS` | 挡拆选项 (P&R Option) | Jalen Suggs 持球大核五外挡拆多分支阅读 |
-| 1 | `FIST 45 CNR 5OUT` | 挡拆选项 (P&R Option) | Jalen Suggs 持球大核五外挡拆多分支阅读 |
-| 2 | `FIST 5OUT 4` | 挡拆选项 (P&R Option) | Jalen Suggs 持球大核五外挡拆多分支阅读 |
-| 3 | `FIST "1-4" SHORT` | 挡拆选项 (P&R Option) | Jalen Suggs 持球大核五外挡拆多分支阅读 |
-| 4 | `FIST 14 STS DOWN` | 挡拆选项 (P&R Option) | Jalen Suggs 持球大核五外挡拆多分支阅读 |
-| 5 | `FIST 25 SLIP 5OUT` | 挡拆 (Pick & Roll) | Jalen Suggs+Wendell Carter Jr. 顺下吃饼/滑切 |
-| 6 | `FIST 25 5OUT` | 挡拆 (Pick & Roll) | Jalen Suggs+Wendell Carter Jr. 顺下吃饼/滑切 |
-| 7 | `FIST 25 5OUT DOWN` | 挡拆 (Pick & Roll) | Jalen Suggs+Wendell Carter Jr. 顺下吃饼/滑切 |
-| 8 | `FIST 15 5OUT SPREAD` | 外弹三分 (Pick & Fade 3PT) | 外弹三分拉开五外突破跑道 |
-| 9 | `FIST 5OUT 11` | 外弹三分 (Pick & Fade 3PT) | 外弹三分拉开五外突破跑道 |
-| 10 | `FIST 5OUT 5` | 外弹三分 (Pick & Fade 3PT) | 外弹三分拉开五外突破跑道 |
-| 11 | `FIST 1 POP` | 外弹三分 (Pick & Fade 3PT) | 外弹三分拉开五外突破跑道 |
-| 12 | `FIST 12 GET` | 外弹三分 (Pick & Fade 3PT) | 外弹三分拉开五外突破跑道 |
-| 13 | `FIST 12 POP` | 外弹三分 (Pick & Fade 3PT) | 外弹三分拉开五外突破跑道 |
-| 14 | `ISO 5OUT` | 单打 (Isolation) | Jalen Suggs 清空单侧硬解 |
-| 15 | `ISO 5OUT 2` | 单打 (Isolation) | Jalen Suggs 清空单侧硬解 |
-| 16 | `ISO 5OUT 3` | 单打 (Isolation) | Jalen Suggs 清空单侧硬解 |
-| 17 | `GIVE 51 5OUT` | 手递手 (Handoff) | 手递手换防点名 |
-| 18 | `GIVE 52 5OUT` | 手递手 (Handoff) | 手递手换防点名 |
-| 19 | `GIVE 5OUT` | 手递手 (Handoff) | 手递手换防点名 |
-| 20 | `QUICK 5OUT FLOPPY` | 三分 (3PT) | 底角与侧翼三分接应核心分球 |
-| 21 | `FIST 21 FLARE` | 三分 (3PT) | 底角与侧翼三分接应核心分球 |
-| 22 | `FLOPPY` | 三分 (3PT) | 底角与侧翼三分接应核心分球 |
-| 23 | `QUICK 12 FLARE` | 三分 (3PT) | 底角与侧翼三分接应核心分球 |
-| 24 | `QUICK 12 HAMMER` | 三分 (3PT) | 底角与侧翼三分接应核心分球 |
-| 25 | `QUICK 12 HAMMER SNAP` | 三分 (3PT) | 底角与侧翼三分接应核心分球 |
-| 26 | `QUICK 13 FLARE` | 三分 (3PT) | 底角与侧翼三分接应核心分球 |
-| 27 | `QUICK 13 HORNS FLARE 2` | 三分 (3PT) | 底角与侧翼三分接应核心分球 |
+| 0 | `QUICK HORNS SPLIT` | 三分 (3PT) | 无球掩护投射 [pos:1/3/4] 适配 Jalen Suggs/Terry Catledge 阵容画像 |
+| 1 | `QUICK 5OUT FLOPPY` | 三分 (3PT) | 无球掩护投射 [pos:1/2/3/4/5] 适配 Jalen Suggs/Terry Catledge 阵容画像 |
+| 2 | `QUICK 3 RIP 5OUT` | 三分 (3PT) | 无球掩护投射 [pos:1/2/3/4/5] 适配 Jalen Suggs/Terry Catledge 阵容画像 |
+| 3 | `QUICK DELAY SLIP` | 三分 (3PT) | 无球掩护投射 [pos:1/2/3/4/5] 适配 Jalen Suggs/Terry Catledge 阵容画像 |
+| 4 | `QUICK 5OUT 2` | 三分 (3PT) | 无球掩护投射 [pos:1/2/3/4] 适配 Jalen Suggs/Terry Catledge 阵容画像 |
+| 5 | `QUICK 12 STS` | 三分 (3PT) | 无球掩护投射 [pos:1/2/3/4/5] 适配 Jalen Suggs/Terry Catledge 阵容画像 |
+| 6 | `QUICK POINT 4` | 三分 (3PT) | 无球掩护投射 [pos:1/2/3/4/5] 适配 Jalen Suggs/Terry Catledge 阵容画像 |
+| 7 | `FIST 25 SLIP 5OUT` | 挡拆 (Pick & Roll) | 持球挡拆 [pos:1/2/3/4/5] 适配 Jalen Suggs/Terry Catledge 阵容画像 |
+| 8 | `FIST 5 SHORT CNR DOWN` | 挡拆选项 (P&R Option) | 持球挡拆 [pos:1/3/4/5] 适配 Jalen Suggs/Terry Catledge 阵容画像 |
+| 9 | `FIST HORNS FLIP 53` | 挡拆 (Pick & Roll) | 持球挡拆 [pos:1/2/3/4/5] 适配 Jalen Suggs/Terry Catledge 阵容画像 |
+| 10 | `FIST 14 HORNS` | 外弹三分 (Pick & Fade 3PT) | 持球挡拆 [pos:1/2/4/5] 适配 Jalen Suggs/Terry Catledge 阵容画像 |
+| 11 | `FIST 15 GIVE HORNS` | 挡拆 (Pick & Roll) | 持球挡拆 [pos:1/2/4/5] 适配 Jalen Suggs/Terry Catledge 阵容画像 |
+| 12 | `ISO 5OUT 7` | 单打 (Isolation) | 单挑硬解 [pos:1/2/3/4/5] 适配 Jalen Suggs/Terry Catledge 阵容画像 |
+| 13 | `ISO 5OUT 3` | 单打 (Isolation) | 单挑硬解 [pos:1/2/3/4/5] 适配 Jalen Suggs/Terry Catledge 阵容画像 |
+| 14 | `ISO 2 SIDE` | 单打 (Isolation) | 单挑硬解 [pos:1/2/3/4/5] 适配 Jalen Suggs/Terry Catledge 阵容画像 |
+| 15 | `ISO 12 SIDE` | 单打 (Isolation) | 单挑硬解 [pos:1/2/3/4/5] 适配 Jalen Suggs/Terry Catledge 阵容画像 |
+| 16 | `ISO 5OUT` | 单打 (Isolation) | 单挑硬解 [pos:1/2/3/4/5] 适配 Jalen Suggs/Terry Catledge 阵容画像 |
+| 17 | `CUT ELBOW 54` | 切入 (Cutter) | 无球空切 [pos:1/2/3/4/5] 适配 Jalen Suggs/Terry Catledge 阵容画像 |
+| 18 | `CUT FLY ALLEY` | 切入 (Cutter) | 无球空切 [pos:1/2/3/4/5] 适配 Jalen Suggs/Terry Catledge 阵容画像 |
+| 19 | `CUT POINT 2` | 切入 (Cutter) | 无球空切 [pos:1/2/3/4/5] 适配 Jalen Suggs/Terry Catledge 阵容画像 |
+| 20 | `CUT HAWKS 15 ALLEY` | 切入 (Cutter) | 无球空切 [pos:1/2/3/4/5] 适配 Jalen Suggs/Terry Catledge 阵容画像 |
+| 21 | `GIVE 5OUT 8` | 手递手 (Handoff) | 手递手配合 [pos:1/2/3/4/5] 适配 Jalen Suggs/Terry Catledge 阵容画像 |
+| 22 | `GIVE 53 HORNS QUICK` | 手递手 (Handoff) | 手递手配合 [pos:1/2/3/4/5] 适配 Jalen Suggs/Terry Catledge 阵容画像 |
+| 23 | `HIGH 15 SPREAD` | 高位背身 (Post High) | 高位策应中轴 [pos:1/2/3/4/5] 适配 Jalen Suggs/Terry Catledge 阵容画像 |
+| 24 | `QUICK POINT 3` | 三分 (3PT) | 空间指数门禁保障 (>=35%) |
+| 25 | `QUICK 51 SPLIT` | 三分 (3PT) | 弱侧分球连接 [pos:1/2/3/4/5] 适配 Jalen Suggs/Terry Catledge 阵容画像 |
+| 26 | `FIST 91 HORNS SIDE` | 外弹三分 (Pick & Fade 3PT) | 空间指数门禁保障 (>=35%) |
+| 27 | `FIST 62 HORNS NASH` | 外弹三分 (Pick & Fade 3PT) | 空间指数门禁保障 (>=35%) |
 | 28–29 | *(Empty)* | *(None)* | 保留空槽保持清爽 |
 
 ### 4.2 替补与衔接段槽（Bench Slots 30–49，共 10 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 30 | `GIVE 5OUT 2` | 手递手 (Handoff) | Nate Johnston 替补手递手简单发起 |
-| 31 | `GIVE 5OUT 3` | 手递手 (Handoff) | Nate Johnston 替补手递手简单发起 |
-| 32 | `GIVE 5OUT 4` | 手递手 (Handoff) | Nate Johnston 替补手递手简单发起 |
-| 33 | `GIVE 5OUT 5` | 手递手 (Handoff) | Nate Johnston 替补手递手简单发起 |
-| 34 | `GIVE 5OUT 6` | 手递手 (Handoff) | Nate Johnston 替补手递手简单发起 |
-| 35 | `GIVE 5OUT 7` | 手递手 (Handoff) | Nate Johnston 替补手递手简单发起 |
+| 30 | `FIST 15 GIVE` | 挡拆 (Pick & Roll) | Nate Johnston 替补简洁高容错战术 |
+| 31 | `GIVE 32 FIST 21` | 手递手 (Handoff) | Nate Johnston 替补简洁高容错战术 |
+| 32 | `GIVE 52 HOLD` | 手递手 (Handoff) | Nate Johnston 替补简洁高容错战术 |
+| 33 | `CUT ALLEY 12 GIVE` | 切入 (Cutter) | Nate Johnston 替补简洁高容错战术 |
+| 34 | `QUICK PISTON SNAP` | 三分 (3PT) | Nate Johnston 替补简洁高容错战术 |
+| 35 | `FIST FLY ALLEY` | 挡拆 (Pick & Roll) | Nate Johnston 替补简洁高容错战术 |
 | 36 | `CUT 5 OUT` | 切入 (Cutter) | 核心伤停通用容灾: 无球空切兜底 |
 | 37 | `21 DELAY GIVE` | 手递手 (Handoff) | 核心伤停通用容灾: 拖车手递手发起 |
 | 38 | `FLOPPY` | 三分 (3PT) | 核心伤停通用容灾: 双底线兜出无球三分 |
@@ -149,23 +150,23 @@
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 关键时刻决胜意图 |
 | :---: | :--- | :--- | :--- |
 | 50 | `FIST 5 END` | 末段关键球 (Endgame) | Jalen Suggs/Terry Catledge 决胜时刻专属终结 |
-| 51 | `HIGH 4 PINCH END` | 末段关键球 (Endgame) | Jalen Suggs/Terry Catledge 决胜时刻专属终结 |
-| 52 | `ISO 1 END` | 末段关键球 (Endgame) | Jalen Suggs/Terry Catledge 决胜时刻专属终结 |
-| 53 | `ISO 1 FIST END` | 末段关键球 (Endgame) | Jalen Suggs/Terry Catledge 决胜时刻专属终结 |
-| 54 | `ISO 1 GO END` | 末段关键球 (Endgame) | Jalen Suggs/Terry Catledge 决胜时刻专属终结 |
-| 55 | `PUNCH 14 SLIP END` | 末段关键球 (Endgame) | Jalen Suggs/Terry Catledge 决胜时刻专属终结 |
+| 51 | `ISO 1 END` | 末段关键球 (Endgame) | Jalen Suggs/Terry Catledge 决胜时刻专属终结 |
+| 52 | `PUNCH 14 SLIP END` | 末段关键球 (Endgame) | Jalen Suggs/Terry Catledge 决胜时刻专属终结 |
+| 53 | `ISO 1 GO END` | 末段关键球 (Endgame) | Jalen Suggs/Terry Catledge 决胜时刻专属终结 |
+| 54 | `QUICK 12 END` | 末段关键球 (Endgame) | Jalen Suggs/Terry Catledge 决胜时刻专属终结 |
+| 55 | `ISO 1 FIST END` | 末段关键球 (Endgame) | Jalen Suggs/Terry Catledge 决胜时刻专属终结 |
 | 56–59 | *(Empty)* | *(None)* | 保留空槽 |
 
 ### 4.4 收藏快捷槽推荐（Favorite Slots 60–67，共 8 槽）
 > 建议在游戏中设为本队最高频的 8 条核心战术：
-1. `FIST 51 5OUT STS`（挡拆选项 (P&R Option)）
-2. `FIST 45 CNR 5OUT`（挡拆选项 (P&R Option)）
-3. `FIST 5OUT 4`（挡拆选项 (P&R Option)）
-4. `FIST "1-4" SHORT`（挡拆选项 (P&R Option)）
-5. `FIST 14 STS DOWN`（挡拆选项 (P&R Option)）
-6. `FIST 25 SLIP 5OUT`（挡拆 (Pick & Roll)）
-7. `FIST 25 5OUT`（挡拆 (Pick & Roll)）
-8. `FIST 25 5OUT DOWN`（挡拆 (Pick & Roll)）
+1. `QUICK HORNS SPLIT`（三分 (3PT)）
+2. `QUICK 5OUT FLOPPY`（三分 (3PT)）
+3. `QUICK 3 RIP 5OUT`（三分 (3PT)）
+4. `QUICK DELAY SLIP`（三分 (3PT)）
+5. `QUICK 5OUT 2`（三分 (3PT)）
+6. `QUICK 12 STS`（三分 (3PT)）
+7. `QUICK POINT 4`（三分 (3PT)）
+8. `FIST 25 SLIP 5OUT`（挡拆 (Pick & Roll)）
 
 ---
 

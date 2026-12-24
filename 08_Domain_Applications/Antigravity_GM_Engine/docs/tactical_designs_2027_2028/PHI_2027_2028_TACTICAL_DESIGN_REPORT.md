@@ -21,19 +21,20 @@
 * **主要轮换席深度 (Key Rotation)**：包含 Tyrese Maxey, Johnny Dawkins, Kay Felder, Kenton Edelin, Ray Hall 等核心功能球员。
 
 ### 1.2 建队思路定调
-* **赢球哲学原型 (`Archetype`)**：`POST_HUB_OR_DOMINANT_BIG`
-* **主建队路线**：**【内线策应/低位统治核心】围绕 Charles Barkley 高低位引力发牌，结合 Joker/High/Punch Rip Hammer 与射手外线拉开惩罚包夹**。
-* **教练战术体系建议**：
+* **赢球哲学原型 (`Archetype`)**：`POST_HUB_OR_DOMINANT_BIG` | **BPTI 机制底座**：`R1-P-HUB_PRE2021`
+* **主建队路线**：**【内线策应/低位统治核心】围绕 Charles Barkley 高低位引力发牌（BPTI: R1-P-HUB_PRE2021），联动外线空间惩罚包夹**。
+* **知识库 10 维连续配额 (`play_pool_v1.json` 28 槽分配)**：`OFFSCREEN_SHOT:7 / CUTTING:4 / PICK_AND_ROLL:3 / HANDOFF:3 / POST_ATTACK:3 / ISOLATION:3 / SPLIT_CONNECTION:2 / HIGH_POST_HUB:1 / PICK_AND_POP:1 / SHORT_ROLL_HUB:1`
+* **教练战术体系建议（全维度按本队阵容连续派生）**：
   - **PreferredSystem / ActiveSystem**：`Post Centric`
   - **模拟侧重进攻重点 (`POE_Offense`)**：`POE_Offense = 3` — **Feed the Post (打低位内线)** | `POE_Offense_3 = 12 (Limit Transition 极速退防)`
   - **Freelance 1–4 优先级**：`21 (PACE) → 16 (WARRIORS) → 5 (FOUR_OUT) → 18 (FLOW)`
-  - **教练节奏与战术倾向**：`RunPlayTendency: 75`（甜蜜点 `[70, 76]`），`Tempo: 52–60`，`BenchDepth: 9 / BenchUtilization: 60`。
+  - **教练节奏与轮换滑块**：`RunPlayTendency: 72`（甜蜜点 `[70, 76]`），`Tempo: 55–61`，`BenchDepth: 9 / BenchUtilization: 65`，`ZoneUsage: 9 / HelpDefense: 55`。
 
 ### 1.3 有效三分空间指数评估 (Effective Spacing Score Gate)
 * **首发五人射手结构**：首发阵容中共有 **2/5** 名有效三分射手（3PT 能力值 ≥ 78）。
 * **战术配比空间指数**：
-  - 战术手册中三分战术 (Cat 12) + 挡拆外弹三分 (Cat 4) 数量：**11 / 38**。
-  - 占比得分：**28.9%**（按原生目录核算）。
+  - 战术手册中三分战术 (Cat 12) + 挡拆外弹三分 (Cat 4) 数量：**15 / 38**。
+  - 占比得分：**39.5%**（按原生目录核算）。
 * **空间门禁结论**：**【非五外空间体系 (Post Centric)，按阵地/防守逻辑配比: PASS】**。
 
 ---
@@ -100,45 +101,45 @@
 ### 4.1 常规主力槽（Regular Slots 0–29，共 28 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 0 | `FIST 4 DOWN JOKER` | 外弹中投 (Pick & Fade Mid) | Charles Barkley 高低位策应招牌战术 |
-| 1 | `GIVE 53 FIST JOKER` | 手递手 (Handoff) | Charles Barkley 高低位策应招牌战术 |
-| 2 | `HIGH 5OUT` | 高位背身 (Post High) | Charles Barkley 高位肘区策应中轴发牌 |
-| 3 | `'94 HIGH 14 HORNS` | 高位背身 (Post High) | Charles Barkley 高位肘区策应中轴发牌 |
-| 4 | `PUNCH 4 RIP HAMMER` | 低位背身 (Post Low) | Charles Barkley 低位深位背身吸夹击辐射外线 |
-| 5 | `PUNCH 5OUT` | 低位背身 (Post Low) | Charles Barkley 低位深位背身吸夹击辐射外线 |
-| 6 | `PUNCH 5OUT 2` | 低位背身 (Post Low) | Charles Barkley 低位深位背身吸夹击辐射外线 |
-| 7 | `PUNCH 5OUT 3` | 低位背身 (Post Low) | Charles Barkley 低位深位背身吸夹击辐射外线 |
-| 8 | `GIVE 51 5OUT` | 手递手 (Handoff) | Charles Barkley 与外线射手手递手 DHO 联动 |
-| 9 | `GIVE 52 5OUT` | 手递手 (Handoff) | Charles Barkley 与外线射手手递手 DHO 联动 |
-| 10 | `GIVE 5OUT` | 手递手 (Handoff) | Charles Barkley 与外线射手手递手 DHO 联动 |
-| 11 | `GIVE 5OUT 2` | 手递手 (Handoff) | Charles Barkley 与外线射手手递手 DHO 联动 |
-| 12 | `FIST 15 5OUT SPREAD` | 外弹三分 (Pick & Fade 3PT) | 内线外弹三分与空间双核拉开 |
-| 13 | `FIST 5OUT 11` | 外弹三分 (Pick & Fade 3PT) | 内线外弹三分与空间双核拉开 |
-| 14 | `FIST 5OUT 5` | 外弹三分 (Pick & Fade 3PT) | 内线外弹三分与空间双核拉开 |
-| 15 | `FIST 1 POP` | 外弹三分 (Pick & Fade 3PT) | 内线外弹三分与空间双核拉开 |
-| 16 | `QUICK 5OUT FLOPPY` | 三分 (3PT) | 围绕内线核心包夹惩戒底角/侧翼三分 |
-| 17 | `FIST 21 FLARE` | 三分 (3PT) | 围绕内线核心包夹惩戒底角/侧翼三分 |
-| 18 | `FLOPPY` | 三分 (3PT) | 围绕内线核心包夹惩戒底角/侧翼三分 |
-| 19 | `QUICK 12 FLARE` | 三分 (3PT) | 围绕内线核心包夹惩戒底角/侧翼三分 |
-| 20 | `QUICK 12 HAMMER` | 三分 (3PT) | 围绕内线核心包夹惩戒底角/侧翼三分 |
-| 21 | `QUICK 12 HAMMER SNAP` | 三分 (3PT) | 围绕内线核心包夹惩戒底角/侧翼三分 |
-| 22 | `'00 CUT 3 RIP ALLEY` | 切入 (Cutter) | 无球空切篮下惩罚绕前防守 |
-| 23 | `CUT 13 ALLEY` | 切入 (Cutter) | 无球空切篮下惩罚绕前防守 |
-| 24 | `CUT 14 ALLEY` | 切入 (Cutter) | 无球空切篮下惩罚绕前防守 |
-| 25 | `CUT 15 HOOK ALLEY` | 切入 (Cutter) | 无球空切篮下惩罚绕前防守 |
-| 26 | `FIST 15 SPREAD 4 LIFT` | 挡拆选项 (P&R Option) | 空间与挡拆补充 |
-| 27 | `FIST 45 CNR 5OUT` | 挡拆选项 (P&R Option) | 空间与挡拆补充 |
+| 0 | `QUICK 14 HORNS GIVE` | 三分 (3PT) | 无球掩护投射 [pos:1/2/4/5] 适配 Charles Barkley/Joel Embiid 阵容画像 |
+| 1 | `QUICK 4 HORNS FLARE` | 三分 (3PT) | 无球掩护投射 [pos:1/2/4/5] 适配 Charles Barkley/Joel Embiid 阵容画像 |
+| 2 | `QUICK 5OUT 3` | 三分 (3PT) | 无球掩护投射 [pos:1/2/3/4/5] 适配 Charles Barkley/Joel Embiid 阵容画像 |
+| 3 | `QUICK 32 GIVE DBL` | 三分 (3PT) | 无球掩护投射 [pos:1/2/3/4/5] 适配 Charles Barkley/Joel Embiid 阵容画像 |
+| 4 | `QUICK HORNS SLICE` | 三分 (3PT) | 无球掩护投射 [pos:1/2/4/5] 适配 Charles Barkley/Joel Embiid 阵容画像 |
+| 5 | `QUICK GIVE HAMMER` | 三分 (3PT) | 无球掩护投射 [pos:1/2/3/4] 适配 Charles Barkley/Joel Embiid 阵容画像 |
+| 6 | `QUICK 1 HORNS` | 三分 (3PT) | 无球掩护投射 [pos:1/2/3/4/5] 适配 Charles Barkley/Joel Embiid 阵容画像 |
+| 7 | `CUT 15 RETURN ALLEY` | 切入 (Cutter) | 无球空切 [pos:1/2/3/4/5] 适配 Charles Barkley/Joel Embiid 阵容画像 |
+| 8 | `CUT HAWKS 15 ALLEY` | 切入 (Cutter) | 无球空切 [pos:1/2/3/4/5] 适配 Charles Barkley/Joel Embiid 阵容画像 |
+| 9 | `CUT FLY ALLEY` | 切入 (Cutter) | 无球空切 [pos:1/2/3/4/5] 适配 Charles Barkley/Joel Embiid 阵容画像 |
+| 10 | `CUT WIDE PITCH LOB` | 切入 (Cutter) | 无球空切 [pos:1/2/3/4/5] 适配 Charles Barkley/Joel Embiid 阵容画像 |
+| 11 | `FIST 25 LOOP HIGH` | 挡拆 (Pick & Roll) | 持球挡拆 [pos:1/2/3/4/5] 适配 Charles Barkley/Joel Embiid 阵容画像 |
+| 12 | `FIST 15 GIVE` | 挡拆 (Pick & Roll) | 持球挡拆 [pos:1/2/3/4/5] 适配 Charles Barkley/Joel Embiid 阵容画像 |
+| 13 | `FIST 91 HORNS SIDE` | 外弹三分 (Pick & Fade 3PT) | 持球挡拆 [pos:1/2/4/5] 适配 Charles Barkley/Joel Embiid 阵容画像 |
+| 14 | `GIVE 5OUT 8` | 手递手 (Handoff) | 手递手配合 [pos:1/2/3/4/5] 适配 Charles Barkley/Joel Embiid 阵容画像 |
+| 15 | `GIVE 52 FIST` | 手递手 (Handoff) | 手递手配合 [pos:1/2/3/4/5] 适配 Charles Barkley/Joel Embiid 阵容画像 |
+| 16 | `GIVE 42 REV` | 手递手 (Handoff) | 手递手配合 [pos:1/2/3/4/5] 适配 Charles Barkley/Joel Embiid 阵容画像 |
+| 17 | `PUNCH 5OUT 2` | 低位背身 (Post Low) | 低位/背身单打 [pos:1/2/3/4] 适配 Charles Barkley/Joel Embiid 阵容画像 |
+| 18 | `PUNCH HORNS L 5` | 低位背身 (Post Low) | 低位/背身单打 [pos:1/2/3/4/5] 适配 Charles Barkley/Joel Embiid 阵容画像 |
+| 19 | `PUNCH 5 RIP 3` | 低位背身 (Post Low) | 低位/背身单打 [pos:1/2/3/4/5] 适配 Charles Barkley/Joel Embiid 阵容画像 |
+| 20 | `ISO 5OUT 4` | 单打 (Isolation) | 单挑硬解 [pos:1/2/3/4/5] 适配 Charles Barkley/Joel Embiid 阵容画像 |
+| 21 | `ISO 5OUT 5` | 单打 (Isolation) | 单挑硬解 [pos:1/2/3/4/5] 适配 Charles Barkley/Joel Embiid 阵容画像 |
+| 22 | `ISO 5OUT PINCH` | 单打 (Isolation) | 单挑硬解 [pos:1/2/3/4] 适配 Charles Barkley/Joel Embiid 阵容画像 |
+| 23 | `QUICK 51 SPLIT` | 三分 (3PT) | 弱侧分球连接 [pos:1/2/3/4/5] 适配 Charles Barkley/Joel Embiid 阵容画像 |
+| 24 | `QUICK HORNS SPLIT` | 三分 (3PT) | 弱侧分球连接 [pos:1/3/4] 适配 Charles Barkley/Joel Embiid 阵容画像 |
+| 25 | `HIGH 21 UCLA TRI` | 高位背身 (Post High) | 高位策应中轴 [pos:1/2/3/4/5] 适配 Charles Barkley/Joel Embiid 阵容画像 |
+| 26 | `FIST 14 POP CNR` | 外弹三分 (Pick & Fade 3PT) | 挡拆外弹 [pos:1/2/3/4/5] 适配 Charles Barkley/Joel Embiid 阵容画像 |
+| 27 | `FIST_GIVE_DOUBLE_25` | 挡拆选项 (P&R Option) | 短顺下二次发牌 [pos:1/2/3/4/5] 适配 Charles Barkley/Joel Embiid 阵容画像 |
 | 28–29 | *(Empty)* | *(None)* | 保留空槽保持清爽 |
 
 ### 4.2 替补与衔接段槽（Bench Slots 30–49，共 10 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 30 | `GIVE 5OUT 3` | 手递手 (Handoff) | Tyrese Maxey 替补手递手简单发起 |
-| 31 | `GIVE 5OUT 4` | 手递手 (Handoff) | Tyrese Maxey 替补手递手简单发起 |
-| 32 | `GIVE 5OUT 5` | 手递手 (Handoff) | Tyrese Maxey 替补手递手简单发起 |
-| 33 | `GIVE 5OUT 6` | 手递手 (Handoff) | Tyrese Maxey 替补手递手简单发起 |
-| 34 | `GIVE 5OUT 7` | 手递手 (Handoff) | Tyrese Maxey 替补手递手简单发起 |
-| 35 | `GIVE 5OUT 8` | 手递手 (Handoff) | Tyrese Maxey 替补手递手简单发起 |
+| 30 | `FIST 25 QUICK 2` | 挡拆选项 (P&R Option) | Tyrese Maxey 替补简洁高容错战术 |
+| 31 | `QUICK 4 HAMMER` | 三分 (3PT) | Tyrese Maxey 替补简洁高容错战术 |
+| 32 | `FIST 91 GIVE` | 外弹三分 (Pick & Fade 3PT) | Tyrese Maxey 替补简洁高容错战术 |
+| 33 | `W FIST 4 HORNS SLIP` | 挡拆 (Pick & Roll) | Tyrese Maxey 替补简洁高容错战术 |
+| 34 | `FIST 1 POP` | 外弹三分 (Pick & Fade 3PT) | Tyrese Maxey 替补简洁高容错战术 |
+| 35 | `FIST 5 "1-4"` | 挡拆选项 (P&R Option) | Tyrese Maxey 替补简洁高容错战术 |
 | 36 | `CUT 5 OUT` | 切入 (Cutter) | 核心伤停通用容灾: 无球空切兜底 |
 | 37 | `21 DELAY GIVE` | 手递手 (Handoff) | 核心伤停通用容灾: 拖车手递手发起 |
 | 38 | `FLOPPY` | 三分 (3PT) | 核心伤停通用容灾: 双底线兜出无球三分 |
@@ -149,23 +150,23 @@
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 关键时刻决胜意图 |
 | :---: | :--- | :--- | :--- |
 | 50 | `FIST 5 END` | 末段关键球 (Endgame) | Charles Barkley/Joel Embiid 决胜时刻专属终结 |
-| 51 | `HIGH 4 PINCH END` | 末段关键球 (Endgame) | Charles Barkley/Joel Embiid 决胜时刻专属终结 |
-| 52 | `ISO 1 END` | 末段关键球 (Endgame) | Charles Barkley/Joel Embiid 决胜时刻专属终结 |
-| 53 | `ISO 1 FIST END` | 末段关键球 (Endgame) | Charles Barkley/Joel Embiid 决胜时刻专属终结 |
-| 54 | `ISO 1 GO END` | 末段关键球 (Endgame) | Charles Barkley/Joel Embiid 决胜时刻专属终结 |
-| 55 | `PUNCH 14 SLIP END` | 末段关键球 (Endgame) | Charles Barkley/Joel Embiid 决胜时刻专属终结 |
+| 51 | `QUICK 12 END` | 末段关键球 (Endgame) | Charles Barkley/Joel Embiid 决胜时刻专属终结 |
+| 52 | `HIGH 4 PINCH END` | 末段关键球 (Endgame) | Charles Barkley/Joel Embiid 决胜时刻专属终结 |
+| 53 | `PUNCH 32 FIST END` | 末段关键球 (Endgame) | Charles Barkley/Joel Embiid 决胜时刻专属终结 |
+| 54 | `PUNCH 14 SLIP END` | 末段关键球 (Endgame) | Charles Barkley/Joel Embiid 决胜时刻专属终结 |
+| 55 | `ISO 1 END` | 末段关键球 (Endgame) | Charles Barkley/Joel Embiid 决胜时刻专属终结 |
 | 56–59 | *(Empty)* | *(None)* | 保留空槽 |
 
 ### 4.4 收藏快捷槽推荐（Favorite Slots 60–67，共 8 槽）
 > 建议在游戏中设为本队最高频的 8 条核心战术：
-1. `FIST 4 DOWN JOKER`（外弹中投 (Pick & Fade Mid)）
-2. `GIVE 53 FIST JOKER`（手递手 (Handoff)）
-3. `HIGH 5OUT`（高位背身 (Post High)）
-4. `'94 HIGH 14 HORNS`（高位背身 (Post High)）
-5. `PUNCH 4 RIP HAMMER`（低位背身 (Post Low)）
-6. `PUNCH 5OUT`（低位背身 (Post Low)）
-7. `PUNCH 5OUT 2`（低位背身 (Post Low)）
-8. `PUNCH 5OUT 3`（低位背身 (Post Low)）
+1. `QUICK 14 HORNS GIVE`（三分 (3PT)）
+2. `QUICK 4 HORNS FLARE`（三分 (3PT)）
+3. `QUICK 5OUT 3`（三分 (3PT)）
+4. `QUICK 32 GIVE DBL`（三分 (3PT)）
+5. `QUICK HORNS SLICE`（三分 (3PT)）
+6. `QUICK GIVE HAMMER`（三分 (3PT)）
+7. `QUICK 1 HORNS`（三分 (3PT)）
+8. `CUT 15 RETURN ALLEY`（切入 (Cutter)）
 
 ---
 

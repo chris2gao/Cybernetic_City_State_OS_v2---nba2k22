@@ -74,3 +74,9 @@ python 08_Domain_Applications/Antigravity_GM_Engine/scripts/audit_workflow_deliv
 - **`TEST-TT-05-CORE-SCORER-NOT-PURE-DEFENSIVE-TRAINING` (`blocker`)**：严禁 `C1/C2` 核心得分手被分配为纯防守训练模板 (`DEFENSIVE=3`)；
 - **`TEST-SIM-05-CORE-TOUCHES-FLOOR` (`blocker`)**：严禁 `C1` 核心出现 `Touches < 85` 或 `Shot < 75` 的球权倒挂；
 - **跨队同名球员 `team_id` 精确同步约束**：`apply_season3_intangibles.py` 与 `audit_workflow_deliverables.py` 双写校验必须按 `(team_id, player_name)` 精确匹配，杜绝同名跨队覆盖。
+
+---
+
+## 6. 2026-12-24 战术手册反同质化与知识库驱动强制验收门禁
+- 任何 30 队年度战术任务必须同时基于仓库知识库（`play_pool_v1.json`、`native_plays_complete_catalog_v1.json`、`tactics_v1.json`、`system_cards_v1.json`）与本队当季真实阵容/球员信息生成；
+- **硬性多样性指标**：`UNIQUE Regular-28 == 30/30`、`0` 对完全相同、`平均两两 Jaccard < 0.30`；未达标即判定战术任务失败，严禁沿用旧底板或以示例模板代替全联盟建模。

@@ -21,19 +21,20 @@
 * **主要轮换席深度 (Key Rotation)**：包含 Tyler Herro, Quentin Grimes, Dexter Montgomery, Gary Trent Jr., Larry Krystkowiak 等核心功能球员。
 
 ### 1.2 建队思路定调
-* **赢球哲学原型 (`Archetype`)**：`BALANCED_SPACE_FLOW`
+* **赢球哲学原型 (`Archetype`)**：`BALANCED_SPACE_FLOW` | **BPTI 机制底座**：`R1-P-ADAPTIVE_PRE2021`
 * **主建队路线**：**【均衡空间团队流】围绕 Alvin Robertson、Saddiq Bey、Jay Humphries 均匀分享球权，兼顾挡拆、无球跑位与外线空位**。
-* **教练战术体系建议**：
+* **知识库 10 维连续配额 (`play_pool_v1.json` 28 槽分配)**：`OFFSCREEN_SHOT:8 / PICK_AND_ROLL:3 / HANDOFF:3 / ISOLATION:3 / CUTTING:2 / HIGH_POST_HUB:2 / PICK_AND_POP:2 / SHORT_ROLL_HUB:2 / SPLIT_CONNECTION:2 / POST_ATTACK:1`
+* **教练战术体系建议（全维度按本队阵容连续派生）**：
   - **PreferredSystem / ActiveSystem**：`Balanced`
   - **模拟侧重进攻重点 (`POE_Offense`)**：`POE_Offense = 5` — **Neutral Offense (中立进攻)** | `POE_Offense_3 = 12 (Limit Transition 极速退防)`
   - **Freelance 1–4 优先级**：`21 (PACE) → 5 (FOUR_OUT) → 16 (WARRIORS) → 18 (FLOW)`
-  - **教练节奏与战术倾向**：`RunPlayTendency: 75`（甜蜜点 `[70, 76]`），`Tempo: 56–62`，`BenchDepth: 9 / BenchUtilization: 60`。
+  - **教练节奏与轮换滑块**：`RunPlayTendency: 73`（甜蜜点 `[70, 76]`），`Tempo: 56–62`，`BenchDepth: 9 / BenchUtilization: 66`，`ZoneUsage: 5 / HelpDefense: 54`。
 
 ### 1.3 有效三分空间指数评估 (Effective Spacing Score Gate)
 * **首发五人射手结构**：首发阵容中共有 **2/5** 名有效三分射手（3PT 能力值 ≥ 78）。
 * **战术配比空间指数**：
-  - 战术手册中三分战术 (Cat 12) + 挡拆外弹三分 (Cat 4) 数量：**11 / 38**。
-  - 占比得分：**28.9%**（按原生目录核算）。
+  - 战术手册中三分战术 (Cat 12) + 挡拆外弹三分 (Cat 4) 数量：**15 / 38**。
+  - 占比得分：**39.5%**（按原生目录核算）。
 * **空间门禁结论**：**【非五外空间体系 (Balanced)，按阵地/防守逻辑配比: PASS】**。
 
 ---
@@ -100,45 +101,45 @@
 ### 4.1 常规主力槽（Regular Slots 0–29，共 28 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 0 | `FIST 45 CNR 5OUT` | 挡拆选项 (P&R Option) | 团队简洁高容错挡拆选项 |
-| 1 | `FIST 51 5OUT STS` | 挡拆选项 (P&R Option) | 团队简洁高容错挡拆选项 |
-| 2 | `FIST 5OUT 4` | 挡拆选项 (P&R Option) | 团队简洁高容错挡拆选项 |
-| 3 | `FIST "1-4" SHORT` | 挡拆选项 (P&R Option) | 团队简洁高容错挡拆选项 |
-| 4 | `FIST 4 SHORT` | 挡拆选项 (P&R Option) | 团队简洁高容错挡拆选项 |
-| 5 | `FIST 5 SHORT` | 挡拆选项 (P&R Option) | 团队简洁高容错挡拆选项 |
-| 6 | `FIST 25 SLIP 5OUT` | 挡拆 (Pick & Roll) | 简洁顺下与空接 |
-| 7 | `CUT 15 SLIP` | 挡拆 (Pick & Roll) | 简洁顺下与空接 |
-| 8 | `FIST 15 SLIP` | 挡拆 (Pick & Roll) | 简洁顺下与空接 |
-| 9 | `FIST 21 SLIP` | 挡拆 (Pick & Roll) | 简洁顺下与空接 |
-| 10 | `FIST 15 5OUT SPREAD` | 外弹三分 (Pick & Fade 3PT) | 外弹三分基础空间 |
-| 11 | `FIST 5OUT 11` | 外弹三分 (Pick & Fade 3PT) | 外弹三分基础空间 |
-| 12 | `FIST 5OUT 5` | 外弹三分 (Pick & Fade 3PT) | 外弹三分基础空间 |
-| 13 | `FIST 1 POP` | 外弹三分 (Pick & Fade 3PT) | 外弹三分基础空间 |
-| 14 | `GIVE 51 5OUT` | 手递手 (Handoff) | 团队手递手传导 |
-| 15 | `GIVE 52 5OUT` | 手递手 (Handoff) | 团队手递手传导 |
-| 16 | `GIVE 5OUT` | 手递手 (Handoff) | 团队手递手传导 |
-| 17 | `GIVE 5OUT 2` | 手递手 (Handoff) | 团队手递手传导 |
-| 18 | `'00 CUT 3 RIP ALLEY` | 切入 (Cutter) | 防守反击后无球空切 |
-| 19 | `CUT 13 ALLEY` | 切入 (Cutter) | 防守反击后无球空切 |
-| 20 | `CUT 14 ALLEY` | 切入 (Cutter) | 防守反击后无球空切 |
-| 21 | `CUT 15 HOOK ALLEY` | 切入 (Cutter) | 防守反击后无球空切 |
-| 22 | `QUICK 5OUT FLOPPY` | 三分 (3PT) | 简化无球掩护三分 |
-| 23 | `FIST 21 FLARE` | 三分 (3PT) | 简化无球掩护三分 |
-| 24 | `FLOPPY` | 三分 (3PT) | 简化无球掩护三分 |
-| 25 | `QUICK 12 FLARE` | 三分 (3PT) | 简化无球掩护三分 |
-| 26 | `QUICK 13 FLARE` | 三分 (3PT) | 简化无球掩护三分 |
-| 27 | `QUICK 13 HORNS FLARE 2` | 三分 (3PT) | 简化无球掩护三分 |
+| 0 | `QUICK 3 RIP 5OUT` | 三分 (3PT) | 无球掩护投射 [pos:1/2/3/4/5] 适配 Alvin Robertson/Saddiq Bey 阵容画像 |
+| 1 | `QUICK 13 HORNS FLARE 2` | 三分 (3PT) | 无球掩护投射 [pos:1/2/3/4/5] 适配 Alvin Robertson/Saddiq Bey 阵容画像 |
+| 2 | `QUICK 15 FLARE` | 三分 (3PT) | 无球掩护投射 [pos:1/2/3/4/5] 适配 Alvin Robertson/Saddiq Bey 阵容画像 |
+| 3 | `QUICK_RIP_ANGLE_STS_3` | 三分 (3PT) | 无球掩护投射 [pos:1/2/3/4/5] 适配 Alvin Robertson/Saddiq Bey 阵容画像 |
+| 4 | `QUICK 21 FLARE` | 三分 (3PT) | 无球掩护投射 [pos:1/2/3/4/5] 适配 Alvin Robertson/Saddiq Bey 阵容画像 |
+| 5 | `QUICK 5OUT 2` | 三分 (3PT) | 无球掩护投射 [pos:1/2/3/4] 适配 Alvin Robertson/Saddiq Bey 阵容画像 |
+| 6 | `QUICK HORNS SLICE` | 三分 (3PT) | 无球掩护投射 [pos:1/2/4/5] 适配 Alvin Robertson/Saddiq Bey 阵容画像 |
+| 7 | `QUICK 12 STS` | 三分 (3PT) | 无球掩护投射 [pos:1/2/3/4/5] 适配 Alvin Robertson/Saddiq Bey 阵容画像 |
+| 8 | `FIST 15 FLARE` | 挡拆 (Pick & Roll) | 持球挡拆 [pos:1/2/3/4/5] 适配 Alvin Robertson/Saddiq Bey 阵容画像 |
+| 9 | `FIST 15 HORNS QUICK` | 三分 (3PT) | 持球挡拆 [pos:1/2/3/4/5] 适配 Alvin Robertson/Saddiq Bey 阵容画像 |
+| 10 | `FIST 5OUT 4` | 挡拆选项 (P&R Option) | 持球挡拆 [pos:1/2/3/4/5] 适配 Alvin Robertson/Saddiq Bey 阵容画像 |
+| 11 | `GIVE 5OUT 4` | 手递手 (Handoff) | 手递手配合 [pos:1/2/3/4/5] 适配 Alvin Robertson/Saddiq Bey 阵容画像 |
+| 12 | `GIVE 51 5OUT` | 手递手 (Handoff) | 手递手配合 [pos:1/2/3/4/5] 适配 Alvin Robertson/Saddiq Bey 阵容画像 |
+| 13 | `GIVE 5OUT` | 手递手 (Handoff) | 手递手配合 [pos:1/2/3/4/5] 适配 Alvin Robertson/Saddiq Bey 阵容画像 |
+| 14 | `ISO 5OUT 2` | 单打 (Isolation) | 单挑硬解 [pos:1/2/3/4/5] 适配 Alvin Robertson/Saddiq Bey 阵容画像 |
+| 15 | `ISO 12 RIP` | 单打 (Isolation) | 单挑硬解 [pos:1/2/3/4/5] 适配 Alvin Robertson/Saddiq Bey 阵容画像 |
+| 16 | `ISO 4 HIGH FIST STS` | 单打 (Isolation) | 单挑硬解 [pos:1/2/4/5] 适配 Alvin Robertson/Saddiq Bey 阵容画像 |
+| 17 | `CUT ALLEY 12 GIVE` | 切入 (Cutter) | 无球空切 [pos:1/2/4/5] 适配 Alvin Robertson/Saddiq Bey 阵容画像 |
+| 18 | `CUT 15 HORNS ALLEY` | 切入 (Cutter) | 无球空切 [pos:1/2/4/5] 适配 Alvin Robertson/Saddiq Bey 阵容画像 |
+| 19 | `GIVE 43 HAWKS ELBOW` | 手递手 (Handoff) | 高位策应中轴 [pos:1/2/3/4/5] 适配 Alvin Robertson/Saddiq Bey 阵容画像 |
+| 20 | `HIGH 25 GIVE` | 高位背身 (Post High) | 高位策应中轴 [pos:1/2/4/5] 适配 Alvin Robertson/Saddiq Bey 阵容画像 |
+| 21 | `FIST 25 GIVE POP` | 外弹中投 (Pick & Fade Mid) | 挡拆外弹 [pos:1/2/3/4/5] 适配 Alvin Robertson/Saddiq Bey 阵容画像 |
+| 22 | `FIST 15 POP ANGLE` | 外弹三分 (Pick & Fade 3PT) | 挡拆外弹 [pos:1/2/3/4/5] 适配 Alvin Robertson/Saddiq Bey 阵容画像 |
+| 23 | `FIST 5 SHORT ROLL` | 挡拆 (Pick & Roll) | 短顺下二次发牌 [pos:1/2/3/4/5] 适配 Alvin Robertson/Saddiq Bey 阵容画像 |
+| 24 | `FIST_GIVE_DOUBLE_25` | 挡拆选项 (P&R Option) | 短顺下二次发牌 [pos:1/2/3/4/5] 适配 Alvin Robertson/Saddiq Bey 阵容画像 |
+| 25 | `QUICK HORNS SPLIT` | 三分 (3PT) | 弱侧分球连接 [pos:1/3/4] 适配 Alvin Robertson/Saddiq Bey 阵容画像 |
+| 26 | `QUICK 51 SPLIT` | 三分 (3PT) | 弱侧分球连接 [pos:1/2/3/4/5] 适配 Alvin Robertson/Saddiq Bey 阵容画像 |
+| 27 | `PUNCH 5 HORNS FIST 2` | 低位背身 (Post Low) | 低位/背身单打 [pos:2/3/4/5] 适配 Alvin Robertson/Saddiq Bey 阵容画像 |
 | 28–29 | *(Empty)* | *(None)* | 保留空槽保持清爽 |
 
 ### 4.2 替补与衔接段槽（Bench Slots 30–49，共 10 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 30 | `GIVE 5OUT 3` | 手递手 (Handoff) | Tyler Herro 替补手递手简单发起 |
-| 31 | `GIVE 5OUT 4` | 手递手 (Handoff) | Tyler Herro 替补手递手简单发起 |
-| 32 | `GIVE 5OUT 5` | 手递手 (Handoff) | Tyler Herro 替补手递手简单发起 |
-| 33 | `GIVE 5OUT 6` | 手递手 (Handoff) | Tyler Herro 替补手递手简单发起 |
-| 34 | `GIVE 5OUT 7` | 手递手 (Handoff) | Tyler Herro 替补手递手简单发起 |
-| 35 | `GIVE 5OUT 8` | 手递手 (Handoff) | Tyler Herro 替补手递手简单发起 |
+| 30 | `FIST 25 DOWN` | 挡拆 (Pick & Roll) | Tyler Herro 替补简洁高容错战术 |
+| 31 | `GIVE 53 FIST` | 手递手 (Handoff) | Tyler Herro 替补简洁高容错战术 |
+| 32 | `FIST 12 POP 2` | 外弹三分 (Pick & Fade 3PT) | Tyler Herro 替补简洁高容错战术 |
+| 33 | `FIST 25 ZIPPER` | 挡拆选项 (P&R Option) | Tyler Herro 替补简洁高容错战术 |
+| 34 | `W FIST 15 SHAKE` | 挡拆 (Pick & Roll) | Tyler Herro 替补简洁高容错战术 |
+| 35 | `QUICK 13 WEAK` | 三分 (3PT) | Tyler Herro 替补简洁高容错战术 |
 | 36 | `CUT 5 OUT` | 切入 (Cutter) | 核心伤停通用容灾: 无球空切兜底 |
 | 37 | `21 DELAY GIVE` | 手递手 (Handoff) | 核心伤停通用容灾: 拖车手递手发起 |
 | 38 | `FLOPPY` | 三分 (3PT) | 核心伤停通用容灾: 双底线兜出无球三分 |
@@ -148,24 +149,24 @@
 ### 4.3 末段关键球槽（Endgame Slots 50–59，共 6 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 关键时刻决胜意图 |
 | :---: | :--- | :--- | :--- |
-| 50 | `FIST 5 END` | 末段关键球 (Endgame) | Alvin Robertson/Saddiq Bey 决胜时刻专属终结 |
-| 51 | `HIGH 4 PINCH END` | 末段关键球 (Endgame) | Alvin Robertson/Saddiq Bey 决胜时刻专属终结 |
+| 50 | `ISO 1 GO END` | 末段关键球 (Endgame) | Alvin Robertson/Saddiq Bey 决胜时刻专属终结 |
+| 51 | `PUNCH 14 SLIP END` | 末段关键球 (Endgame) | Alvin Robertson/Saddiq Bey 决胜时刻专属终结 |
 | 52 | `ISO 1 END` | 末段关键球 (Endgame) | Alvin Robertson/Saddiq Bey 决胜时刻专属终结 |
 | 53 | `ISO 1 FIST END` | 末段关键球 (Endgame) | Alvin Robertson/Saddiq Bey 决胜时刻专属终结 |
-| 54 | `ISO 1 GO END` | 末段关键球 (Endgame) | Alvin Robertson/Saddiq Bey 决胜时刻专属终结 |
-| 55 | `PUNCH 14 SLIP END` | 末段关键球 (Endgame) | Alvin Robertson/Saddiq Bey 决胜时刻专属终结 |
+| 54 | `FIST 5 END` | 末段关键球 (Endgame) | Alvin Robertson/Saddiq Bey 决胜时刻专属终结 |
+| 55 | `QUICK 12 END` | 末段关键球 (Endgame) | Alvin Robertson/Saddiq Bey 决胜时刻专属终结 |
 | 56–59 | *(Empty)* | *(None)* | 保留空槽 |
 
 ### 4.4 收藏快捷槽推荐（Favorite Slots 60–67，共 8 槽）
 > 建议在游戏中设为本队最高频的 8 条核心战术：
-1. `FIST 45 CNR 5OUT`（挡拆选项 (P&R Option)）
-2. `FIST 51 5OUT STS`（挡拆选项 (P&R Option)）
-3. `FIST 5OUT 4`（挡拆选项 (P&R Option)）
-4. `FIST "1-4" SHORT`（挡拆选项 (P&R Option)）
-5. `FIST 4 SHORT`（挡拆选项 (P&R Option)）
-6. `FIST 5 SHORT`（挡拆选项 (P&R Option)）
-7. `FIST 25 SLIP 5OUT`（挡拆 (Pick & Roll)）
-8. `CUT 15 SLIP`（挡拆 (Pick & Roll)）
+1. `QUICK 3 RIP 5OUT`（三分 (3PT)）
+2. `QUICK 13 HORNS FLARE 2`（三分 (3PT)）
+3. `QUICK 15 FLARE`（三分 (3PT)）
+4. `QUICK_RIP_ANGLE_STS_3`（三分 (3PT)）
+5. `QUICK 21 FLARE`（三分 (3PT)）
+6. `QUICK 5OUT 2`（三分 (3PT)）
+7. `QUICK HORNS SLICE`（三分 (3PT)）
+8. `QUICK 12 STS`（三分 (3PT)）
 
 ---
 

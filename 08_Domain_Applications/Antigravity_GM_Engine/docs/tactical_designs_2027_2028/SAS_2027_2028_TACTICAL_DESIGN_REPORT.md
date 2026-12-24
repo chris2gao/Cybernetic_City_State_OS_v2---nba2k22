@@ -21,19 +21,20 @@
 * **主要轮换席深度 (Key Rotation)**：包含 Michael Phelps, Uwe Blab, Keldon Johnson, Sean Elliott, David Wingate 等核心功能球员。
 
 ### 1.2 建队思路定调
-* **赢球哲学原型 (`Archetype`)**：`ALPHA_PNR_ENGINE`
-* **主建队路线**：**【持球大核五外挡拆】围绕 De'Aaron Fox 顶级持球挡拆发动 5-Out / Horns / Short / Slip 阅读，带动外线炮台与顺下吃饼**。
-* **教练战术体系建议**：
+* **赢球哲学原型 (`Archetype`)**：`ALPHA_PNR_ENGINE` | **BPTI 机制底座**：`R1-P-PNR_PRE2021`
+* **主建队路线**：**【持球大核五外挡拆】围绕 De'Aaron Fox 顶级持球挡拆（BPTI: R1-P-PNR_PRE2021），5-Out 牵动弱侧帮助**。
+* **知识库 10 维连续配额 (`play_pool_v1.json` 28 槽分配)**：`OFFSCREEN_SHOT:7 / PICK_AND_ROLL:4 / ISOLATION:4 / CUTTING:4 / HANDOFF:2 / SHORT_ROLL_HUB:2 / SPLIT_CONNECTION:2 / POST_ATTACK:1 / HIGH_POST_HUB:1 / PICK_AND_POP:1`
+* **教练战术体系建议（全维度按本队阵容连续派生）**：
   - **PreferredSystem / ActiveSystem**：`Pace & Space`
   - **模拟侧重进攻重点 (`POE_Offense`)**：`POE_Offense = 4` — **Pick & Roll Offense (挡拆进攻)** | `POE_Offense_3 = 12 (Limit Transition 极速退防)`
   - **Freelance 1–4 优先级**：`21 (PACE) → 5 (FOUR_OUT) → 24 (SEVEN_SECONDS) → 16 (WARRIORS)`
-  - **教练节奏与战术倾向**：`RunPlayTendency: 75`（甜蜜点 `[70, 76]`），`Tempo: 60–68`，`BenchDepth: 9 / BenchUtilization: 60`。
+  - **教练节奏与轮换滑块**：`RunPlayTendency: 71`（甜蜜点 `[70, 76]`），`Tempo: 60–68`，`BenchDepth: 9 / BenchUtilization: 65`，`ZoneUsage: 5 / HelpDefense: 59`。
 
 ### 1.3 有效三分空间指数评估 (Effective Spacing Score Gate)
 * **首发五人射手结构**：首发阵容中共有 **3/5** 名有效三分射手（3PT 能力值 ≥ 78）。
 * **战术配比空间指数**：
-  - 战术手册中三分战术 (Cat 12) + 挡拆外弹三分 (Cat 4) 数量：**15 / 38**。
-  - 占比得分：**39.5%**（按原生目录核算）。
+  - 战术手册中三分战术 (Cat 12) + 挡拆外弹三分 (Cat 4) 数量：**14 / 38**。
+  - 占比得分：**36.8%**（按原生目录核算）。
 * **空间门禁结论**：**【有效三分空间指数门禁: PASS 达标】**。
 
 ---
@@ -100,45 +101,45 @@
 ### 4.1 常规主力槽（Regular Slots 0–29，共 28 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 0 | `FIST 51 5OUT STS` | 挡拆选项 (P&R Option) | De'Aaron Fox 持球大核五外挡拆多分支阅读 |
-| 1 | `FIST 45 CNR 5OUT` | 挡拆选项 (P&R Option) | De'Aaron Fox 持球大核五外挡拆多分支阅读 |
-| 2 | `FIST 5OUT 4` | 挡拆选项 (P&R Option) | De'Aaron Fox 持球大核五外挡拆多分支阅读 |
-| 3 | `FIST "1-4" SHORT` | 挡拆选项 (P&R Option) | De'Aaron Fox 持球大核五外挡拆多分支阅读 |
-| 4 | `FIST 14 STS DOWN` | 挡拆选项 (P&R Option) | De'Aaron Fox 持球大核五外挡拆多分支阅读 |
-| 5 | `FIST 25 SLIP 5OUT` | 挡拆 (Pick & Roll) | De'Aaron Fox+David Robinson 顺下吃饼/滑切 |
-| 6 | `FIST 25 5OUT` | 挡拆 (Pick & Roll) | De'Aaron Fox+David Robinson 顺下吃饼/滑切 |
-| 7 | `FIST 25 5OUT DOWN` | 挡拆 (Pick & Roll) | De'Aaron Fox+David Robinson 顺下吃饼/滑切 |
-| 8 | `FIST 15 5OUT SPREAD` | 外弹三分 (Pick & Fade 3PT) | 外弹三分拉开五外突破跑道 |
-| 9 | `FIST 5OUT 11` | 外弹三分 (Pick & Fade 3PT) | 外弹三分拉开五外突破跑道 |
-| 10 | `FIST 5OUT 5` | 外弹三分 (Pick & Fade 3PT) | 外弹三分拉开五外突破跑道 |
-| 11 | `FIST 1 POP` | 外弹三分 (Pick & Fade 3PT) | 外弹三分拉开五外突破跑道 |
-| 12 | `FIST 12 GET` | 外弹三分 (Pick & Fade 3PT) | 外弹三分拉开五外突破跑道 |
-| 13 | `FIST 12 POP` | 外弹三分 (Pick & Fade 3PT) | 外弹三分拉开五外突破跑道 |
-| 14 | `ISO 5OUT` | 单打 (Isolation) | De'Aaron Fox 清空单侧硬解 |
-| 15 | `ISO 5OUT 2` | 单打 (Isolation) | De'Aaron Fox 清空单侧硬解 |
-| 16 | `ISO 5OUT 3` | 单打 (Isolation) | De'Aaron Fox 清空单侧硬解 |
-| 17 | `GIVE 51 5OUT` | 手递手 (Handoff) | 手递手换防点名 |
-| 18 | `GIVE 52 5OUT` | 手递手 (Handoff) | 手递手换防点名 |
-| 19 | `GIVE 5OUT` | 手递手 (Handoff) | 手递手换防点名 |
-| 20 | `QUICK 5OUT FLOPPY` | 三分 (3PT) | 底角与侧翼三分接应核心分球 |
-| 21 | `FIST 21 FLARE` | 三分 (3PT) | 底角与侧翼三分接应核心分球 |
-| 22 | `FLOPPY` | 三分 (3PT) | 底角与侧翼三分接应核心分球 |
-| 23 | `QUICK 12 FLARE` | 三分 (3PT) | 底角与侧翼三分接应核心分球 |
-| 24 | `QUICK 12 HAMMER` | 三分 (3PT) | 底角与侧翼三分接应核心分球 |
-| 25 | `QUICK 12 HAMMER SNAP` | 三分 (3PT) | 底角与侧翼三分接应核心分球 |
-| 26 | `QUICK 13 FLARE` | 三分 (3PT) | 底角与侧翼三分接应核心分球 |
-| 27 | `QUICK 13 HORNS FLARE 2` | 三分 (3PT) | 底角与侧翼三分接应核心分球 |
+| 0 | `QUICK 3 HORNS FLEX` | 三分 (3PT) | 无球掩护投射 [pos:1/2/3/5] 适配 De'Aaron Fox/David Robinson 阵容画像 |
+| 1 | `QUICK 1 FIST HORNS` | 三分 (3PT) | 无球掩护投射 [pos:1/2/3/4/5] 适配 De'Aaron Fox/David Robinson 阵容画像 |
+| 2 | `QUICK 2 STS VEER` | 三分 (3PT) | 无球掩护投射 [pos:1/2/3/4/5] 适配 De'Aaron Fox/David Robinson 阵容画像 |
+| 3 | `QUICK 13 SLIP` | 三分 (3PT) | 无球掩护投射 [pos:1/2/3/4/5] 适配 De'Aaron Fox/David Robinson 阵容画像 |
+| 4 | `QUICK 2 SLIP 15` | 三分 (3PT) | 无球掩护投射 [pos:1/2/3/4/5] 适配 De'Aaron Fox/David Robinson 阵容画像 |
+| 5 | `W QUICK 3 HORNS` | 三分 (3PT) | 无球掩护投射 [pos:1/2/3/4/5] 适配 De'Aaron Fox/David Robinson 阵容画像 |
+| 6 | `QUICK 14 HORNS GIVE` | 三分 (3PT) | 无球掩护投射 [pos:1/2/4/5] 适配 De'Aaron Fox/David Robinson 阵容画像 |
+| 7 | `FIST 5 SHORT CNR DOWN` | 挡拆选项 (P&R Option) | 持球挡拆 [pos:1/3/4/5] 适配 De'Aaron Fox/David Robinson 阵容画像 |
+| 8 | `FIST 15 HORNS STS` | 挡拆 (Pick & Roll) | 持球挡拆 [pos:1/2/3/4/5] 适配 De'Aaron Fox/David Robinson 阵容画像 |
+| 9 | `FIST 5OUT 13` | 挡拆 (Pick & Roll) | 持球挡拆 [pos:1/2/3/4/5] 适配 De'Aaron Fox/David Robinson 阵容画像 |
+| 10 | `FIST 91 STS HORNS` | 挡拆 (Pick & Roll) | 持球挡拆 [pos:1/4/5] 适配 De'Aaron Fox/David Robinson 阵容画像 |
+| 11 | `ISO 4 HIGH FIST STS` | 单打 (Isolation) | 单挑硬解 [pos:1/2/4/5] 适配 De'Aaron Fox/David Robinson 阵容画像 |
+| 12 | `ISO 3` | 单打 (Isolation) | 单挑硬解 [pos:1/2/3/4] 适配 De'Aaron Fox/David Robinson 阵容画像 |
+| 13 | `ISO 91 FIST` | 单打 (Isolation) | 单挑硬解 [pos:1/2/3/4/5] 适配 De'Aaron Fox/David Robinson 阵容画像 |
+| 14 | `ISO 32 QUICK` | 单打 (Isolation) | 单挑硬解 [pos:1/2/3/5] 适配 De'Aaron Fox/David Robinson 阵容画像 |
+| 15 | `CUT 43 FIST` | 切入 (Cutter) | 无球空切 [pos:1/2/3/4] 适配 De'Aaron Fox/David Robinson 阵容画像 |
+| 16 | `CUT ELBOW 54` | 切入 (Cutter) | 无球空切 [pos:1/2/3/4/5] 适配 De'Aaron Fox/David Robinson 阵容画像 |
+| 17 | `CUT POINT` | 切入 (Cutter) | 无球空切 [pos:1/2/3/4/5] 适配 De'Aaron Fox/David Robinson 阵容画像 |
+| 18 | `CUT 23` | 切入 (Cutter) | 无球空切 [pos:1/2/3/4/5] 适配 De'Aaron Fox/David Robinson 阵容画像 |
+| 19 | `GIVE 5OUT 6` | 手递手 (Handoff) | 手递手配合 [pos:1/2/3/4/5] 适配 De'Aaron Fox/David Robinson 阵容画像 |
+| 20 | `GIVE 5OUT 8` | 手递手 (Handoff) | 手递手配合 [pos:1/2/3/4/5] 适配 De'Aaron Fox/David Robinson 阵容画像 |
+| 21 | `FIST_GIVE_DOUBLE_25` | 挡拆选项 (P&R Option) | 短顺下二次发牌 [pos:1/2/3/4/5] 适配 De'Aaron Fox/David Robinson 阵容画像 |
+| 22 | `FIST 15 5OUT SPREAD` | 外弹三分 (Pick & Fade 3PT) | 空间指数门禁保障 (>=35%) |
+| 23 | `QUICK 51 SPLIT` | 三分 (3PT) | 弱侧分球连接 [pos:1/2/3/4/5] 适配 De'Aaron Fox/David Robinson 阵容画像 |
+| 24 | `QUICK DOUBLE DRAG 3` | 三分 (3PT) | 空间指数门禁保障 (>=35%) |
+| 25 | `QUICK DELAY SLIP` | 三分 (3PT) | 空间指数门禁保障 (>=35%) |
+| 26 | `FIST 41 ELBOW RIP` | 外弹三分 (Pick & Fade 3PT) | 高位策应中轴 [pos:1/3/4/5] 适配 De'Aaron Fox/David Robinson 阵容画像 |
+| 27 | `FIST 14 HORNS FLAT` | 外弹三分 (Pick & Fade 3PT) | 空间指数门禁保障 (>=35%) |
 | 28–29 | *(Empty)* | *(None)* | 保留空槽保持清爽 |
 
 ### 4.2 替补与衔接段槽（Bench Slots 30–49，共 10 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 主要触发球员 / 战术意图 |
 | :---: | :--- | :--- | :--- |
-| 30 | `GIVE 5OUT 2` | 手递手 (Handoff) | Michael Phelps 替补手递手简单发起 |
-| 31 | `GIVE 5OUT 3` | 手递手 (Handoff) | Michael Phelps 替补手递手简单发起 |
-| 32 | `GIVE 5OUT 4` | 手递手 (Handoff) | Michael Phelps 替补手递手简单发起 |
-| 33 | `GIVE 5OUT 5` | 手递手 (Handoff) | Michael Phelps 替补手递手简单发起 |
-| 34 | `GIVE 5OUT 6` | 手递手 (Handoff) | Michael Phelps 替补手递手简单发起 |
-| 35 | `GIVE 5OUT 7` | 手递手 (Handoff) | Michael Phelps 替补手递手简单发起 |
+| 30 | `FIST 25 "1-4"` | 挡拆选项 (P&R Option) | Michael Phelps 替补简洁高容错战术 |
+| 31 | `GIVE 52` | 手递手 (Handoff) | Michael Phelps 替补简洁高容错战术 |
+| 32 | `FIST SIDE 4 SHORT` | 挡拆选项 (P&R Option) | Michael Phelps 替补简洁高容错战术 |
+| 33 | `FIST_GIVE_STAGGER_35` | 挡拆 (Pick & Roll) | Michael Phelps 替补简洁高容错战术 |
+| 34 | `GIVE 15 CROSS` | 手递手 (Handoff) | Michael Phelps 替补简洁高容错战术 |
+| 35 | `FIST 15 SPREAD DOWN` | 挡拆 (Pick & Roll) | Michael Phelps 替补简洁高容错战术 |
 | 36 | `CUT 5 OUT` | 切入 (Cutter) | 核心伤停通用容灾: 无球空切兜底 |
 | 37 | `21 DELAY GIVE` | 手递手 (Handoff) | 核心伤停通用容灾: 拖车手递手发起 |
 | 38 | `FLOPPY` | 三分 (3PT) | 核心伤停通用容灾: 双底线兜出无球三分 |
@@ -148,24 +149,24 @@
 ### 4.3 末段关键球槽（Endgame Slots 50–59，共 6 槽占用）
 | 槽位 | 战术精确英文名 | 所属 12 大类 | 关键时刻决胜意图 |
 | :---: | :--- | :--- | :--- |
-| 50 | `FIST 5 END` | 末段关键球 (Endgame) | De'Aaron Fox/David Robinson 决胜时刻专属终结 |
-| 51 | `HIGH 4 PINCH END` | 末段关键球 (Endgame) | De'Aaron Fox/David Robinson 决胜时刻专属终结 |
-| 52 | `ISO 1 END` | 末段关键球 (Endgame) | De'Aaron Fox/David Robinson 决胜时刻专属终结 |
-| 53 | `ISO 1 FIST END` | 末段关键球 (Endgame) | De'Aaron Fox/David Robinson 决胜时刻专属终结 |
-| 54 | `ISO 1 GO END` | 末段关键球 (Endgame) | De'Aaron Fox/David Robinson 决胜时刻专属终结 |
+| 50 | `ISO 1 FIST END` | 末段关键球 (Endgame) | De'Aaron Fox/David Robinson 决胜时刻专属终结 |
+| 51 | `ISO 1 END` | 末段关键球 (Endgame) | De'Aaron Fox/David Robinson 决胜时刻专属终结 |
+| 52 | `FIST 5 END` | 末段关键球 (Endgame) | De'Aaron Fox/David Robinson 决胜时刻专属终结 |
+| 53 | `PUNCH 32 FIST END` | 末段关键球 (Endgame) | De'Aaron Fox/David Robinson 决胜时刻专属终结 |
+| 54 | `HIGH 4 PINCH END` | 末段关键球 (Endgame) | De'Aaron Fox/David Robinson 决胜时刻专属终结 |
 | 55 | `PUNCH 14 SLIP END` | 末段关键球 (Endgame) | De'Aaron Fox/David Robinson 决胜时刻专属终结 |
 | 56–59 | *(Empty)* | *(None)* | 保留空槽 |
 
 ### 4.4 收藏快捷槽推荐（Favorite Slots 60–67，共 8 槽）
 > 建议在游戏中设为本队最高频的 8 条核心战术：
-1. `FIST 51 5OUT STS`（挡拆选项 (P&R Option)）
-2. `FIST 45 CNR 5OUT`（挡拆选项 (P&R Option)）
-3. `FIST 5OUT 4`（挡拆选项 (P&R Option)）
-4. `FIST "1-4" SHORT`（挡拆选项 (P&R Option)）
-5. `FIST 14 STS DOWN`（挡拆选项 (P&R Option)）
-6. `FIST 25 SLIP 5OUT`（挡拆 (Pick & Roll)）
-7. `FIST 25 5OUT`（挡拆 (Pick & Roll)）
-8. `FIST 25 5OUT DOWN`（挡拆 (Pick & Roll)）
+1. `QUICK 3 HORNS FLEX`（三分 (3PT)）
+2. `QUICK 1 FIST HORNS`（三分 (3PT)）
+3. `QUICK 2 STS VEER`（三分 (3PT)）
+4. `QUICK 13 SLIP`（三分 (3PT)）
+5. `QUICK 2 SLIP 15`（三分 (3PT)）
+6. `W QUICK 3 HORNS`（三分 (3PT)）
+7. `QUICK 14 HORNS GIVE`（三分 (3PT)）
+8. `FIST 5 SHORT CNR DOWN`（挡拆选项 (P&R Option)）
 
 ---
 

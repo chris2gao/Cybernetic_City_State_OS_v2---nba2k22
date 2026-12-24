@@ -566,13 +566,14 @@ def build_team_season3_report(abbr: str, snapshot_id: str, s3_players: list, s2_
 * **主要轮换席深度 (Key Rotation)**：包含 {', '.join([p['name'] for p in bench[:5]])} 等核心功能球员。
 
 ### 1.2 建队思路定调
-* **赢球哲学原型 (`Archetype`)**：`{profile['archetype_id']}`
+* **赢球哲学原型 (`Archetype`)**：`{profile['archetype_id']}` | **BPTI 机制底座**：`{profile.get('bpti_ref', '')}`
 * **主建队路线**：**{default_style}**。
-* **教练战术体系建议**：
+* **知识库 10 维连续配额 (`play_pool_v1.json` 28 槽分配)**：`{' / '.join(f'{k}:{v}' for k, v in sorted(profile.get('family_quotas', {}).items(), key=lambda kv: -kv[1]) if v > 0)}`
+* **教练战术体系建议（全维度按本队阵容连续派生）**：
   - **PreferredSystem / ActiveSystem**：`{default_system}`
   - **模拟侧重进攻重点 (`POE_Offense`)**：`POE_Offense = {poe_off_id}` — **{poe_off_label}** | `POE_Offense_3 = 12 (Limit Transition 极速退防)`
   - **Freelance 1–4 优先级**：`{freelance_str}`
-  - **教练节奏与战术倾向**：`RunPlayTendency: 75`（甜蜜点 `[70, 76]`），`Tempo: {tempo_str}`，`BenchDepth: 9 / BenchUtilization: 60`。
+  - **教练节奏与轮换滑块**：`RunPlayTendency: {profile.get('run_play_tendency', 75)}`（甜蜜点 `[70, 76]`），`Tempo: {tempo_str}`，`BenchDepth: {profile.get('bench_depth', 9)} / BenchUtilization: {profile.get('bench_utilization', 60)}`，`ZoneUsage: {profile.get('zone_usage', 12)} / HelpDefense: {profile.get('help_defense', 60)}`。
 
 ### 1.3 有效三分空间指数评估 (Effective Spacing Score Gate)
 * **首发五人射手结构**：首发阵容中共有 **{len(shooters_starting)}/5** 名有效三分射手（3PT 能力值 ≥ 78）。
