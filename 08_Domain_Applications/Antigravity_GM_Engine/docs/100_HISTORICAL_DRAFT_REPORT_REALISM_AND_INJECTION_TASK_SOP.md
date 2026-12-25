@@ -12,7 +12,14 @@
 
 ---
 
-## 一、 任务定位与触发条件
+## 一、 前置真实性审计与任务触发条件
+
+> **强制前置审计门禁（2026-12-25 固化）**：执行任何年份选秀生成、数据库修改或实机内存写入前，必须先按 5 步完成权威真值核对与静默故障排查：
+> 1. **权威真值先行**：所有偏移、位域、枚举与徽章键名必须追溯至 `world_data_prototype/player_detail_native_profile.json`、`config/state_io_native/player.json` 等实证 Schema；
+> 2. **5 类高频静默故障排查**：双份结构只写一份、位域只写一半、旧默认路径残留、映射表错位/正则误判、规范互相冲突；
+> 3. **先修根因再开工**：发现错漏先修引擎/门禁并同步勘误 SOP；
+> 4. **双端端到端回读总检**：从实机 RAM + SQLite 逐项回读核验不变量，要求 `TOTAL FAILURES: 0`；
+> 5. **闭环交付**：跑通校验/审计并按精确路径清单提交推送远端。
 
 每当游戏进入休赛期选秀阶段（自第 2 赛季起按 1984–2021 顺序轮回），人类向本工作台提供当年《`<YEAR>` 年 NBA 选秀大会历史真实化深度研究报告》并下达改造指令（如“按真实化报告执行 `<YEAR>` 届选秀名单真实化与注入”）时，**本规范作为唯一端到端任务标准立即生效**。
 
@@ -23,7 +30,8 @@
 ## 二、 输入报告与游戏数据源规范
 
 ### 2.1 上游输入：真实化深度研究报告
-- **推荐落盘路径**：`08_Domain_Applications/Antigravity_GM_Engine/docs/draft_reports/<YEAR>_DRAFT_DEEP_RESEARCH_REPORT.md`（或由人类直接在对话中提供正文/文件路径）。
+- **统一外部报告目录**：`C:\nba2k22\draft_report\`（仓内留档路径：`08_Domain_Applications/Antigravity_GM_Engine/docs/draft_reports/<YEAR>_DRAFT_DEEP_RESEARCH_REPORT.md`）。
+- **格式优先级与质量门禁**：优先使用 `.md` 格式；无 `.md` 时再使用 `.txt` 格式；若 `.txt` 存在信息缺失、乱码或结构不可解析，**必须先如实告知人类**（除 URL 外必须能完整理解报告正文）。
 - **最低完整度门禁（Input Gate）**：
   1. 包含**全员总览索引表**（顺位、Basketball-Reference 标准英文全名、选中球队、主副位置、NBA 效力年数、身高/臂展/体重、巅峰年龄段、投射分级 `Tier S-A/B/C-D`、现代动作原型参考）；
   2. 覆盖**全部 NBA 职业生涯效力 $\ge 7$ 个赛季（含 7 年）的球员**，以及报告附列的重点乐透/国际遗珠；
@@ -94,18 +102,26 @@ flowchart TD
 3. 全员 `0 <= play_type <= 14`（无 `15`）、`foul <= 45`、`release_timing in 1..4`、`21 <= peak_start < peak_end <= 42` 且 `peak_end - peak_start >= 4`；
 4. 所有 `position in (3, 4)` 的内线球员 `badges` 中不含 `GiantSlayer`。
 
+3. **执行前真值与徽章字典铁律（2026-12-25 审计固化）**：
+   - 开工前须核对 `world_data_prototype/player_detail_native_profile.json`（80 项 `LEVEL` 徽章真值）与 `config/state_io_native/player.json`（`14=3PT` 禁 `15`，29 项倾向偏移）；
+   - **徽章真值键名**：`HotSpotHunter`（非 `HotZoneHunter`）、`PostDropStepper`（非 `Dropstepper`）、`Downhill`、`ChasedownArtist`、`PutbackArtist`、`Pogostick`（`inject_draft_class_live.py v2.3` 已内置正向别名与未知徽章告警）。
+
 ### Step 5：双端原子内容注入（`NBA2K22.exe` RAM + `player_pool.sqlite`）
 1. **环境检查**：确认 `NBA2K22.exe` 运行中且停留在 MyLEAGUE 主界面或日历界面（未打开选秀编辑弹窗）；确认 `C:\nba2k22\saves\MyLEAGUE0005\player_pool.sqlite` 路径就绪。
-2. **执行注入**：
+2. **一键执行注入（v2.3 全内置引擎，零 scratch 依赖）**：
    ```powershell
    python 08_Domain_Applications/Antigravity_GM_Engine/src/inject_draft_class_live.py `
      --spec-path "C:\nba2k22\exports\<YEAR>_draft_enhancement_spec.json" `
      --db-path "C:\nba2k22\saves\MyLEAGUE0005\player_pool.sqlite" `
      --commit
    ```
-3. **当前工具能力边界说明（如实披露，不隐瞒）**：
-   - `inject_draft_class_live.py` 已实现：`player_pool.sqlite` 自动时间戳备份、动态基址校准、`0x179` 年份、UTF-16LE 姓名、`0x06C` 面补、`0x58` 体重、`0x90 APPEARANCEDATA` 身高/臂展、`0xE8` 签名 ID、`0x380..0x41E` 159B 动作包、`0x4BB..0x4C4` 性格、`0x4BB..0x4E2` 徽章清零写入、`0x441` 潜力、`0x72` 巅峰年龄、`0x32E` bit 7 出手速度、属性/倾向（`foul <= 45`）、战术类型及双端 CAS 写入。
-   - **已知待对齐能力**：`inject_draft_class_live.py` 当前**尚未**内置 `0x130..0x36C`（19 项 `motion_fields` 位域）的直接解析写入与 `GiantSlayer` 自动清洗逻辑；在规格书包含 `motion_fields` 时，须在规格生成与注入阶段通过配套注入步骤同步写入 `NBA2K22.exe` RAM 与 `player_pool.sqlite`（参考 1987 届审计已验证的 `motion_fields` 写入方式），并在 Step 6 独立断言中一并核验。
+3. **v2.3 引擎已内置全维能力（2026-12-25 审计加固完成）**：
+   - 动态校准失败即 fail-closed 中止（已移除硬编码 `0x7FF4E6DFB2E8` 与旧 1984 默认路径）；
+   - 已移除危险废弃常量 `OFF_POTENTIAL=0x0EB`；
+   - `weight_lbs (0x58)` 对官方球星与重构新秀均统一写入；
+   - 已内置 **19 项 `motion_fields` (`0x130..0x36C`) 位域读写与回读断言**；
+   - 已内置徽章正向别名映射、未知徽章显式告警、以及 `PF/C (pos in 3,4)` 自动剔除 `GiantSlayer`；
+   - 任何 CAS 回读 mismatch 均抛异常返回非 0 退出码（`TOTAL FAILURES: 0` 方可放行）。
 
 ### Step 6：独立实机 RAM 全量断言与收尾归档
 注入完成后，必须运行**独立的实机 RAM 全量回读断言**（严禁仅凭注入脚本自身打印的“成功”结案），核验全部 60 个槽位：

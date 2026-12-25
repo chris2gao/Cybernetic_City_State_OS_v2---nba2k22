@@ -133,8 +133,8 @@ python 08_Domain_Applications/Antigravity_GM_Engine/src/inject_draft_class_live.
 游戏内已实时生效，可随时在“球探 - 选秀名单”界面查看完整阵容！
 ```
 
-### 铁律 7：泥人重构身体三维与本地面补 Mod 核验
-- 所有由泥人重构的补全历史新秀，规格书必须显式提供 `height_cm`（`APPEARANCEDATA + 0x00`）、`wingspan_cm`（`APPEARANCEDATA + 0x02`）与 `weight_lbs`（`0x58` float32），由 `inject_draft_class_live.py` 同步注入内存与数据库。
+### 铁律 7：身体三维（含官方球星体重）与本地面补 Mod 核验
+- 所有由泥人重构的历史新秀，规格书必须显式提供 `height_cm`（`APPEARANCEDATA + 0x00`）、`wingspan_cm`（`APPEARANCEDATA + 0x02`）与 `weight_lbs`（`0x58` float32）；**官方球星亦须校验/同步新秀期 `weight_lbs (0x58)`**（`inject_draft_class_live.py v2.3` 已统一写入）。
 - 优先核对游戏目录 `Mods/face*.iff` 确定历史球星面补 ID（例如 `face0009.iff` -> Reggie Miller `face_id = 9`）。
 
 ### 铁律 8：出手速度（`0x32E`）、动作位域全克隆与实证三分门槛

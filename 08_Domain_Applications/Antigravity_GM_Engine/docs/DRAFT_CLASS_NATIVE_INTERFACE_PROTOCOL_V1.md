@@ -182,8 +182,13 @@
 - **身体三维必写**：由随机泥人重构的历史新秀，禁止沿用泥人随机身高体重！必须在规格书中显式提供 `height_cm`（写入 `0x90 APPEARANCEDATA + 0x00` `HeightInTenthsOfMM` uint15）、`wingspan_cm`（写入 `0x90 APPEARANCEDATA + 0x02` `WingspanInTenthsOfMM` uint15）与 `weight_lbs`（写入 `PLAYER_STRUCT + 0x58` float32）。
 - **本地面补核验**：配置 `face_id` 前，优先检索游戏运行目录下的 `Mods/face*.iff`（如 Reggie Miller 对应 `face0009.iff` 即 `face_id = 9`），严禁凭空猜测面补号。
 
-### 10.7 出手速度（`0x32E`）、动作位域（`0x130..0x36C`）与实证三分比值门槛模型（2026-12-15 固化）
+### 10.7 出手速度（`0x32E`）、动作位域（`0x130..0x36C`）与实证三分比值门槛模型（2026-12-15 固化 / 2026-12-25 审计勘误）
 - **出手速度必写**：`RELEASE_TIMING` 位于 `PLAYER_STRUCT + 0x32E` bit 7（宽度 3 bit，`0=极慢, 1=慢, 2=普通, 3=快, 4=极快`）。禁止泥人重构或历史球星保留 `0 (极慢)`。
-- **投篮与运球动作位域**：仅复制 `0x380..0x41E` 无法覆盖 `0x189/0x18A/0x18C`（跳投出手与底座）、`0x304`（罚球）及 `0x130..0x36C`（上篮/扣篮/运球/后撤步）位域；泥人重构必须同步克隆原型球员的完整 `motion_fields`。
+- **投篮与运球动作位域（19 项精确偏移）**：仅复制 `0x380..0x41E` 无法覆盖以下位域；`inject_draft_class_live.py v2.3` 已内置全量读写与回读断言：
+  - `FREE_THROW (0x304,0,8)`, `UPPER_RELEASE_1 (0x189,2,8)`, `UPPER_RELEASE_2 (0x18A,3,8)`, `LOWER_BASE (0x18C,0,8)`, `LAYUP_PACKAGE (0x22B,2,5)`
+  - `GOTO_DUNK (0x318,0,7)`, `DUNK_PKG_2 (0x318,7,7)`, `DUNK_PKG_3 (0x319,6,7)`, `DUNK_PKG_4 (0x315,1,7)`, `DUNK_PKG_5 (0x2F0,0,7)`
+  - `POST_FADE (0x1A1,7,5)`, `POST_HOOK (0x192,3,4)`, `POST_HOP_SHOT (0x194,6,4)`
+  - `DRIBBLE_STYLE (0x36B,0,5)`, `BIG_SIZE_UP (0x36C,0,6)`, `TRIPLE_THREAT (0x308,3,5)`, `MOVING_CROSSOVER (0x31E,3,4)`, `MOVING_SPIN (0x130,0,5)`, `MOVING_STEPBACK (0x191,6,5)`
+- **徽章权威键名（对齐 `world_data_prototype/player_detail_native_profile.json`）**：真实键名为 `HotSpotHunter`（非 `HotZoneHunter`）、`PostDropStepper`（非 `Dropstepper`）、`Downhill`、`ChasedownArtist`、`PutbackArtist`、`Pogostick`；严禁给 `PF/C (pos in 3,4)` 挂载 `GiantSlayer`。
 - **现代 NBA 实证三分比值门槛（2023-24 / 2024-25 分位置基准）**：
   - 参照现代 NBA 分位置命中率（`PG 36.4%/44.3% FG/82.5% FT`、`SG 37.1%/44.9%/81.7%`、`SF 35.9%/46.2%/78.3%`、`PF 35.7%/48.5%/75.0%`、`C 35.1%/55.1%/72.2%`），对 1984 届起历史球员在满足最低出手样本（`FGA>=200, FTA>=60`）前提下，仅以 **2P% 与 FT% 比值** 判定投射门槛（Tier S/A、Tier B、Tier C/D），联动标定 `three_point`、`shot_three`、`RELEASE_TIMING` 与投射徽章。
