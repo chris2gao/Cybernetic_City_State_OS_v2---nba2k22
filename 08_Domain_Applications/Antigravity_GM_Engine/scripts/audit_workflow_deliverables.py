@@ -732,18 +732,19 @@ def audit_tendencies_training_task(
                         "workflow_stage_05_step_decomposition",
                     )
                 # TEST-TT-06-DISCIPLINE-SPLIT: verify C1 Play Discipline <= 20 and non-creator role/shooter >= 80
+                # R04B-verified native offset: PLAY_DISCIPLINE_TENDENCY = 0x4A1 (idx 73 relative to 0x458)
                 disc = sp_p.get("play_discipline")
                 if disc is not None:
                     if role_tier == "C1" and disc > 20:
                         add_finding(
                             findings, "tendencies_training", "TEST-TT-06-DISCIPLINE-SPLIT", "blocker", abbr,
-                            f"{sp_p['name']} (C1) 纪律倾向 0x497={disc} > 20 (核心球员需低纪律以允许自由发挥)",
+                            f"{sp_p['name']} (C1) 纪律倾向 0x4A1={disc} > 20 (核心球员需低纪律以允许自由发挥)",
                             "workflow_stage_05_step_decomposition",
                         )
                     elif role_tier in ("Role", "Shooter", "3D", "Sniper") and disc < 80:
                         add_finding(
                             findings, "tendencies_training", "TEST-TT-06-DISCIPLINE-SPLIT", "blocker", abbr,
-                            f"{sp_p['name']} ({role_tier}) 纪律倾向 0x497={disc} < 80 (战术依赖型/射手需高纪律执行战术)",
+                            f"{sp_p['name']} ({role_tier}) 纪律倾向 0x4A1={disc} < 80 (战术依赖型/射手需高纪律执行战术)",
                             "workflow_stage_05_step_decomposition",
                         )
                 if tr and age is not None:

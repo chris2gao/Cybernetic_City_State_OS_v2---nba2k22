@@ -133,7 +133,7 @@
 | 61 | `0x494` | `IN_AND_OUT_TENDENCY` | In-and-Out | 运球动作 | 0 ~ 80 | 内外侧运球晃动。保罗 75~80；**蓝领内线 ≤5** |
 | 62 | `0x495` | `NO_MOVE_TENDENCY` | No Move Dribble | 运球动作 | 10 ~ 95 | 纯直线加速突击。**蓝领中锋受保护设为 90~95** |
 | 63 | `0x496` | `ATTACK_STRONG_TENDENCY`| Attack Strong | 进攻侵略性 | 15 ~ 95 | 顶人强攻意愿。威少/锡安 90~95 |
-| 64 | `0x497` | `UNIDENTIFIED_TENDENCY_31`| Play Discipline | 战术纪律 | 20 ~ 95 | 严格等待战术跑出机会（高）vs 自行即兴单打（低） |
+| 64 | `0x497` | `ATTACK_STRONG_ON_DRIVE` | Attack Strong on Drive | 突破杀伤 | 0 ~ 100 | **（2026-12-25 按 `R04B` / `src/config.py` 勘误）** 原旧表误标为 Play Discipline；实为强攻篮下造杀伤 |
 | 65 | `0x498` | `DISH_TO_OPEN_MAN_TENDENCY`| Dish To Open Man | 组织分球 | 15 ~ 95 | 突破吸引包夹后分球给空位。哈利伯顿 95，欧文 35 |
 | 66 | `0x499` | `TOUCHES_TENDENCY` | Touches | 球权核心 | 25 ~ 95 | **触球主控权**。组织核心 85~95，终结者 50~65，蓝领 25~40 |
 | 67 | `0x49A` | `POST_UP_TENDENCY` | Post Up | 低位总控 | 0 ~ 95 | 背身落位要球总意愿。恩比德/约基奇 85~95，纯后卫 0~10 |
@@ -143,7 +143,7 @@
 | 71 | `0x49E` | `ISO_VS_GOOD_DEFENDER` | ISO vs Good | 单打分层 | 15 ~ 85 | 面对良好防守者单打欲望 |
 | 72 | `0x49F` | `ISO_VS_AVERAGE_DEFENDER`| ISO vs Average | 单打分层 | 35 ~ 95 | 面对中等防守者单打欲望 |
 | 73 | `0x4A0` | `ISO_VS_POOR_DEFENDER` | ISO vs Poor | 单打分层 | 50 ~ 100| 面对防守漏勺/错位点名单打欲望 |
-| 74 | `0x4A1` | `POST_SHIMMY_TENDENCY` | Post Shimmy | 低位技巧 | 0 ~ 75 | 背身后晃肩假动作。科比/恩比德 50~75 |
+| 74 | `0x4A1` | `PLAY_DISCIPLINE_TENDENCY` | Play Discipline | 战术纪律 | 10 ~ 95 | **（2026-12-25 按 `R04B` / `src/config.py` 勘误）** 真实战术纪律偏移 `0x4A1`（相对 `0x458` 索引 `73`）；核心/创造者 `<=20`，战术依赖/射手 `82~88` |
 | 75 | `0x4A2` | `POST_FACE_UP_TENDENCY` | Post Face Up | 低位技巧 | 0 ~ 85 | 背身接球后转面框单打。诺维茨基/字母哥 60~85 |
 | 76 | `0x4A3` | `POST_BACKDOWN_TENDENCY`| Post Backdown | 低位技巧 | 0 ~ 90 | 持续背身向禁区压制推进。奥尼尔 90 |
 | 77 | `0x4A4` | `AGGRESSIVE_BACKDOWN_TEND`| Aggressive Backdown | 低位技巧 | 0 ~ 85 | 强力发力顶开防守人。锡安/字母哥 75~85 |
@@ -166,8 +166,8 @@
 | 94 | `0x4B5` | `ON_BALL_STEAL_TENDENCY` | On-Ball Steal | 防守侵略 | 15 ~ 85 | 贴身下手逼抢/抢断控球人。保罗/巴特勒 70~85 |
 | 95 | `0x4B6` | `CONTEST_SHOT_TENDENCY` | Contest Shot | 防守态度 | 40 ~ 95 | 扬手扑防投篮态度。防守大闸 85~95，防守走神者 40~55 |
 | 96 | `0x4B7` | `BLOCK_SHOT_TENDENCY` | Block Shot | 防守护筐 | 5 ~ 95 | 起跳封盖意愿。大白边/特纳 85~95，地板后卫 5~20 |
-| 97 | `0x4B8` | `FOUL_TENDENCY` | Foul | 纪律防守 | 15 ~ **50** | **普通犯规倾向**。**受铁律 5 约束，全联盟最高锁定在 50** |
-| 98 | `0x4B9` | `HARD_FOUL_TENDENCY` | Hard Foul | 纪律防守 | 0 ~ **35** | **凶狠犯规倾向**。**常规球员 ≤15，极少数恶汉上限 35** |
+| 98 | `0x4B9` | `FOUL_TENDENCY` | Foul | 纪律防守 | 15 ~ **50** | **普通犯规倾向**（`idx 97`, `0x4B9`，原旧表误写 `0x4B8`）。**受铁律 5 约束，全联盟最高锁定在 50** |
+| 99 | `0x4BA` | `HARD_FOUL_TENDENCY` | Hard Foul | 纪律防守 | 0 ~ **35** | **凶狠犯规倾向**（`idx 98`, `0x4BA`，原旧表误写 `0x4B9`）。**常规球员 ≤15，极少数恶汉上限 35** |
 | 99 | `0x4BA` | `UNIDENTIFIED_TENDENCY_45`| Fast Break Foul | 战术犯规 | 10 ~ 65 | 快攻战术犯规（点球破坏转换）意愿 |
 
 ---
@@ -280,7 +280,7 @@
    - **历史时间线（1984+ 选秀进入联盟现役球员）**：除选秀池初始精雕外，进入联盟后每个演进赛季均须核查 `Potential (0x441)`、`PeakStart/PeakEnd (0x72)`、`Work Ethic` 精神属性及技能徽章是否受引擎限制停滞，通过 `src/fix_1984_draft_badges_and_growth.py` 与 `src/fix_1985_1986_draft_badges_and_growth.py` 解除成长锁死并按当季历史表现校准徽章。
 2. **核心球权防压制硬约束**：
    - `apply_season3_tendencies_and_training.py` 中的 `C1` 强制 `Shot >= 88`（典型 `88~92`）且 `Touches = 95`，`C2` 强制 `Shot >= 82`（典型 `82~86`）且 `Touches >= 86`（**第一、第二核心均确保 `Shot/Touches >= 80+`**），严禁因统计样本不足或中锋位置偏置将真核压低至普通首发水平（由 `TEST-SIM-05-CORE-TOUCHES-FLOOR` 门禁强制拦截）。
-3. **战术纪律（`0x497 Play Discipline`）双向分化法则（2026-12-24 人类新增裁决）**：
+3. **战术纪律（`0x4A1 / idx 73` `PLAY_DISCIPLINE_TENDENCY`）双向分化法则（2026-12-24 人类新增裁决，2026-12-25 按 `R04B` 勘误偏移）**：
    - **机制本质**：战术的每一个传球节点都是潜在威胁；`Play Discipline` 决定球员是严格等待战术跑完，还是在机会窗口自由发挥创造威胁。
    - **核心与强创造者（`C1` / `C2` 或高持球组织者 `bc >= 84` 或控卫 `bc >= 80`）**：**低纪律 `<= 20`**（`C1 = 12`、`C2 = 18`、其余创造者 `18`），释放临场自由发挥与二次创造能力；
    - **依靠战术跑位的球员（非创造型射手、3D、轮换终结点）**：**高纪律 `82~88`**（`3PT >= 78` 射手设为 `88`，其余设为 `82`），确保严格执行战术节点、最大化全队进攻威胁。

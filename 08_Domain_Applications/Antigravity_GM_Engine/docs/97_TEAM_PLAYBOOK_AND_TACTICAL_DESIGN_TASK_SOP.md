@@ -17,7 +17,7 @@
    SNAPSHOT_VERIFIED: <snapshot_id> (<players> 人)
    KB_LOADED: play_pool_v1 + tactics_v1 + system_cards_v1 + native_catalog
    EXPECTED_SUBAGENTS: <批次规划与并发数 <= 5> (若 HUMAN_OVERRIDE_SCRIPT 则写 human_quote)
-   BLOCKING_GATES: UNIQUE=30/30 + Jaccard<0.30 + 教练滑块0漂移 + 0x497纪律分化 + 90/90指针安全直写 + GENERATION_MODE标签
+   BLOCKING_GATES: UNIQUE=30/30 + Jaccard<0.30 + 教练滑块0漂移 + 0x4A1纪律分化 + COACHDATA/GAMEPLAN双结构POE一致 + 90/90指针安全直写 + GENERATION_MODE标签
    ```
    - **唯一默认执行模式（解决与旧记忆单元 14 的冲突，确立条件确定性）**：
      - **默认 = `SUBAGENT_SWARM`**（依据 `Doc 43 §6`：每批最多 `5` 个并发 Subagent，逐队通读本队完整球员属性/80 徽章/现役 99 倾向与 4 份知识库，产出定制报告与 99 项倾向纯差分，报告强制打标 `GENERATION_MODE: SUBAGENT_SWARM`）；
@@ -76,7 +76,7 @@
    - **防守反击/平民拼抢流**（青年军/无超巨阵容，主打转换、空接与简洁挡拆）
 3. 给出匹配的 **教练首选进攻体系 (`PreferredSystem`)** 与 **`Freelance 1–4` 优先级**。
 4. **有效三分空间指数与战术分类配比门禁 (Effective Spacing Score Gate)**：
-   - 凡主建队路线或体系声明为 `Pace & Space`、`Seven Seconds` 或 `Perimeter Centric` 的球队，战术手册中三分战术（Cat 14）+ 挡拆外弹三分战术（Cat 4）占比合计必须 **>= 35%**；
+   - 凡主建队路线或体系声明为 `Pace & Space`、`Seven Seconds` 或 `Perimeter Centric` 的球队，战术手册中三分战术（**Cat 12**，注意：`14` 是 PlayType 枚举而非战术大类！）+ 挡拆外弹三分战术（Cat 4）占比合计必须 **>= 35%**；
    - 首发五人必须满足“至少 3 名真实三分能力值 >= 78 且真实命中率 >= 36% 的有效外线射手”；
    - 针对火箭、活塞等传统双塔或严重缺乏外线射手的球队，**严禁盲目配置五外快轰**，改设 `Post Centric` 或 `Triangle` 体系，以空切（Cutter）与高低位策应替代盲目浪投，规避中投陷阱。
 
@@ -206,7 +206,7 @@
 基于 `2026-2027_M08_OFFSEASON` 全季 82 场实测统计，独立复现 Season 5 全部三大规律：
 1. **Top 6 vs Bottom 6 对照**：Top 6（`NYK 61-21`, `MIN 59-23`, `NOP 57-25`, `PHI 55-27`, `CHI 52-30`, `UTA 51-31`）平均胜率 **`.681`**、`PPG 111.5 / OPP 104.0 (+7.5)`、`FG% 48.0%`、`3P% 35.3%`、**`APG 34.1`**，且 `Run` 全部落在 `[72, 76]`、`BenchDepth = 9`、`POEOffense3 = 12 (Limit Transition)`；Bottom 6 平均胜率 **`.293`**、`PPG 99.9 / OPP 109.8 (-9.9)`、`FG% 44.0%`、`3P% 34.5%`、**`APG 29.8`**（差 `-4.3` 助攻）。
 2. **教练回退再次精准命中垫底两队**：倒数第 1 **`CHA (12-70)`** 与倒数第 2 **`LAC (24-58)`** 均出现隐性回退（`ActiveSystem=0 (Balanced)`, **`RunPlayTendency=50`**, `BenchDepth=10`）；倒数第 4 **`PHX (24-58)`** 为 `BenchUtilization=95` 过度稀释核心时间。
-3. **倾向规则补齐**：证实此前 `0x497 Play Discipline` 未受控（Top 6 均值高达 `C1=62.2 / C2=83.7`），现已在 `Doc 85` 与 `apply_season3_tendencies_and_training.py` 固化 **`C1/C2` 双 `Shot/Touches >= 80+`** 与 **`Play Discipline` 双向分化（核心/创造者 `<=20`，战术依赖球员 `82~88`）**。
+3. **倾向规则补齐**：证实此前 **`0x4A1 (idx 73)` `PLAY_DISCIPLINE_TENDENCY`** 未受控（注：2026-12-25 经 `R04B_TENDENCY_PLAYSTYLE_RESEARCH_V1.json` 与 `src/config.py` 勘误，旧文档误写为 `0x497`；`0x497` 实为 `ATTACK_STRONG_ON_DRIVE`），现已在 `Doc 85` 与 `apply_season3_tendencies_and_training.py` 固化 **`C1/C2` 双 `Shot(0x458)/Touches(0x499) >= 80+`** 与 **`0x4A1 Play Discipline` 双向分化（核心/创造者 `<=20`，战术依赖球员 `82~88`）**。
 
 ---
 
@@ -223,3 +223,27 @@
 3. **反同质化硬验收门禁（不达标即判定任务失败）**：
    - **`UNIQUE Regular-28 手册数 == 30 / 30`**（`0` 对完全相同球队组合）；
    - **平均两两 Jaccard 相似度 `< 0.30`**（2026-12-24 Season 7 实测从旧模板版 `0.505` / `7/30` 独特手册降至 **`0.057` / `30/30` 独特手册**）。
+
+---
+
+### 7.11 2026-12-25 全局 6 子系统原生 Schema 回读总检机制（由“单点 UI 不一致”沉淀为刚性规范）
+
+1. **为什么必须检查“UI 实际读取的另一份结构/完整位域”**：
+   - 仅检查脚本自身回执（如只查 `GAMEPLAN + 376`）会导致“双份结构不同步 / bitfield 只写一半 / 旧脚本偏移误标”类静默故障：
+     - **实例 1**：`apply_season3_sim_focus.py` 曾只写 `COACHDATA + 316` 低 15 位（防守 POE），漏写高 15 位（`bits 15..29` 进攻 POE），导致全联盟 30 队游戏 UI 仍停留在旧的强攻篮下/中等节奏；
+     - **实例 2**：手写倾向索引表把 `0x458 SHOT` / `0x4A1 PLAY_DISCIPLINE` / `0x4B6 ON_BALL_STEAL` / `0x4B7 CONTEST_SHOT` 错标错写；
+     - **实例 3**：`inject_season3_tactics_phase2.py` 默认读取旧的 `20261128_season3_30_teams_tactical_phase2`，**每次执行必须显式传入 `--spec-dir <当前赛季导出目录>`**；
+     - **实例 4**：`export` 映射 `team_id` 时**严禁使用 `TEAMS_CONFIG[abbr][0]`（那是 `PlaybookID`）**，必须直接查询 SQLite `SELECT team_id, abbreviation FROM teams`。
+2. **每次全联盟实机写入后，必须强制执行 6 子系统全量回读总检（要求 `TOTAL SUBSYSTEM FAILURES: 0`）**：
+   - **S1 `PlaybookID` 独占与 `PLAYBOOKDATA` 68 槽**：对照 `config/coach_tactics_profile.json` 核验 30/30 唯一且 `PB_CAS: 68/68`；
+   - **S2 教练 6 大滑块**：逐字节回读 `COACHDATA` 的 `BenchDepth(222)` / `RunPlayTendency(224)` / `ZoneUsage(226)` / `BenchUtilization(312)` / `Tempo(328>>9)` / `HelpDefense(328>>17)` 与报告 §1.2 零漂移；
+   - **S3 `ActiveSystem` 与 `Freelance 1–4`**：对照 `coach_tactics_profile.json` 位域核验与当季 `Phase 2 spec` 一致；
+   - **S4 `POE` 6/6 双结构逐位一致**：核验 `COACHDATA + 316` 全部 30 位（`bits 0..14` 防守 + `bits 15..29` 进攻）== `GAMEPLAN + 382..387` == 导出回执；
+   - **S5 进攻三核 `Scoring Option 1..3`**：核验 `GAMEPLAN + 376..381` ID == `COACHDATA + 0x120..0x137` `PLAYER_STRUCT*` 指针指向的球员 ID == 报告 **`C1/C2/C3`**；
+   - **S6 球员 99 项倾向原生偏移核验**：所有写入脚本**必须直接以 `R04B_TENDENCY_PLAYSTYLE_RESEARCH_V1.json` 与 `src/config.py` 为唯一偏移真值**（严禁手写映射字典），强制回读 `SHOT(0x458)` / `TOUCHES(0x499)` / `PLAY_DISCIPLINE(0x4A1)` / `ROLL_VS_POP(0x49B)` / `FOUL(0x4B9)<=50` / `HARD_FOUL(0x4BA)<=35`，不得误钳制 `ON_BALL_STEAL(0x4B6)` 与 `CONTEST_SHOT(0x4B7)`。
+3. **开工必先运行的 L3 审计命令**：
+   ```powershell
+   python 08_Domain_Applications/Antigravity_GM_Engine/scripts/audit_workflow_deliverables.py --task tactical --season <SEASON> --live
+   python 08_Domain_Applications/Antigravity_GM_Engine/scripts/audit_workflow_deliverables.py --task sim_focus --season <SEASON> --live
+   ```
+   任一项出现 `blocker` / `reject` 严禁宣告完成或提示保存存档。
