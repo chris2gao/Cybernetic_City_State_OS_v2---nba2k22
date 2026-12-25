@@ -898,6 +898,19 @@ def audit_live_memory_state(
                     f"实机 GAMEPLAN Options 异常或重复: ({o1}, {o2}, {o3})",
                     "workflow_stage_06_execution",
                 )
+            # Verify COACHDATA+316 bits 0..29 match GAMEPLAN+382..387 (POE offense & defense sync)
+            if tid in loc.coaches:
+                caddr = loc.coaches[tid]["address"]
+                gp_poe = struct.unpack_from("<6B", mem.read_bytes(gp + 382, 6), 0)
+                c_poe = struct.unpack("<I", mem.read_bytes(caddr + 316, 4))[0]
+                c_off = ((c_poe >> 15) & 0x1F, (c_poe >> 20) & 0x1F, (c_poe >> 25) & 0x1F)
+                c_def = (c_poe & 0x1F, (c_poe >> 5) & 0x1F, (c_poe >> 10) & 0x1F)
+                if c_off != gp_poe[:3] or c_def != gp_poe[3:]:
+                    add_finding(
+                        findings, "sim_focus", "TEST-SIM-03-POE-ENUM-BOUNDS-AND-COACH-SYNC", "blocker", abbr,
+                        f"实机 COACHDATA+316 POE(off={c_off}, def={c_def}) != GAMEPLAN(off={gp_poe[:3]}, def={gp_poe[3:]})",
+                        "workflow_stage_06_execution",
+                    )
 
         if task_scope in ("all", "tendencies_training"):
             v54 = mem.read_bytes(training_root + tid * 88 + 0x54, 1)[0]

@@ -243,10 +243,23 @@ def execute_sim_focus(commit: bool = False, season: str = "2023_2024", out_dir_o
         if tid in coach_map:
             caddr = coach_map[tid]
             cur_poe_def = mem.read_bytes(caddr + 316, 4)
-            # POEDefense: bit 0..4, POEDefense2: bit 5..9, POEDefense3: bit 10..14
-            # POEOffense: offset 320 bit 0..4 ...
+            # COACHDATA+316 bitfield (verified against config/coach_tactics_profile.json):
+            #   bits  0.. 4: POEDefense   (13..21)
+            #   bits  5.. 9: POEDefense2  (13..21)
+            #   bits 10..14: POEDefense3  (13..21)
+            #   bits 15..19: POEOffense   (1..6)
+            #   bits 20..24: POEOffense2  (7=PATIENT_OFFENSE, 8=NEUTRAL_OFFENSE_TEMPO, 9=SHOOT_AT_WILL)
+            #   bits 25..29: POEOffense3  (10=CRASH_OFFENSIVE_BOARDS, 11=NEUTRAL_OFFENSE_REBOUND, 12=LIMIT_TRANSITION)
             cur_val = struct.unpack("<I", cur_poe_def)[0]
-            new_val = (cur_val & ~0x7FFF) | (poe["poe_defense"] & 0x1F) | ((poe["poe_defense_physicality"] & 0x1F) << 5) | ((poe["poe_defense_rebound"] & 0x1F) << 10)
+            new_val = (
+                (cur_val & ~0x3FFFFFFF)
+                | (poe["poe_defense"] & 0x1F)
+                | ((poe["poe_defense_physicality"] & 0x1F) << 5)
+                | ((poe["poe_defense_rebound"] & 0x1F) << 10)
+                | ((poe["poe_offense"] & 0x1F) << 15)
+                | ((poe["poe_offense_tempo"] & 0x1F) << 20)
+                | ((poe["poe_offense_rebound"] & 0x1F) << 25)
+            )
             if new_val != cur_val:
                 if commit:
                     mem.write_bytes(caddr + 316, struct.pack("<I", new_val))
