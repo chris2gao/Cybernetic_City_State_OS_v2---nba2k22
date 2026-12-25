@@ -46,10 +46,12 @@ def norm_name(s: str) -> str:
 def parse_sim_focus_from_report(report_path: Path):
     doc = report_path.read_text(encoding="utf-8")
 
-    m_c1 = re.search(r"第一核心与进攻发动机\*\*：\*\*([^*]+)\*\*", doc)
-    m_c2 = re.search(r"第二核心与二号终结点\*\*：\*\*([^*]+)\*\*", doc)
+    m_c1 = re.search(r"第一核心[^*\n]*\*\*[:：]\s*\*\*([^*]+)\*\*", doc)
+    m_c2 = re.search(r"第二核心[^*\n]*\*\*[:：]\s*\*\*([^*]+)\*\*", doc)
+    m_c3 = re.search(r"第三核心[^*\n]*\*\*[:：]\s*\*\*([^*]+)\*\*", doc)
     star1 = m_c1.group(1).strip() if m_c1 else None
     star2 = m_c2.group(1).strip() if m_c2 else None
+    star3 = m_c3.group(1).strip() if m_c3 else None
 
     starters = [m[1].strip() for m in re.findall(r"- 首发 (PG|SG|SF|PF|C):\s+\*\*([^*]+)\*\*", doc)]
 
@@ -92,6 +94,7 @@ def parse_sim_focus_from_report(report_path: Path):
     return {
         "star1": star1,
         "star2": star2,
+        "star3": star3,
         "starters": starters,
         "mentioned": mentioned,
         "poe": poe
@@ -186,15 +189,20 @@ def execute_sim_focus(commit: bool = False, season: str = "2023_2024", out_dir_o
                     "touches": touches
                 })
 
-        # 提取名册球员并计算进攻威胁分 (严格遵循报告第一/二核心与首发名单，且 UID 严格去重)
+        # 提取名册球员并计算进攻威胁分 (严格锁定报告 C1/C2/C3 顺序，且 UID 严格去重)
         s1_norm = norm_name(focus_meta["star1"] or "")
         s2_norm = norm_name(focus_meta["star2"] or "")
+        s3_norm = norm_name(focus_meta["star3"] or "")
         starter_norms = {norm_name(s) for s in focus_meta["starters"]}
         roster_candidates = []
         for p in live_roster:
             p_norm = norm_name(p["name"])
             p_full = p["name"].lower()
-            core_bonus = 200 if (s1_norm and p_norm == s1_norm) else (150 if (s2_norm and p_norm == s2_norm) else 0)
+            core_bonus = (
+                1000 if (s1_norm and p_norm == s1_norm)
+                else (700 if (s2_norm and p_norm == s2_norm)
+                else (450 if (s3_norm and p_norm == s3_norm) else 0))
+            )
             starter_bonus = 60 if p_norm in starter_norms else 0
             mention_bonus = 20 if p_full in focus_meta["mentioned"] else 0
             score = (p["shot"] * 0.6 + p["touches"] * 0.4) + core_bonus + starter_bonus + mention_bonus

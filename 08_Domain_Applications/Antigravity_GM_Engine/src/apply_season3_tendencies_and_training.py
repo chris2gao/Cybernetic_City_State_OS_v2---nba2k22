@@ -263,14 +263,14 @@ def execute_tendencies_and_training(
             cur_tend = bytearray(mem.read_bytes(p_addr + 0x458, 99))
             orig_tend = bytes(cur_tend)
 
-            # 1.1 战术重力放大器 (Shot Tendency 0x458) 与触球权 (Touches 0x499) + 战术纪律 (Play Discipline 0x497)
-            # 偏移相对 0x458: Shot = 0, Play Discipline = 0x497 - 0x458 = 63, Dish = 64, Touches = 65
+            # 1.1 战术重力放大器 (Shot Tendency 0x458) 与触球权 (Touches 0x499) + 战术纪律 (Play Discipline 0x4A1)
+            # 偏移相对 0x458 (按 R04B 核验): Shot=0, AttackStrongOnDrive=63(0x497), Dish=64(0x498), Touches=65(0x499), PlayDiscipline=73(0x4A1)
             is_creator = (bc >= 84 or (pos_code == 0 and bc >= 80))
             if is_c1:
                 cur_tend[0] = 92 if (mr >= 86 or tp >= 80 or lay >= 86) else 88  # Shot (>=88)
                 cur_tend[65] = 95  # Touches (绝对大核, >=80+)
                 cur_tend[64] = 88 if bc >= 85 else 75  # 0x498 Dish to open man
-                cur_tend[63] = 12  # 0x497 Play Discipline: 核心低纪律 (<=20)，多自由发挥
+                cur_tend[73] = 12  # 0x4A1 Play Discipline: 核心低纪律 (<=20)，多自由发挥
                 if tp >= 80:
                     cur_tend[36] = min(85, max(cur_tend[36], 75))  # 0x47C (1148) Stepback 3
                     cur_tend[34] = min(80, max(cur_tend[34], 65))  # 0x47A (1146) Contested 3
@@ -285,7 +285,7 @@ def execute_tendencies_and_training(
                 cur_tend[64] = 68  # Dish
                 # 区分无球神射型 C2 (如克莱/雷吉米勒) 与持球创造型 C2 (如皮蓬/哈登/尤因)
                 is_offball_sniper_c2 = (tp >= 84 and bc < 78)
-                cur_tend[63] = 86 if is_offball_sniper_c2 else 18  # 0x497 Play Discipline
+                cur_tend[73] = 86 if is_offball_sniper_c2 else 18  # 0x4A1 Play Discipline
                 if tp >= 80:
                     cur_tend[36] = min(75, max(cur_tend[36], 60))
                 cur_tend[69] = 40
@@ -296,7 +296,7 @@ def execute_tendencies_and_training(
                 cur_tend[0] = 78  # Shot
                 cur_tend[65] = 74  # Touches
                 cur_tend[64] = 58  # Dish
-                cur_tend[63] = 18 if is_creator else (88 if tp >= 78 else 82)
+                cur_tend[73] = 18 if is_creator else (88 if tp >= 78 else 82)
                 cur_tend[69] = 20
                 cur_tend[70] = 40
                 cur_tend[71] = 65
@@ -304,7 +304,7 @@ def execute_tendencies_and_training(
             elif is_starter:
                 cur_tend[0] = min(62, max(cur_tend[0], 48))
                 cur_tend[65] = min(55, max(cur_tend[65], 45))
-                cur_tend[63] = 18 if is_creator else (88 if tp >= 78 else 82)
+                cur_tend[73] = 18 if is_creator else (88 if tp >= 78 else 82)
                 cur_tend[69] = 10
                 cur_tend[70] = 25
                 cur_tend[71] = 45
@@ -312,7 +312,7 @@ def execute_tendencies_and_training(
             elif is_rot:
                 cur_tend[0] = min(58, max(cur_tend[0], 42))
                 cur_tend[65] = min(46, max(cur_tend[65], 36))
-                cur_tend[63] = 18 if is_creator else (88 if tp >= 78 else 82)
+                cur_tend[73] = 18 if is_creator else (88 if tp >= 78 else 82)
             else:
                 cur_tend[0] = min(48, cur_tend[0])
                 cur_tend[65] = min(35, cur_tend[65])
