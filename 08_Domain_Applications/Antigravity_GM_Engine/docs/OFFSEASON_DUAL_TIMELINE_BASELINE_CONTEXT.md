@@ -2,7 +2,7 @@
 
 > **文档性质**: City-State OS 任务连续性耐久交接上下文（依据 `os-task-continuity` / `TASK_CONTINUITY.md` 建立；本仓库未部署独立 PRMS 状态仓，采用 GitHub 可读回档案作为权威 `recovery_source`）  
 > **岗位定位**: `execution` / `data_analysis_and_decision`（NBA 2K22 休赛期双轨历史线交易、自由球员强制签约、新秀真实化归位与 30 队名册审计基线窗口）  
-> **最后更新**: 2026-12-15
+> **最后更新**: 2026-12-25
 
 ---
 
@@ -10,7 +10,7 @@
 
 - **Repository**: `https://github.com/chris2gao/Cybernetic_City_State_OS_v2---nba2k22.git` (`origin`)
 - **Working Branch**: `task/nba2k22-v2-full-dimensional-realism-rebalance`
-- **Base Commit SHA (40-char)**: `00e41a4f7c3b350b60dd7d0c0dd3cf9745b08b07` *(包含 2025–26 现代线收官与 1987 届新秀归位全部回执)*
+- **Base Commit SHA (40-char)**: `6498b713df1fc5369c9f77fd40d2a47aa4c9658a` *(已完成 2026–27 现代线收官与 1989–90 纪元线 + 1989 届选秀 + 自由球员补漏)*
 - **Target Save**: `C:\nba2k22\saves\MyLEAGUE0005\` (`league_state.sqlite`、`player_pool.sqlite`)
 - **Core Rule & SOP References**:
   - `AGENTS.md` / `AGENT_WORKING_DISCIPLINE.md`
@@ -45,7 +45,9 @@
 | :--- | :--- | :---: | :--- |
 | **2022–23 休赛期** | 现代线 23–24 全季 + 纪元线 85–86（含尤因重构、欧文/武切维奇等纠偏） | **100% 通过** | `database/offseason/20261128_dual_timeline_execution/` / `docs/HISTORICAL_OFFSEASON_DUAL_TIMELINE_EXECUTION_REPORT_2022_2023.md` |
 | **2024–25 揭幕日** | 现代线 24–25 全季 + 纪元线 86–87（52 裁员 + 114 交易 + 65 签约，179/179 核验） | **100% 通过** | `database/offseason/20261207_dual_timeline_2024_25_execution/` / `docs/HISTORICAL_OFFSEASON_DUAL_TIMELINE_EXECUTION_REPORT_2024_2025.md` |
-| **2025 休赛期（当前）** | **现代线截至 2026 年收官调整**（98 签约 + 38 交易 = 207/207）+ **纪元 1984–86 届全核验**（72/72）+ **1987 届新秀真实归位**（9 签约 + 13 交易 = 22/22） | **100% 通过** | `database/offseason/20261215_dual_timeline_2025_26_execution/` / `docs/HISTORICAL_OFFSEASON_DUAL_TIMELINE_EXECUTION_REPORT_2025_2026.md` |
+| **2025 休赛期** | **现代线截至 2026 年收官调整**（98 签约 + 38 交易 = 207/207）+ **纪元 1984–86 届全核验**（72/72）+ **1987 届新秀真实归位**（9 签约 + 13 交易 = 22/22） | **100% 通过** | `database/offseason/20261215_dual_timeline_2025_26_execution/` / `docs/HISTORICAL_OFFSEASON_DUAL_TIMELINE_EXECUTION_REPORT_2025_2026.md` |
+| **2026–27 休赛期** | **88–89 纪元线 + 1988 届选秀 + 26–27 现代线最终收官**（含 30 队逐队核对固化与波尔津吉斯/字母哥/巴特勒/普尔等纠偏） | **100% 通过** | Commit `bb12c3a1` / `1f0bea50` |
+| **2026–27 自由球员期（当前）** | **89–90 纪元线 + 1989 届选秀 + FA 补漏**（含尤因/肯尼·约翰逊等 FA 归位与 30 队逐队核对） | **100% 通过** | Commit `6498b713` |
 
 ---
 
@@ -64,13 +66,14 @@
    - **血泪教训（禁止裸写）**：**绝对禁止**直接修改球队名册指针数组 `0x00..0xC8` 与 `0xCB1` 来删人，否则会残留内部轮换/先发悬空指针，导致后续 `trade.process` 触发 `access violation` 闪退！必须使用原生 `team.waive`。
 4. **底层三不动基石**：任何球员结构修改必须严格保护 `0x88` (HeadMorph)、`0x90` (Appearance)、`0xF4` (UniqueId)。
 5. **动态基址校准**：每次重启游戏 PID 均会变化，必须先通过 `AddressCalibrator`（`08_Domain_Applications/Antigravity_GM_Engine/src/address_calibrator.py`）实时校准 `PlayerPool` 与 `Teams` 基址，并在批处理后通过 `GameMemory` 回读校验。
+6. **UID 漂移与硬编码阈值陷阱**：禁止使用 `uid >= 17600`、`uid >= 32841` 等静态阈值筛选纪元球员或自由球员（例如 `Patrick Ewing` 在 `2026-2027` 中已映射为经典池 `uid=1774`）；必须以真实名册 + `player_name` + `cyberface_id` + 动态 `uid16` 定位。
 
 ---
 
 ## 5. 当前状态与后续任务入口 (Current State & Next Steps)
 
-- **当前游戏进度**：已完成 `2024-2025_M08_OFFSEASON` 全部双轨交易/签约及 **1987 届新秀真实选秀归位**（22/22）。
+- **当前游戏进度**：已完成 `2026-2027_M09_FREE_AGENCY` 的 **26–27 现代线最终收官**、**89–90 纪元线交易与签约**及 **1989 届新秀归位**。
 - **后续工作重点**：
-  1. **现代历史线已正式收官**（截至 2026 年全部调整完毕，后续不再调整现代线，仅需确保不被 CPU 错签破坏或按新赛季规则冻结）；
-  2. **纪元历史线持续推进**：下一休赛期将迎来 **1988 届选秀**（并检查 1987–88 赛季纪元球员转会，如 `Kevin Johnson` 88年2月 CLE->PHX、`Mark Alarie` 87年11月 DEN->WAS、`Tyrone Corbin` 等），以及往后 1989→2021 届逐年推进；
-  3. **常规校验工具**：每次休赛期任务前先以只读模式检查最新 `C:\nba2k22\saves\MyLEAGUE0005\league_state.sqlite`、`player_pool.sqlite` 与当前 `NBA2K22.exe` 实机内存名册/自由球员池，生成规划清单经玩家确认后，再调用 REA Native 批量执行并 `git commit && git push`。
+  1. **现代历史线已正式收官**（截至 2026–27 赛季全部调整完毕，后续仅执行纪元历史线，现代线保持冻结不再跨年调整）；
+  2. **纪元历史线持续推进**：下一休赛期将迎来 **1990–91 纪元线与 1990 届选秀**，以及往后 1991→2021 届逐年推进；
+  3. **常规校验工具**：每次休赛期任务前先以只读模式检查最新 `C:\nba2k22\saves\MyLEAGUE0005\league_state.sqlite`、`player_pool.sqlite` 与当前 `NBA2K22.exe` 实机内存名册/自由球员池，严格执行 **30 队逐队核对** 生成规划清单，调用 REA Native V2 批量执行后运行 `scripts/audit_workflow_deliverables.py --task offseason_draft --season <SEASON> --live` 并 `git commit && git push`。

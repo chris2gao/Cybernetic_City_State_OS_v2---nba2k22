@@ -768,8 +768,54 @@ def audit_offseason_draft_task(
     findings: List[Dict[str, Any]],
     team_filter: Optional[str] = None,
 ) -> Dict[str, Any]:
-    summary = {"checked_teams": 0, "anchor_errors": 0, "peak_errors": 0}
+    summary = {
+        "checked_teams": 0,
+        "anchor_errors": 0,
+        "peak_errors": 0,
+        "duplicate_uid_errors": 0,
+        "duplicate_identity_errors": 0,
+    }
     target_teams = [team_filter.upper()] if team_filter else sorted(ALL_30_TEAMS)
+    uid16_seen: Dict[int, Tuple[str, str]] = {}
+    identity_seen: Dict[Tuple[str, int, Optional[int]], Tuple[str, int]] = {}
+
+    for abbr in sorted(ALL_30_TEAMS):
+        for p in rosters.get(abbr, {}).get("players", []):
+            f4_uid = p.get("f4_uid")
+            if f4_uid:
+                uid16 = f4_uid & 0xFFFF
+                if uid16 in uid16_seen:
+                    prev_abbr, prev_name = uid16_seen[uid16]
+                    if not team_filter or abbr in target_teams or prev_abbr in target_teams:
+                        summary["duplicate_uid_errors"] += 1
+                        add_finding(
+                            findings,
+                            "offseason_draft",
+                            "TEST-OD-04-UNIQUE-UID16-ACROSS-LEAGUE",
+                            "reject",
+                            abbr,
+                            f"{p['full_name']} uid16={uid16} 与 {prev_abbr} 的 {prev_name} 重复，存在跨队复制/游离指针风险",
+                            "workflow_stage_06_execution",
+                        )
+                else:
+                    uid16_seen[uid16] = (abbr, p["full_name"])
+
+            ident_key = (p["norm"], p["pos_id"], p.get("age"))
+            if ident_key in identity_seen:
+                prev_abbr, prev_uid16 = identity_seen[ident_key]
+                if not team_filter or abbr in target_teams or prev_abbr in target_teams:
+                    summary["duplicate_identity_errors"] += 1
+                    add_finding(
+                        findings,
+                        "offseason_draft",
+                        "TEST-OD-05-DUPLICATE-PLAYER-IDENTITY-CHECK",
+                        "reject",
+                        abbr,
+                        f"{p['full_name']} (pos={p['pos']}, age={p.get('age')}, uid16={f4_uid & 0xFFFF if f4_uid else 0}) 与 {prev_abbr} (uid16={prev_uid16}) 疑似重复球员",
+                        "workflow_stage_06_execution",
+                    )
+            else:
+                identity_seen[ident_key] = (abbr, f4_uid & 0xFFFF if f4_uid else 0)
 
     for abbr in target_teams:
         team_roster = rosters.get(abbr, {}).get("players", [])

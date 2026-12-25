@@ -20,12 +20,14 @@
    - 协议要求决策方显式指定 6 年期完整薪资序列、年限、选项类型与交易否决权；
    - REA 底层构造 44 字节私有 `Offer` 结构并传入 `OfferContract`，绝不调用会篡改/钳位条款的 `GenerateContract` (`0x12B7290`)。
 3. **当前 REA Native 能力成熟度诚实边界 (Capability Boundary)**  
-   - **已实现并可调度 (`CALL_LOGIC_RECOVERED`)**：
+   - **已实现并可调度 (`CALL_LOGIC_RECOVERED` / 实机验证通过)**：
+     - `SIGN_FREE_AGENT_DIRECT_PROCESS`（`sign.process` RVA `0x12BDE70`）：休赛期及揭幕日直接强制签约成交（`Status=6 ACCEPTED -> 8 SIGNED`），**2026-11-24 实机 104/104 全部通过**；
+     - `TEAM_WAIVE_PLAYER`（`team.waive` RVA `0x12d4530`）：原生裁员清理，自动同步名册与内部指针（禁止退回裸写 `0x00..0xC8` / `0xCB1`）；
      - `CONTRACT_SUBMIT_FREE_AGENT_OFFER`（`GM.CONTRACT.CONTRACT_OFFER`）：在自由球员签约期（`Period == 22 / FA_SIGNING`）向自由球员提交精确条款报价；
      - `CONTRACT_WITHDRAW_PENDING_OFFER`：撤回处于 `OFFERED` 状态的待处理报价；
      - `READ_TEAM_SIGNING_OFFERS` & `READ_PLAYER_CONTRACT`：只读核验报价池状态与球员实际合同字段。
    - **部分绑定 / 尚待逆向闭环 (`PARTIAL_BINDING` — 禁止越权调用)**：
-     - `SIGN_FREE_AGENT`（最终直接成交通知）、`RE_SIGN_PLAYER`（`EXTENSION` 提前续约）、`CONTRACT_OPTION_ACTION`（球队/球员选项批处理）、`RELEASE_WAIVE_PLAYER`（裁员）在 `ACTION_SURFACE.md` 中仍存在状态机或标志位未闭合缺口；
+     - `RE_SIGN_PLAYER`（`EXTENSION` 提前续约）、`CONTRACT_OPTION_ACTION`（球队/球员选项批处理）在 `ACTION_SURFACE.md` 中仍存在状态机或标志位未闭合缺口；
      - **阻断铁律**：若任务要求执行上述尚未闭合的动作，执行端必须依据 Doc 43 V2 规则三**立即阻断并向人类上报能力边界**，严禁退回裸内存强写。
 
 ---
@@ -37,6 +39,7 @@
 | 业务动作 | REA Action ID | Runtime Handler | 原生 RVA | 前置游戏阶段与实测状态 |
 | :--- | :--- | :--- | :---: | :--- |
 | **直接强制签约成交** *(休赛期默认推荐)* | `SIGN_FREE_AGENT_DIRECT_PROCESS` | `sign.process` (`Status=6 ACCEPTED -> 8 SIGNED`) | `0x12BDE70` | `Period == 22 (FA_SIGNING)`；**2026-11-24 实机 104/104 全部签约落袋通过** |
+| **原生裁员清理** | `TEAM_WAIVE_PLAYER` | `team.waive` | `0x12d4530` | 清理退役/重复/占位填充球员；同步维护名册与内部轮换指针 |
 | **提交自由球员报价** | `CONTRACT_SUBMIT_FREE_AGENT_OFFER` | `sign.offer_fa_phase` (`runtime/sign_fa_offer.js`) | `0x12BD4C0` | `Period == 22 (FA_SIGNING)` 且 `Rules + 0x208 == 1`（受工资帽拦截） |
 | **撤回待处理报价** | `CONTRACT_WITHDRAW_PENDING_OFFER` | `sign.offer_withdraw` (`runtime/sign_withdraw_offer.js`) | - | 目标记录处于 `OFFERED` 状态 |
 | **读取球队报价池** | `READ_TEAM_SIGNING_OFFERS` | `read.signing_offers` (`runtime/read_signing_offers.js`) | - | 只读双扫描一致性快照 |

@@ -32,6 +32,9 @@
 * **30 队逐队核对铁律（禁止仅靠零散交易新闻摘要）**：
   * 执行任何历史线或现代线时间线任务时，**严禁只搜宽泛交易新闻或只盯自由球员池**；
   * 必须**先将游戏当前 30 支球队的现役名册逐队列出，再按历史线（该赛季真实 30 队名册）与现代线（当前真实 30 队官方/Basketball-Reference 名册）逐队逐人核对每支球队实际拥有的球员**，形成完整 30 队差异矩阵（需转出、需转入、需签入、需裁除）并交叉核验后，再统一生成交易与签约规格书。
+* **严禁硬编码 UID 阈值过滤（2026-12-25 审计固化）**：
+  * **绝对禁止**使用 `uid >= 17600`、`uid >= 32841` 等静态数值门槛来判定“纪元/历史球员”或过滤自由球员池（例如 `Patrick Ewing` 在 `2026-2027` 快照中曾出现经典池 `uid=1774`）；
+  * 必须以**历史名册 / 30 队逐队清单 + 规范化姓名 + 面补 ID (`cyberface_id`)** 识别目标球员，并在每次执行前动态读取其当前实机 `uid16`（`0xF4` uint16）。
 * **库外球员**：当前游戏库中不存在的球员直接跳过不补建；
 * **离队球员**：保持原样，不专门下放或裁员（超 15 人名额由新赛季游戏 AI 自动裁剪）；
 * **分流规则**：
@@ -40,7 +43,7 @@
   * **选秀权**：默认清空选秀权与现金；仅当游戏强制要求双向资产时，才用次轮签配平。
 
 ### Step 3：生成 REA Native V2 标准化规格书
-* 在 `C:\nba2k22\exports\YYYYMMDD_offseason_dual_timeline_execution\` 生成：
+* 在仓库耐久归档目录 `08_Domain_Applications/Antigravity_GM_Engine/database/offseason/<YYYYMMDD>_offseason_dual_timeline_execution/` 生成（如需本地临时导出可另存副本，但规格书与回执以仓库内该目录为唯一真值）：
   * `<SEASON>_offseason_trade_spec.json`（`SPEC-NATIVE-TRADE-V2.0`）
   * `<SEASON>_offseason_signing_spec.json`（`SPEC-NATIVE-SIGNING-V2.0`）
 

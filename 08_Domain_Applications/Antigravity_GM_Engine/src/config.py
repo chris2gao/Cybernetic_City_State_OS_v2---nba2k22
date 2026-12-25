@@ -87,9 +87,10 @@ STYLE_OPTIONS = {
 }
 
 # ==========================================
-# 4. 球员结构体规范 (PLAYER.json)
+# 4. 球员结构体规范 (PLAYER.json / PlayerPool)
 # ==========================================
-PLAYER_STRUCT_STRIDE = 0xDF0        # 球员步长: 3,568 字节
+PLAYER_POOL_STRIDE = 0x4F0          # PlayerPool 实机步长: 精确 1,264 字节 (common.js / read_team.js / address_calibrator.py)
+PLAYER_STRUCT_STRIDE = 0xDF0        # 历史全量结构体步长参考: 3,568 字节 (非 PlayerPool 步长，勿用于指针遍历)
 
 PLAYER_OFFSETS = {
     # 基础信息

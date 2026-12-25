@@ -400,10 +400,20 @@ def run_native_trade(spec_path: str, commit: bool = False, output_receipt: Optio
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="NBA 2K22 REA Native 历史交易执行器")
+    parser = argparse.ArgumentParser(description="[DEPRECATED V1] NBA 2K22 裸内存交易执行器（已废弃，请改用 scripts/execute_approved_trades.py + REA Native V2）")
     parser.add_argument("--spec-path", required=True, help="交易规格书 JSON 路径")
-    parser.add_argument("--commit", action="store_true", help="确认实机热写入")
+    parser.add_argument("--commit", action="store_true", help="确认实机热写入（需显式 --unsafe-legacy-v1）")
+    parser.add_argument("--unsafe-legacy-v1", action="store_true", help="显式解锁已废弃的 V1 裸指针写入（高危，易致双份结构不同步/CTD）")
     parser.add_argument("--output-receipt", default=None, help="回执输出路径")
     args = parser.parse_args()
+
+    if args.commit and not args.unsafe_legacy_v1:
+        print(
+            "[BLOCKED] execute_native_trade.py 属于已废弃的 V1 裸指针写入器，禁止默认 --commit。\n"
+            "请改用 V2 原生接口执行器 scripts/execute_approved_trades.py（参见 docs/44_NATIVE_TRADE_INTERFACE_PROTOCOL_V2.md）。\n"
+            "如确需调试旧版裸内存写入，必须额外传入 --unsafe-legacy-v1。",
+            file=sys.stderr,
+        )
+        sys.exit(2)
 
     run_native_trade(args.spec_path, commit=args.commit, output_receipt=args.output_receipt)
