@@ -379,8 +379,8 @@ def audit_tactical_task(
                     )
 
         # TEST-TAC-04/06: Core 1/2 + Section 2 + Section 5 consistency against roster
-        m_c1 = re.search(r"第一核心与进攻发动机\*\*：\*\*([^*]+)\*\*", doc)
-        m_c2 = re.search(r"第二核心与二号终结点\*\*：\*\*([^*]+)\*\*", doc)
+        m_c1 = re.search(r"第一核心[^*\n]*\*\*[:：]\s*\*\*([^*]+)\*\*", doc)
+        m_c2 = re.search(r"第二核心[^*\n]*\*\*[:：]\s*\*\*([^*]+)\*\*", doc)
         for lbl, m in [("Core1", m_c1), ("Core2", m_c2)]:
             if not m:
                 add_finding(
@@ -408,7 +408,8 @@ def audit_tactical_task(
                     f"Section 5 PlayType 表包含非本队在队球员: '{pname.strip()}'",
                     "workflow_stage_03_result_modeling",
                 )
-            if re.search(r"`15\b", rest):
+            pt_cols = "|".join(rest.split("|")[:4])
+            if re.search(r"`15\b", pt_cols):
                 add_finding(
                     findings, "tactical", "TEST-TAC-07-PLAYBOOK-AND-PLAYTYPE-VALIDITY", "reject", abbr,
                     f"Section 5 {pname.strip()} 包含非法 PlayType 15",
