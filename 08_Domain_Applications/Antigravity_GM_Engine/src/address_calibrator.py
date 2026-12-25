@@ -262,7 +262,17 @@ class AddressCalibrator:
             self.mem.read_uint16_safe(slot_1001 + 0x6C) == 952
         )
 
-        if (is_std or is_myleague) and valid_directory(cached_pool):
+        slot_591 = cached_pool + 591 * stride
+        slot_590_direct = cached_pool + 590 * stride
+        is_s3 = (
+            self.mem.read_utf16_string_safe(slot_591, 20) == "Jordan" and
+            self.mem.read_utf16_string_safe(slot_591 + 40, 20) == "Michael" and
+            self.mem.read_uint16_safe(slot_591 + 0x6C) == 1759 and
+            self.mem.read_utf16_string_safe(slot_590_direct, 20) == "Olajuwon" and
+            self.mem.read_uint16_safe(slot_590_direct + 0x6C) == 952
+        )
+
+        if (is_std or is_myleague or is_s3) and valid_directory(cached_pool):
             return True, cached_pool
 
         # 2. 若不匹配，启动特征码扫描定位历史球员池
@@ -278,13 +288,15 @@ class AddressCalibrator:
             f_name = self.mem.read_utf16_string_safe(match + 40, 20)
             cf = self.mem.read_uint16_safe(match + 0x6C)
             if f_name == "Michael" and cf == 1759:
-                for potential_base in (match - 700 * stride, match - 590 * stride - 0x4F0):
+                for potential_base in (match - 700 * stride, match - 590 * stride - 0x4F0, match - 591 * stride):
                     if valid_directory(potential_base):
                         h_slot1 = potential_base + 1003 * stride
                         h_slot2 = (potential_base + 0x4F0) + 1001 * stride
+                        h_slot3 = potential_base + 590 * stride
                         if (
                             (self.mem.read_utf16_string_safe(h_slot1, 20) == "Olajuwon" and self.mem.read_uint16_safe(h_slot1 + 0x6C) == 952) or
-                            (self.mem.read_utf16_string_safe(h_slot2, 20) == "Olajuwon" and self.mem.read_uint16_safe(h_slot2 + 0x6C) == 952)
+                            (self.mem.read_utf16_string_safe(h_slot2, 20) == "Olajuwon" and self.mem.read_uint16_safe(h_slot2 + 0x6C) == 952) or
+                            (self.mem.read_utf16_string_safe(h_slot3, 20) == "Olajuwon" and self.mem.read_uint16_safe(h_slot3 + 0x6C) == 952)
                         ):
                             validated_candidates.add(potential_base)
 
@@ -307,8 +319,10 @@ class AddressCalibrator:
     # -------------------------------------------------------------------------
     def check_and_calibrate_staff_pool(self) -> Tuple[bool, int, int]:
         """
-        验证全量 78 人制服组与教练池阵列物理基址。
-        通过 Slot 0 (Doc Rivers) 与 Slot 18 (Rick Carlisle) 进行双锚点毫秒级验证。
+        验证全量制服组与教练池阵列物理基址。
+        按顺序尝试已核验的双锚点候选组（兼容跨赛季教练退休/槽位变动）：
+        - Slot 0 (Doc Rivers) & Slot 18 (Rick Carlisle)
+        - Slot 2 (Billy Donovan) & Slot 18 (Rick Carlisle)
         返回: (is_healthy, base_addr, valid_staff_count)
         """
         from source_extensions import roster_directory
@@ -317,13 +331,27 @@ class AddressCalibrator:
             return False, 0, 0
         table = roster_directory(self.mem, root)['staff']
         base, count = table['address'] + 0x30, table['count']
-        expected = ((0, 'Doc', 'Rivers'), (18, 'Rick', 'Carlisle'))
-        for slot, first, last in expected:
-            address = base + slot * 0x160
-            if (self.mem.read_utf16_string_safe(address, 20) != first or
-                    self.mem.read_utf16_string_safe(address + 40, 20) != last):
-                return False, base, count
-        self.runtime_map['staff_pool'] = {'base_addr': hex(base), 'stride': hex(0x160), 'count': count}
+        expected_sets = (
+            ("Slot 0 Doc Rivers & Slot 18 Rick Carlisle", ((0, 'Doc', 'Rivers'), (18, 'Rick', 'Carlisle'))),
+            ("Slot 2 Billy Donovan & Slot 18 Rick Carlisle", ((2, 'Billy', 'Donovan'), (18, 'Rick', 'Carlisle'))),
+        )
+        matched_anchor = None
+        for label, expected in expected_sets:
+            if all(
+                self.mem.read_utf16_string_safe(base + slot * 0x160, 20) == first
+                and self.mem.read_utf16_string_safe(base + slot * 0x160 + 40, 20) == last
+                for slot, first, last in expected
+            ):
+                matched_anchor = label
+                break
+        if not matched_anchor:
+            return False, base, count
+        self.runtime_map['staff_pool'] = {
+            'base_addr': hex(base),
+            'stride': hex(0x160),
+            'count': count,
+            'anchor_matched': matched_anchor,
+        }
         self._save_runtime_map(self.runtime_map)
         return True, base, count
 
@@ -391,10 +419,12 @@ class AddressCalibrator:
         self.runtime_map["pid"] = self.mem.pid
         self.runtime_map["module_base"] = hex(self.mem.base_address)
         self.runtime_map["last_calibration"] = report
+        staff_anchor = self.runtime_map.get("staff_pool", {}).get("anchor_matched")
         self.runtime_map["staff_pool"] = {
             "base_addr": hex(staff_base),
             "stride": hex(0x160),
-            "count": staff_count
+            "count": staff_count,
+            **({"anchor_matched": staff_anchor} if staff_anchor else {})
         }
         self._save_runtime_map(self.runtime_map)
 
@@ -402,7 +432,8 @@ class AddressCalibrator:
         print(f"    - 30 支核心球队: {'有效锁定 (' + str(len(teams)) + '队)' if teams_ok else '异常'}")
         print(f"    - 焦点球员指针: {'锁定 (' + active_player['full_name'] + ')' if player_ok else '未定位'}")
         print(f"    - 全量历史球员池: {'锁定 (Slot 700 Jordan & Slot 1003 Olajuwon 双核验通过)' if pool_ok else '异常'}")
-        print(f"    - 制服组目录: {'锁定 (' + str(staff_count) + '个槽位，Doc Rivers & Rick Carlisle 验证通过)' if staff_ok else '异常'}")
+        staff_anchor = self.runtime_map.get("staff_pool", {}).get("anchor_matched", "双锚点")
+        print(f"    - 制服组目录: {'锁定 (' + str(staff_count) + '个槽位，' + staff_anchor + ' 验证通过)' if staff_ok else '异常'}")
         print(f"[*] 校准结果已落盘至: {MAP_FILE}\n")
         return report
 
