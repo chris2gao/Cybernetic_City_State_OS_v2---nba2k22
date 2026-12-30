@@ -30,7 +30,8 @@
 ## 二、 输入报告与游戏数据源规范
 
 ### 2.1 上游输入：真实化深度研究报告
-- **统一外部报告目录**：`C:\nba2k22\draft_report\`（仓内留档路径：`08_Domain_Applications/Antigravity_GM_Engine/docs/draft_reports/<YEAR>_DRAFT_DEEP_RESEARCH_REPORT.md`）。
+- **外部报告仓库路径**：优先检索 **`E:\games\nba2k\`**（完整 `.md` 档案仓），次选历史目录 `C:\nba2k22\draft_report\`；仓内可选留档路径：`08_Domain_Applications/Antigravity_GM_Engine/docs/draft_reports/<YEAR>_DRAFT_DEEP_RESEARCH_REPORT.md`。
+- **纯选秀注入无需重采 `league_state.sqlite`**：仅修改当前未入联盟的选秀名单时，直接扫描实时 RAM 与 `player_pool.sqlite` 即可；仅在同步审计往届已入联盟老将时才需读取 `league_state.sqlite` 与最新赛季战术报告。
 - **格式优先级与质量门禁**：优先使用 `.md` 格式；无 `.md` 时再使用 `.txt` 格式；若 `.txt` 存在信息缺失、乱码或结构不可解析，**必须先如实告知人类**（除 URL 外必须能完整理解报告正文）。
 - **最低完整度门禁（Input Gate）**：
   1. 包含**全员总览索引表**（顺位、Basketball-Reference 标准英文全名、选中球队、主副位置、NBA 效力年数、身高/臂展/体重、巅峰年龄段、投射分级 `Tier S-A/B/C-D`、现代动作原型参考）；
@@ -91,20 +92,31 @@ flowchart TD
 3. **往届已入联盟球员同步审计（若本次任务包含往届老将回溯）**：
    - 必须读取最新活动赛季单队战术设计报告（`docs/tactical_designs_<SEASON>/`）与 `season_totals`，联合修正其角色定位、徽章成长锁死、巅峰年龄与身体/动作参数。
 
-### Step 4：主规格书生成与注入前静态门禁
+### Step 4：主规格书生成、Schema 强契约与注入前静态门禁
 将全部 60 槽位组装为统一主规格书（同时保存至外部执行区与仓内档案）：
 - **主规格书路径**：`C:\nba2k22\exports\<YEAR>_draft_enhancement_spec.json`
-- **仓内备份路径**：`08_Domain_Applications/Antigravity_GM_Engine/database/draft_classes/<YEAR>_draft_enhancement_spec.json`
+- **仓内备份路径**：`08_Domain_Applications/Antigravity_GM_Engine/database/draft_classes/<YEAR>_draft_enhancement_spec.json`（已通过 `08_Domain_Applications/Antigravity_GM_Engine/.gitignore` 白名单 `!database/draft_classes/*_draft_enhancement_spec.json` 纳入 Git 版本管理，**必须随结案一并提交推送**）。
 
-注入前必须通过以下**静态门禁断言**（任一失败即阻断注入）：
+#### 4.1 统一主规格书 Schema 强契约（禁止自创或漏写字段）
+- **顶层必填字段**：
+  - `protocol_version`（`"V2.3"`）、`draft_year`（int）、`engine_draft_year_0x179`（int，如 `2028`）、`target_career`（string）
+  - `total_slots`（`60`）、`official_count`、`reconstructed_count`、`purified_mudman_count`（三者之和 == `total_slots`）
+  - `f4_lo16_range`（`["0xXXXX", "0xYYYY"]`，禁止混用 `f4_lo_range` 替代）
+  - `prospects`（长度 == `total_slots` 的数组）
+- **单人必填字段**：
+  - **全员通用**：`slot_id`、`is_official`、`is_mudman_purified`（泥人 `true`）、`first_name`、`last_name`、`full_name`、`face_id`、`orig_face_id`、`orig_f4_hex`、`position`、`position_name`、`draft_year`、`draft_year_engine_slot`、`peak_start`、`peak_end`、`potential`、`release_timing`、`tendencies`、`badges`。
+  - **非泥人（官方 + 重构）**：`height_cm`、`wingspan_cm`、`weight_lbs`、`tactical_playbook`（`is_play_initiator` + 2–4 个 `0..14` 的 `play_types`）、**完整 33 项 `attributes`**（**严禁漏写 `intangibles (0x440)`**，其余键严格对齐 `inject_draft_class_live.py` `ATTR_OFFSETS`）、**完整 29 项 `tendencies`**（严格对齐 `TEND_OFFSETS`）。
+  - **重点重构球员额外必填**：`proto_name`、`signature_id`、`animation_block_hex`（159 字节 / 318 hex 字符）、`personality_hex`（10 字节 / 20 hex 字符）、**完整 19 项 `motion_fields`**（对齐 `MOTION_FIELD_DEFS`）。
+
+#### 4.2 注入前静态门禁断言（任一失败即阻断注入）
 1. `len(prospects) == 60`（或与当届实机扫描槽位数完全一致），且 `slot_id` 唯一无重复；
-2. 所有重点重构球员均具备合法 `first_name`、`last_name`、`face_id`、`height_cm`、`wingspan_cm`（`>= height_cm`）、`weight_lbs`；
-3. 全员 `0 <= play_type <= 14`（无 `15`）、`foul <= 45`、`release_timing in 1..4`、`21 <= peak_start < peak_end <= 42` 且 `peak_end - peak_start >= 4`；
-4. 所有 `position in (3, 4)` 的内线球员 `badges` 中不含 `GiantSlayer`。
-
-3. **执行前真值与徽章字典铁律（2026-12-25 审计固化）**：
-   - 开工前须核对 `world_data_prototype/player_detail_native_profile.json`（80 项 `LEVEL` 徽章真值）与 `config/state_io_native/player.json`（`14=3PT` 禁 `15`，29 项倾向偏移）；
-   - **徽章真值键名**：`HotSpotHunter`（非 `HotZoneHunter`）、`PostDropStepper`（非 `Dropstepper`）、`Downhill`、`ChasedownArtist`、`PutbackArtist`、`Pogostick`（`inject_draft_class_live.py v2.3` 已内置正向别名与未知徽章告警）。
+2. 顶层 `official_count + reconstructed_count + purified_mudman_count == total_slots`，且含 `f4_lo16_range`；
+3. 所有非泥人球员具备完整 **33 项 `attributes`** 与 **29 项 `tendencies`**；所有重构球员具备完整 **19 项 `motion_fields`**、`signature_id`、`animation_block_hex`、`personality_hex`；
+4. 所有重点重构球员均具备合法 `first_name`、`last_name`、`face_id`、`height_cm`、`wingspan_cm`（`>= height_cm`）、`weight_lbs`；
+5. 全员 `0 <= play_type <= 14`（无 `15`）、`foul <= 45`、`release_timing in 1..4`、`21 <= peak_start < peak_end <= 42` 且 **`peak_end - peak_start >= 4`**；
+6. 所有 `position in (3, 4)` 的内线球员 `badges` 中不含 `GiantSlayer`；
+7. **权威徽章名校验（0 未知）**：对照 `world_data_prototype/player_detail_native_profile.json`（`99` 项真值键，`80 LEVEL` + `19 BOOLEAN`），禁止出现旧/错拼徽章名：
+   - **真值键名**：`HotSpotHunter`（非 `HotZoneHunter`）、`PostDropStepper`（非 `Dropstepper`）、`Downhill`（非 `FastbreakFinisher`）、`ChasedownArtist`（非 `ChaseDownArtist`）、`PutbackArtist`（非 `PutbackBoss`）、`Pogostick`（非 `PogoStick`）。
 
 ### Step 5：双端原子内容注入（`NBA2K22.exe` RAM + `player_pool.sqlite`）
 1. **环境检查**：确认 `NBA2K22.exe` 运行中且停留在 MyLEAGUE 主界面或日历界面（未打开选秀编辑弹窗）；确认 `C:\nba2k22\saves\MyLEAGUE0005\player_pool.sqlite` 路径就绪。
@@ -137,7 +149,7 @@ flowchart TD
 断言 **`0` 异常**后：
 - 输出正式回执至 `C:\nba2k22\exports\<YEAR>_DRAFT_BATCH_MOD_RECEIPT.json`；
 - 按需运行 `scripts/audit_workflow_deliverables.py --task offseason_draft --season <SEASON> --live` 对齐审核门禁；
-- 更新 `09_Domain_Global_Mechanisms/roles/data_analysis_and_decision/CURRENT_STATE.md` 并按全局规则提交推送至远端工作分支，提示人类在游戏内保存 `MyLEAGUE0005` 存档。
+- 更新 `09_Domain_Global_Mechanisms/roles/data_analysis_and_decision/CURRENT_STATE.md`，连同 `08_Domain_Applications/Antigravity_GM_Engine/database/draft_classes/<YEAR>_draft_enhancement_spec.json`（精确路径清单，**严禁 `git add .`**）提交并推送至远端工作分支，提示人类在游戏内保存 `MyLEAGUE0005` 存档。
 
 ---
 
@@ -164,3 +176,12 @@ sqlite_sync: COMMITTED (backup: <bak_path>)
 mismatches: 0
 next_action: 请在游戏内保存 MyLEAGUE0005 存档固化本次选秀名单。
 ```
+
+---
+
+## 五、 已保存年份快速恢复与动态槽位重映射规则
+
+已入库归档的 `<YEAR>_draft_enhancement_spec.json`（现覆盖 `1984`–`1993`）可在任意设备通过 `git pull` 获取。当游戏内重新加载某年份官方选秀名单时：
+1. **禁止直接按旧 `slot_id` 盲写**（2K22 每次加载官方名单均可能重新分配动态 `slot_id` 与 `f4_lo16` 区间）；
+2. **标准重映射规则**：先扫描实机目标年份的 60 个活动槽位，将已存规格书中的**官方球员按姓名匹配**到新槽位、**重构新秀与纯净化泥人按泥人槽位顺序匹配**到新槽位，并**保留每个新槽位自身的 `0x88` / `0x90` / `0xF4` 锚点**；
+3. 生成临时重映射规格书后，直接调用 `inject_draft_class_live.py v2.3 --commit` 完成双端注入与 60/60 独立 CAS 断言。
