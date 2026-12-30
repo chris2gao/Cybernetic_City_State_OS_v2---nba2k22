@@ -208,6 +208,11 @@
    - **Subagent 分片校准（5 并发，每组 7–8 人）**：完成 **14 名官方球星 + 22 名重构新秀 + 24 名纯净化泥人** 的 10 维度标定、官方体重 `0x58` 同步与 19 项 `motion_fields` 完整克隆（修复 `Derrick Coleman foul=85`、`Elden Campbell foul=84`、`Antonio Davis foul=78`、`Anthony Bonner foul=74` 等越界犯规）。
    - **双端原子注入与独立断言**：主规格书保存至 `C:\nba2k22\exports\1990_draft_enhancement_spec.json` 与 `database/draft_classes/1990_draft_enhancement_spec.json`；完成 `inject_draft_class_live.py --commit` + 官方体重 + 19 项 `motion_fields` 双写 `NBA2K22.exe` RAM 与 `player_pool.sqlite`（备份 `player_pool.sqlite.bak_20261221_133345`），独立实机 RAM 全量断言 **60/60 槽位 `0` 异常**（回执：`C:\nba2k22\exports\1990_DRAFT_BATCH_MOD_RECEIPT.json`）。
 
+22. **1991 届历史选秀 60 槽位全维真实化改造与双端注入结案（Doc 100 + v2.3 引擎完整闭环，2026-12-29）**
+   - **报告来源与槽位锁定**：依据 `E:\games\nba2k\1991年NBA选秀历史研究.md`（`.md` 档案仓），锁定 `NBA2K22.exe` 实机 `PID=10600`、`base=0x7ff4e6dfb2e8`、`0x179=128 (2028)`、`0xF4` 连续序列 `0x90b2..0x90ed` 共 60 个活动槽位；从全池提取 22 份现代原型及 3 个隐藏原生模板（`John Crotty face=8579/sig`、`Robert Pack face=2032/sig`、`Randy Brown sig`）。
+   - **Subagent 分片校准（4 并发，每组 5–7 人）**：完成 **11 名官方球星 + 14 名重构新秀 + 35 名纯净化泥人** 的 10 维度标定、官方体重 `0x58` 同步与 19 项 `motion_fields` 完整克隆；校准 `Luc Longley` 三分 (`64→38`, `shot_three 14→2`) 与 3 名球员 `peak_end` 最小 4 年跨度（`Isaac Austin 27..31`、`Bison Dele 26..30`、`Chris Gatling 27..31`）。
+   - **双端原子注入与独立断言**：主规格书保存至 `C:\nba2k22\exports\1991_draft_enhancement_spec.json` 与 `database/draft_classes/1991_draft_enhancement_spec.json`；运行权威统一引擎 `inject_draft_class_live.py v2.3 --commit` 双写 `NBA2K22.exe` RAM 与 `player_pool.sqlite`（备份 `player_pool.sqlite.bak_20261229_204438`），独立实机 RAM CAS 断言 **总数 60 | 官方 11 | 重构 14 | 纯净化 35 | 核验通过 60 | 告警 0 | 异常 0**（回执：`C:\nba2k22\exports\1991_DRAFT_BATCH_MOD_RECEIPT.json`）。
+
 ---
 
 ## 四、 待办事项与后续工作流 (Open Items)
